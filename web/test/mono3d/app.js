@@ -6,6 +6,7 @@ import { showLoupe, hideLoupe, makeMovable, initOverlayToggle, resetPanelPositio
 import { calibrateMarker, markerCalibrationMessage, cameraHeightRange, fovForCameraHeight, markerCorners, orderMarkerCorners, project, transposeMul } from './geometry.js?v=20261111-1';
 import { measureBody, finalizeBody, estimate, insideBox, segmentHitsBox, buildingBox, waistHeightM } from './mono3d.js?v=20261120-t1';
 import { createLink } from './link.js?v=20261116-w1';
+import { createRtcSender } from '/test/stage-view/rtc.js?v=20261120-r1';
 import {copyPersonMask,packPersonDepth,visualPersonEstimate,skeletonMask,torsoMaskCoverage,MIN_TORSO_MASK_COVERAGE,personDepthDiagnosis,PERSON_DEPTH_ENCODING} from './person-depth.js?v=20261120-t1';
 import { createArHitSound } from '/shared/ar-hit-sound.js?v=20261121-ar-sound-1';
 import { createArHitEffect } from '/shared/ar-hit-effect.js?v=20261121-ar-feedback-2';
@@ -118,6 +119,7 @@ async function startCamera() {
   try { stream = await openStream(); }
   catch (error) { banner(`카메라를 열 수 없습니다: ${error.message}`); $('start').disabled = false; $('start').textContent = '카메라 켜기'; return; }
   video.srcObject = stream; await video.play();
+  rtc?.replaceTrack(stream.getVideoTracks()[0]);    // an open WebRTC link switches to the new camera track
   calib = null; body = null; corners = []; frozen = null;
   if (!wakeLock) keepAwake();
   if (!landmarker || landmarkerModel !== $('model').value) {
@@ -336,7 +338,7 @@ function infer() {
   try{
     latest = { landmarks: out.landmarks?.[0] ?? null, world: out.worldLandmarks?.[0] ?? null, t: ts,mask:null,maskError:null };
     // Missing/readback-failed masks only disable visual occlusion; tracking still works.
-    try{if(step==='measure'&&performance.now()-lastJpegSentAt>=PC_JPEG_MS-5)latest.mask=copyPersonMask(out.segmentationMasks?.[0]);}catch(error){latest.maskError=error.message??'readback_failed';}
+    try{if(step==='measure'&&!rtcAll()&&performance.now()-lastJpegSentAt>=PC_JPEG_MS-5)latest.mask=copyPersonMask(out.segmentationMasks?.[0]);}catch(error){latest.maskError=error.message??'readback_failed';}
   }finally{out.close?.();}
   frames++;
   if (ts - lastFpsAt > 1000) { fps = frames * 1000 / (ts - lastFpsAt); frames = 0; lastFpsAt = ts; }
@@ -379,7 +381,7 @@ function update() {
     const kick = !name.endsWith('_ankle') || (!!P && !!prev && Math.max(P[2], prev.P[2]) >= KICK_MIN_LIFT_M
       && Math.hypot(P[0] - prev.P[0], P[1] - prev.P[1], P[2] - prev.P[2]) / Math.max(1e-3, (latest.t - prev.t) / 1000) >= KICK_MIN_SPEED_MPS);
     const hit = (inside || swept) && !wasInside[name] && kick;
-    if (hit) { hits++; $('hits').textContent = hits; hitSound.hit(); hitEffect.trigger(P, b); lastHitAt = performance.now(); }
+    if (hit && !serverJudges) { hits++; $('hits').textContent = hits; hitSound.hit(); hitEffect.trigger(P, b); lastHitAt = performance.now(); }   // no PC judging: this phone's own rule
     wasInside[name] = inside; prevWrist[name] = P ? { P, t: latest.t } : null;
     if (hit) hitNow[name] = inside ? 'inside' : 'swept';
     if (P) { result.joints[name].inside_box = inside; result.joints[name].hit = hit; result.joints[name].hit_by = hit ? (inside ? 'inside' : 'swept') : null; }
@@ -396,11 +398,40 @@ const round = p => p.map(v => +v.toFixed(4));
 
 // ---------- PC viewer link (test relay: /ws/test/mono3d) ----------
 const PC_FRAME_MS = 33, PC_JPEG_MS = 200, PC_JPEG_WIDTH = 480;
+// While the PC records a session (2026-11-28) a still goes to the server alone even when the video goes over WebRTC: the
+// server keeps it for the session and never shows it. Few and sharp: the reference model reads them afterwards.
+const REC_MS = 200, REC_WIDTH = 960, REC_QUALITY = 0.8;
 const jpegCanvas = document.createElement('canvas');
 let lastCalibSent = null, lastFrameSentAt = 0, lastJpegSentAt = 0, pendingHits = {};
-const link = createLink('phone', renderLink, m => { if (m.type === 'link_open') lastCalibSent = null;},
-  WIDE ? { path: `/ws/test/${STAGE}3d`, params: { camera: wideCamera } } : undefined);
+let serverJudges = false, serverRecording = false, lastRecAt = 0, recSent = 0, viewerCount = 0, rtcState = { connected: 0, peers: 0 };
+const link = createLink('phone', renderLink, m => {
+    if (m.type === 'link_open') { lastCalibSent = null; serverRecording = false; serverJudges = false; }
+    if (m.type === 'mono3d_status') { serverRecording = m.recording === true; serverJudges = m.judging === true; }
+    // The PC's judgement (guard, standing, speed, the real building) is the one that counts (2026-11-29, user): hit feedback here follows it.
+    if (m.type === 'mono3d_hit' && serverJudges) {
+      hits++; $('hits').textContent = hits; hitSound.hit(); lastHitAt = performance.now();
+      const P = prevWrist[m.joint]?.P; if (P) hitEffect.trigger(P, box());
+    }
+    if (m.type === 'rtc_signal' && typeof m.from === 'string') rtc?.onSignal(m.from, m.data);
+  }, WIDE ? { path: `/ws/test/${STAGE}3d`, params: { camera: wideCamera } } : undefined);
+// 1 camera (2026-11-28, user): the camera video goes straight to each PC page over WebRTC (the server relays only the
+// signalling); JPEG through the server stays the fallback and what the older viewer page shows. The stage pages
+// (wide/duo judging phones) keep their JPEG path.
+const rtc = WIDE ? null : createRtcSender({
+  getTrack: () => stream?.getVideoTracks()[0] ?? null,
+  send: (to, data) => link.send({ type: 'rtc_signal', to, data }),
+  onChange: s => { rtcState = s; renderTransport(); },
+});
+const rtcAll = () => !!rtc && $('transport').value === 'rtc' && rtcState.connected > 0 && rtcState.connected >= viewerCount;
+function renderTransport() {
+  if (!rtc) return;
+  $('transportStatus').textContent = rtcAll() ? `WebRTC 직접 · PC ${rtcState.connected}대`
+    : $('transport').value === 'rtc' ? `JPEG 서버 중계 (WebRTC ${rtcState.connected}/${viewerCount}대 연결)` : 'JPEG 서버 중계';
+}
 function renderLink(s) {
+  viewerCount = s.viewers ?? 0;
+  if (!s.open) rtc?.closeAll();
+  renderTransport();
   const text = !s.enabled ? '꺼짐'
     : s.error === 'access_key_required' ? '접속 키가 필요합니다(주소에 ?key=)'
     : s.error === 'superseded' ? '다른 폰이 연결해서 끊겼습니다'
@@ -433,7 +464,7 @@ function sendToPc(hitNow) {
       landmarks: lm ? lm.map(l => [+l.x.toFixed(4), +l.y.toFixed(4), +(l.visibility ?? 0).toFixed(2)]) : null });
     if (sent) { lastFrameSentAt = now; pendingHits = {}; }
   }
-  if (now - lastJpegSentAt >= PC_JPEG_MS && video.videoWidth) {
+  if (!rtcAll() && now - lastJpegSentAt >= PC_JPEG_MS && video.videoWidth) {
     const k = PC_JPEG_WIDTH / video.videoWidth;
     jpegCanvas.width = PC_JPEG_WIDTH; jpegCanvas.height = Math.round(video.videoHeight * k);
     jpegCanvas.getContext('2d').drawImage(inferenceCanvas, 0, 0, jpegCanvas.width, jpegCanvas.height);
@@ -453,6 +484,15 @@ function sendToPc(hitNow) {
       occlusion={encoding:PERSON_DEPTH_ENCODING,width:depth.width,height:depth.height,data:depthCanvas.toDataURL('image/png')};}
     if (link.send({ type: 'mono3d_jpeg', t_ms: Math.round(latest.t), width: calib.width, height: calib.height,
       data: jpegCanvas.toDataURL('image/jpeg', 0.6),occlusion,occlusion_valid:!!depth,occlusion_reason:visualMaskStatus })) lastJpegSentAt = now;
+  }
+  // The video is on WebRTC: the PC cuts the person outline out of it itself. Only a recording asks for stills here.
+  if (rtcAll()) $('personMaskStatus').textContent = '가림용 윤곽은 PC가 WebRTC 영상에서 계산합니다';
+  if (serverRecording && rtcAll() && link.open && latest && video.videoWidth && now - lastRecAt >= REC_MS - 4) {
+    const rw = Math.min(video.videoWidth, REC_WIDTH);
+    jpegCanvas.width = rw; jpegCanvas.height = Math.round(video.videoHeight * rw / video.videoWidth);
+    jpegCanvas.getContext('2d').drawImage(inferenceCanvas, 0, 0, jpegCanvas.width, jpegCanvas.height);
+    if (link.send({ type: 'mono3d_jpeg', record_only: true, t_ms: Math.round(latest.t), width: calib?.width, height: calib?.height,
+      data: jpegCanvas.toDataURL('image/jpeg', REC_QUALITY) })) { lastRecAt = now; recSent++; }
   }
 }
 
@@ -632,6 +672,11 @@ $('heightCm').addEventListener('change',()=>{
 $('settingsBtn').addEventListener('click', syncBuildingHeight);
 syncBuildingHeight();
 try { $('sendPc').checked = localStorage.getItem('mono3d:sendPc') !== '0'; } catch { /* blocked storage */ }
+if (WIDE) $('transportRow').hidden = true;
+else {
+  $('transport').addEventListener('change', () => { rtc.setEnabled($('transport').value === 'rtc'); renderTransport(); });
+  rtc.setEnabled($('transport').value === 'rtc');
+}
 $('sendPc').addEventListener('change', () => {
   try { localStorage.setItem('mono3d:sendPc', $('sendPc').checked ? '1' : '0'); } catch { /* blocked storage */ }
   link.setEnabled($('sendPc').checked && location.protocol !== 'file:');
@@ -656,6 +701,7 @@ selectFacing('environment');
 setStep('camera');
 requestAnimationFrame(loop);
 window.__mono3dReady = true;
+window.__mono3dTransport = { snapshot: () => ({ serverRecording, recSent, viewers: viewerCount, rtc: rtcState, all: rtcAll(), transport: $('transport')?.value }) };
 
 
 markerScanner=createMarkerScanner(video,(frame,points)=>{corners=points;frozen=null;calib=null;body=null;calibrate(frame.width,frame.height,true);

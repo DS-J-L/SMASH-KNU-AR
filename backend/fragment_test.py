@@ -306,6 +306,11 @@ def model_command(model, message):
             return apply_body_reference(new,model.body_reference)
         return new
     if kind=='multi3d_model_reset':model.reset()
+    elif kind=='multi3d_model_guard':
+        # Directed session (2026-11-29): the preparation of a motion - body hits are ignored for `ms` (0 ends it).
+        ms=message.get('ms')
+        if type(ms) not in (int,float) or not math.isfinite(ms) or not 0<=ms<=30000:raise ValueError('invalid guard ms')
+        model.guard_spawn(ms)
     elif kind=='multi3d_model_mouse':
         a,b=message.get('origin'),message.get('direction')
         if not isinstance(a,list) or not isinstance(b,list):raise ValueError('mouse ray must be lists')

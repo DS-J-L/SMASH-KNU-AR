@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 // Duo stage (docs/DUO_STAGE_TEST.md): synthetic judging phones C0/C1 on markers ID0/ID1 (x = -/+1 m) and a
 // view-only phone V on the far side whose video is the main screen.
 const calib=id=>({type:'mono3d_calib',marker_id:Number(id[1]),image:{width:640,height:360},K:{fx:420,fy:420,cx:320,cy:180},
@@ -102,6 +103,52 @@ test('duo stage: the far-side view phone is the main screen, the judging phones 
   expect(Math.abs(full.x+full.width/2-vp.width/2)).toBeLessThan(2);expect(Math.abs(full.y+full.height/2-vp.height/2)).toBeLessThan(2);
   expect(full.width/full.height).toBeCloseTo(960/540,1);
   await page.screenshot({path:'test-results/building-fragments/duo-fullscreen.png'});
+
+  // Session (2026-11-28): start/stop on the full screen, counted in seconds, stops by itself at the limit.
+  const sessionState=()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().session);
+  await expect(page.locator('#sessionToggle')).toHaveText('자유 동작 시작');await expect(page.locator('#sessionDirected')).toHaveText('지정 동작 시작');await expect(page.locator('#hudSession')).toHaveText('0.0초');
+  await expect(page.locator('#sessionSave')).toBeHidden();
+  expect(await sessionState()).toMatchObject({state:'idle',limitMs:60000,count:0});
+  await page.locator('#sessionToggle').click();
+  await expect(page.locator('#sessionToggle')).toHaveText('세션 중지');await expect(page.locator('#sessionDirected')).toBeHidden();await expect(page.locator('#hudSessionLabel')).toHaveText('자유 동작 세션 · 진행 중');
+  await expect(page.locator('#sessionSave')).toBeHidden();
+  await expect.poll(async()=>(await sessionState()).elapsedMs).toBeGreaterThan(600);
+  await page.locator('#sessionToggle').click();                           // manual stop keeps the time it reached
+  const manual=await sessionState();expect(manual).toMatchObject({state:'stopped',reason:'manual',count:1});
+  await expect(page.locator('#hudSessionLabel')).toHaveText('자유 동작 세션 · 중지함');await expect(page.locator('#sessionToggle')).toHaveText('자유 동작 다시 시작');await expect(page.locator('#sessionSave')).toBeVisible();
+  await page.waitForTimeout(400);expect((await sessionState()).elapsedMs).toBe(manual.elapsedMs);
+  // Save: asks for a name (empty is refused, Escape closes it without leaving full screen); the SERVER keeps the session
+  // it recorded and names it, then it is listed and downloaded as a zip.
+  await expect.poll(async()=>(await sessionState()).server?.state).toBe('stopped');
+  expect((await sessionState()).server).toMatchObject({stop_reason:'manual',dropped:0,errors:0});
+  await page.locator('#sessionSave').click();await expect(page.locator('#sessionSavePanel')).toBeVisible();
+  await page.locator('#sessionSaveOk').click();
+  await expect(page.locator('#sessionSaveNote')).toHaveText('저장 이름을 입력하세요');expect((await sessionState()).savedName).toBeNull();
+  await page.locator('#sessionName').press('Escape');
+  await expect(page.locator('#sessionSavePanel')).toBeHidden();await expect(page.locator('#viewFullscreen')).toHaveText('전체화면 끝내기');
+  const savedName=`P01 지정/동작 ${Date.now()}`,fileName=savedName.replace('/','_');
+  await page.locator('#sessionSave').click();await page.locator('#sessionName').fill(savedName);await page.screenshot({path:'test-results/building-fragments/duo-session-save.png'});
+  await page.locator('#sessionSaveOk').click();
+  await expect.poll(async()=>(await sessionState()).savedName).toBe(fileName);
+  await expect(page.locator('#sessionSavePanel')).toBeHidden();await expect(page.locator('#hudSessionLabel')).toHaveText('자유 동작 세션 · 중지함 · 저장함');
+  expect((await sessionState()).server).toMatchObject({state:'saved',name:fileName});
+  await expect(page.locator('#sessionDownload')).toBeVisible();
+  const [zip]=await Promise.all([page.waitForEvent('download'),page.locator('#sessionDownload').click()]);
+  expect(zip.suggestedFilename()).toBe(`${fileName}.zip`);
+  const zipBytes=readFileSync(await zip.path());expect(zipBytes.subarray(0,2).toString()).toBe('PK');
+  expect(zipBytes.includes(Buffer.from(`${fileName}/meta.json`))).toBe(true);
+  expect(zipBytes.includes(Buffer.from(`${fileName}/joints.jsonl`))).toBe(true);   // the judging phones' joints were recorded
+  // The list on the full screen shows it with its own download.
+  await page.locator('#sessionList').click();await expect(page.locator('#sessionListPanel')).toBeVisible();
+  await expect(page.locator('#sessionListRows li').filter({hasText:fileName})).toHaveCount(1);
+  await page.screenshot({path:'test-results/building-fragments/duo-session-list.png'});
+  await page.locator('#sessionListClose').click();await expect(page.locator('#sessionListPanel')).toBeHidden();
+  await page.evaluate(()=>window.buildingFragmentTest.setSessionLimit(1500));   // the 60 s limit, shortened for the test
+  await page.locator('#sessionToggle').click();await expect(page.locator('#sessionSave')).toBeHidden();   // a new session: nothing to save yet
+  await expect.poll(async()=>(await sessionState()).state,{timeout:5000}).toBe('stopped');await expect(page.locator('#sessionSave')).toBeVisible();
+  expect(await sessionState()).toMatchObject({reason:'timeout',elapsedMs:1500,count:2});
+  await expect(page.locator('#hudSessionLabel')).toHaveText('자유 동작 세션 · 60초 종료');await expect(page.locator('#hudSession')).toHaveText('1.5초');
+  await page.evaluate(()=>window.buildingFragmentTest.setSessionLimit(60000));
   await page.locator('#viewFullscreen').click();
   await expect(page.locator('#viewFullscreen')).toHaveText('전체화면');await expect(page.locator('header')).toBeVisible();
   await expect(page.locator('#viewHud')).toBeVisible(); // Returning to the page keeps the play HUD.
@@ -384,5 +431,24 @@ test('duo super smash click demo: without phones a click on the 3D view breaks t
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().super.eventCount),{timeout:5000}).toBe(2);
   await page.locator('#duoSuper').uncheck();
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().modelState.smash_mode)).toBe('normal');
+  expect(errors).toEqual([]);
+});
+
+test('duo directed session (2026-11-29): it runs as the 1-camera mode does, whole-building blast and no super smash',async({page})=>{
+  test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width:1600,height:1000});
+  await page.goto('/test/building/?mode=duo&key=fragment-test');
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().ready),{timeout:60000}).toBe(true);
+  const snap=()=>page.evaluate(()=>window.buildingFragmentTest.snapshot());
+  await page.locator('#duoSuper').check();
+  await expect.poll(async()=>(await snap()).modelState.smash_mode).toBe('super_smash');
+  await page.evaluate(()=>window.buildingFragmentTest.sendToServer({type:'multi3d_model_blast_config',enabled:false,radius:3,strength:12}));
+  await page.locator('#viewFullscreen').click();
+  await page.locator('#sessionDirected').click();
+  await expect.poll(async()=>(await snap()).modelState.smash_mode).toBe('normal');       // the super mode is switched off ...
+  await expect.poll(async()=>(await snap()).blastEnabled).toBe(true);                     // ... the whole-building blast on
+  await expect(page.locator('#guideRun')).toBeVisible();await expect(page.locator('#comboHud')).toBeHidden();   // no combo score in a directed session
+  await page.locator('#sessionToggle').click();
+  await expect.poll(async()=>(await snap()).blastEnabled).toBe(false);                    // what the directed session changed goes back
   expect(errors).toEqual([]);
 });

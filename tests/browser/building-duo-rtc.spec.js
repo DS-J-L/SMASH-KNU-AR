@@ -29,6 +29,21 @@ test('duo stage: the view phone video reaches the PC over WebRTC, JPEG is the fa
   await expect.poll(()=>phone.evaluate(()=>window.stageView.snapshot().rtc),{timeout:10000}).toMatchObject({connected:1,all:true,transport:'rtc'});
   await expect(phone.locator('#perfStatus')).toContainText('WebRTC 직접');
 
+  // Recording (2026-11-28): the PC starts a session, the server tells the phone, and the phone sends stills to the server
+  // alone while the video keeps going over WebRTC. The server keeps them (counts.frames) and the PC never shows them.
+  await pc.locator('#viewFullscreen').click();await pc.locator('#sessionToggle').click();
+  await expect.poll(()=>phone.evaluate(()=>window.stageView.snapshot().recording),{timeout:10000}).toBe(true);
+  await expect.poll(()=>phone.evaluate(()=>window.stageView.snapshot().recSent),{timeout:15000}).toBeGreaterThan(2);
+  expect((await phone.evaluate(()=>window.stageView.snapshot().rtc)).all).toBe(true);           // still WebRTC, not JPEG
+  const framesBefore=(await rtc()).frames;
+  await expect.poll(async()=>(await rtc()).frames,{timeout:10000}).toBeGreaterThan(framesBefore);   // the video is not interrupted
+  await pc.locator('#sessionToggle').click();
+  const server=()=>pc.evaluate(()=>window.buildingFragmentTest.snapshot().session.server);
+  await expect.poll(async()=>(await server())?.state,{timeout:10000}).toBe('stopped');
+  expect((await server()).counts.frames).toBeGreaterThan(2);expect((await server()).dropped).toBe(0);
+  await expect.poll(()=>phone.evaluate(()=>window.stageView.snapshot().recording),{timeout:10000}).toBe(false);
+  await pc.locator('#viewFullscreen').click();
+
   // The phone chooses JPEG: the WebRTC video stops and the PC says it uses the relay.
   await phone.locator('#transport').selectOption('jpeg');
   await expect.poll(async()=>(await rtc()).live,{timeout:10000}).toBe(false);

@@ -43,7 +43,7 @@
 - `role=phone&camera=C0|C1|C2`: 번호마다 폰 하나. 1대 페이지의 `mono3d_calib`/`mono3d_frame`/`mono3d_jpeg`를 그대로 보낸다. `mono3d_calib.marker_id`는 카메라 번호와 같아야 하며 다르면 `error{code:'marker_id_mismatch'}`. 서버는 `mono3d_status{viewers,camera,owner}`를 보낸다.
 - `role=viewer`: `multi3d_model_*` 명령(복원·마우스·광역·깊이 허용·붕괴), `multi3d_model_scene{scene_id:<무대 세트 id, 예: s04>}`, `wide3d_stage_config{spacing_m}`. 자유 배치 `multi3d_model_config`는 거부한다(마커를 옮기거나 간격을 바꾼다).
 - 서버 → PC: `multi3d_calib`(무대 좌표로 옮긴 R·t·C, `marker_offset_m`), `multi3d_jpeg`, `multi3d_phone_left`, `wide3d_frame{camera_id,valid,joints(무대 좌표, 판정 폰은 빌린 관절 포함),owner,borrowed}`, `wide3d_status{cameras{connected,calibrated,body,valid,marker_x_m},owner,spacing_m}`, `multi3d_model_state{model_test{...,stage{zone_id,spacing_m,height_m,owner,borrowed,reference_camera}}}`.
-- 접속 키로 보호한다. 저장은 하지 않는다.
+- 접속 키로 보호한다. 평소에는 저장하지 않는다(2대 무대의 세션 기록은 [DUO_STAGE_TEST.md](DUO_STAGE_TEST.md)의 "세션 기록").
 
 ## 검증과 한계
 

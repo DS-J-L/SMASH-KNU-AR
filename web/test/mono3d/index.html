@@ -129,7 +129,8 @@
 
     <div class="panel" data-panel="measure" hidden>
       <h2>4. 측정 <small>source=mono_approx</small></h2>
-      <p class="live"><label class="check inline"><input id="sendPc" type="checkbox" checked> PC 화면으로 보내기</label> <span id="pcStatus">꺼짐</span></p><p id="personMaskStatus">가림용 윤곽/깊이 대기</p>
+      <p class="live"><label class="check inline"><input id="sendPc" type="checkbox" checked> PC 화면으로 보내기</label> <span id="pcStatus">꺼짐</span></p>
+      <p id="transportRow" class="live"><label class="check inline">영상 전송 <select id="transport"><option value="rtc" selected>WebRTC 직접</option><option value="jpeg">JPEG 서버 중계</option></select></label> <span id="transportStatus"></span></p><p id="personMaskStatus">가림용 윤곽/깊이 대기</p>
       <p id="pcLinkHint" class="hint">PC에서 <a href="/test/building/?mode=mono">IT1 모델·광역 타격·파편 물리</a>를 여세요. 기존 상자 화면은 <a href="/test/mono3d/view.html">여기</a>입니다.</p>
       <p class="hits">건물 타격(PC 화면의 건물) <b id="hits">0</b>회 <button id="resetHits" class="link">0으로</button></p>
       <p class="hint">손목에서 바닥까지 이어진 선이 추정한 깊이입니다. 카메라 쪽 앞뒤 방향 오차가 가장 큽니다. 건물은 이 폰 화면에 그리지 않고 PC 화면에만 표시합니다. 크기는 ⚙ 설정에서 바꿉니다.</p>
