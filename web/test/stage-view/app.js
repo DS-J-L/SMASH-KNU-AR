@@ -15,12 +15,15 @@ const STORE_KEY='smash-duo-view-v1',SCAN_MS=300;
 // Video is sent only once the previous frame has left the phone: a frame queued in the socket shows on the PC
 // late (video lags behind the judging phones' joints), so a busy link skips the frame instead of queueing it.
 const VIDEO_MAX_BUFFERED=16*1024;
+// While the PC records a session (2026-11-28) a still goes to the server even when the video goes over WebRTC: the
+// server keeps it for the session and never shows it. Few and sharp: the reference model reads them afterwards.
+const REC_MS=250,REC_WIDTH=960,REC_QUALITY=.8;
 const view=$('view'),ctx=view.getContext('2d'),video=document.createElement('video');
 video.muted=true;video.playsInline=true;
 const scanCanvas=document.createElement('canvas'),scanCtx=scanCanvas.getContext('2d',{willReadFrequently:true});
 const jpegCanvas=document.createElement('canvas'),jpegCtx=jpegCanvas.getContext('2d');
 const depthCanvas=document.createElement('canvas'),depthCtx=depthCanvas.getContext('2d');
-let stream=null,wakeLock=null,scanTimer=null,stable={},seen={},corners=null,calib=null,stage=null,sent=false,lastJpegAt=0;
+let stream=null,wakeLock=null,scanTimer=null,stable={},seen={},corners=null,calib=null,stage=null,sent=false,lastJpegAt=0,recording=false,lastRecAt=0,recSent=0;
 // Measured marker layout (spacing, turns): shown here and on the PC, which can apply the measured spacing.
 let layout=null,layoutSent=false;
 // Person outline: pose + segmentation on the JPEG frame itself, so outline and image always match.
@@ -49,7 +52,8 @@ function renderLink(s){
     :!s.open?'서버에 연결 중…':s.viewers?`✓ PC 화면 ${s.viewers}개 연결`:'서버 연결됨 · PC 화면을 여세요';
 }
 function onMessage(m){
-  if(m.type==='link_open'){sent=false;layoutSent=false;sendLayout();return;}
+  if(m.type==='link_open'){sent=false;layoutSent=false;recording=false;sendLayout();return;}
+  if(m.type==='mono3d_status')recording=m.recording===true;
   if(m.type==='mono3d_status'&&m.markers){
     const next={spacing:m.spacing_m,markers:m.markers};
     // Positions, not just the spacing label, decide whether the pose must be solved again.
@@ -202,6 +206,11 @@ function draw(){
     stats.ms+=performance.now()-t0;
     if(link.sendText(packet,VIDEO_MAX_BUFFERED)){lastJpegAt=now;stats.frames++;stats.bytes+=packet.length;}
   }
+  // Recording over WebRTC: the normal JPEG path is idle then, so a still goes out alone (record_only), at its own pace.
+  if(recording&&link.open&&rtcAll()&&now-lastRecAt>=REC_MS-4&&link.buffered<=VIDEO_MAX_BUFFERED){
+    const rw=Math.min(W,REC_WIDTH);jpegCanvas.width=rw;jpegCanvas.height=Math.round(rw*H/W);jpegCtx.drawImage(video,0,0,jpegCanvas.width,jpegCanvas.height);
+    if(link.sendText(JSON.stringify({type:'mono3d_jpeg',record_only:true,t_ms:Math.round(now),data:jpegCanvas.toDataURL('image/jpeg',REC_QUALITY)}),VIDEO_MAX_BUFFERED)){lastRecAt=now;recSent++;}
+  }
   if(now-stats.at>=1000&&rtcState.connected){
     // WebRTC: the encoder's own numbers (sent frames/s, size, bitrate, why it lowered quality).
     const at=now;rtc.stats().then(list=>{
@@ -228,4 +237,4 @@ $('transport').addEventListener('change',()=>rtc.setEnabled($('transport').value
 rtc.setEnabled($('transport').value==='rtc');
 for(const id of ['cameraHeight','markerCm','fov','autoFov'])$(id).addEventListener('change',()=>{if(corners)solve();});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&stream&&!wakeLock)try{wakeLock=await navigator.wakeLock?.request('screen');}catch{/* optional */}});
-window.stageView={snapshot:()=>({calibrated:!!calib,sent,stage,corners,personStatus,rtc:{...rtcState,all:rtcAll(),transport:$('transport').value},perf:$('perfStatus').textContent,judgeAgeMs:judge?performance.now()-judgeAt:null,calib:calib&&{height:calib.camera_height_m,fov:calib.fov_diag_deg,error:calib.reprojection_max_px},layout})};
+window.stageView={snapshot:()=>({calibrated:!!calib,sent,recording,recSent,stage,corners,personStatus,rtc:{...rtcState,all:rtcAll(),transport:$('transport').value},perf:$('perfStatus').textContent,judgeAgeMs:judge?performance.now()-judgeAt:null,calib:calib&&{height:calib.camera_height_m,fov:calib.fov_diag_deg,error:calib.reprojection_max_px},layout})};

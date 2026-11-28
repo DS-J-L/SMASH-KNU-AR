@@ -112,3 +112,17 @@ PC 영상의 사람 뒤 가림은 기본 ON이다. MediaPipe 사람분할 윤곽
 폰의 새 상태 문구는 윤곽 부재/읽기 실패, 깊이 부족, 가림 준비 픽셀 수, 시각용 몸통 추정 여부, 좌우 발목 검출 여부를 알려 준다. 모델 번들/폰 스크립트 캐시버전을 올렸다. 서버 재시작과 폰/PC 새로고침, 폰 카메라 재시작 후 확인한다. 이 수정은 코드에서 발견한 가림 중단 조건을 보완한 것이며 사용자의 실제 폰 실패 원인을 재현/확정한 것은 아니다.
 
 발목은 1대/3대 입력·3D 사람 표시·1대 깊이 기준에 포함된다. 3D 건물 FragmentTest.update의 실제 타격 관절은 여전히 양 손목이다. 별도 phone_2d 게임은 앞서 발차기 경로를 연결했다. 발목 추적과 3D 발차기 타격 완료는 구분한다.
+
+
+## WebRTC·전체화면·세션 기록 (1대, 2026-11-28)
+
+2대 무대([DUO_STAGE_TEST.md](DUO_STAGE_TEST.md))에서 되는 것을 1대에도 같게 넣었다. 두 폰을 합친 좌표는 1대에 없으므로 뺐다(폰의 관절이 곧 최종 좌표다).
+
+- **WebRTC:** 폰 페이지(`/test/mono3d/`)의 **영상 전송** 기본값이 `WebRTC 직접`이다. 카메라 영상이 같은 와이파이에서 PC 페이지(`?mode=mono`)로 바로 가고, 서버는 `rtc_signal {to, data}` 신호(수 kB)만 중계한다(PC는 접속하면 `rtc_hello {id}`를 받고 폰에는 `C0`로 신호한다). WebRTC가 안 되거나 `JPEG 서버 중계`를 고르면 이전처럼 JPEG가 서버를 거친다(일반 보기 페이지 `view.html`은 항상 JPEG). WebRTC가 연결된 PC가 모든 PC를 채우면 폰은 JPEG와 가림용 윤곽 계산을 멈추고, **사람 윤곽은 PC가 WebRTC 영상에서 직접 계산**한다(2대 무대의 V와 같은 방식, 몸 보정이 끝난 뒤). 무대 페이지(`?stage=wide|duo`)의 판정 폰은 바뀌지 않았다.
+- **전체화면·세션:** PC `?mode=mono`의 C0 화면에 **전체화면** 버튼이 생기고, 그 위에 무너짐·걸린 시간·세션 표시, **세션 시작/중지**(60초 자동 중지), **저장하기**(이름), **내려받기**, **저장 목록**이 2대 무대와 같게 있다.
+- **서버 기록:** 세션이 도는 동안 서버가 폰이 보낸 `mono3d_calib`·`mono3d_frame`을 받은 그대로, 사진(`frames/C0/`), 타격 이벤트를 `data/local/pck/<이름>/`에 쓴다. 파일 형식·시각(`server_ms`)·보관은 DUO_STAGE_TEST.md의 "세션 기록"과 같다(1대는 `stage_joints.jsonl`·`view_calib.jsonl`이 없고 `owner`는 항상 `true`). 메시지 이름도 같다(`duo_session_start|stop|save`, 서버 응답 `duo_session`). HTTP: `GET /api/test/mono3d/pck/sessions`, `GET /api/test/mono3d/pck/sessions/<이름>.zip`. 같은 폴더에 쌓이므로 2대 무대 세션과 이름이 겹치면 `-2`가 붙는다.
+- **WebRTC 중 사진:** 세션이 시작되면 서버가 폰에 `mono3d_status.recording=true`를 알리고, 폰은 영상이 WebRTC로 가는 중에도 사진을 서버로만 보낸다(`mono3d_jpeg`에 `record_only: true`, 0.5초마다 1장·가로 960px·품질 0.8). 서버는 저장만 하고 PC로 중계하지 않는다. 세션이 끝나면 `recording=false`. JPEG 중계 중이면 일반 사진(약 5장/초·480px)이 그대로 저장된다. 사진은 몸 보정까지 끝난 측정 단계에서만 나간다.
+- 검증(합성): Python 5개(`tests/test_pck_session_mono.py`), 브라우저 2개(`tests/browser/building-mono-session.spec.js`: 합성 폰으로 세션→저장→zip→목록, 가짜 카메라 폰 페이지가 WebRTC로 영상을 보내고 PC가 윤곽을 계산하며 세션 중 사진이 서버에만 쌓임).
+- 미확인: 실제 폰·와이파이에서의 WebRTC 연결, 폰 CPU·메인 화면 지연, 실제 60초 기록, 1대 전체화면의 화질(WebRTC 영상은 최대 가로 1280px로 줄어 PC로 간다). 무대 슈퍼 연출(켜기/끄기)과 3D 화면 클릭 데모는 2대 무대 전용이라 1대에는 넣지 않았다.
+- 폰 사진은 약 5장/초(0.2초 간격)로 저장한다(2026-11-29).
+- **지정/자유 동작 세션:** 1대 PC 화면(`?mode=mono`)에도 2대 무대와 같은 두 시작 버튼(지정 동작 5개 안내 · 자유 동작 60초)이 있다. 설명·표시 형식은 [DUO_STAGE_TEST.md](DUO_STAGE_TEST.md)의 "안내 모드"를 따른다.
