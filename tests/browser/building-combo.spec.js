@@ -30,7 +30,12 @@ test('PC combo HUD: body score, 80% transition, one-second freeze, two-second pr
     window.comboVideo=setInterval(()=>window.comboV.readyState===1&&window.comboV.send(image),200);
     window.comboControl=await open('/ws/test/duo3d?role=viewer&key=fragment-test');
   },{calibration,view});
-  await expect(page.locator('#viewHud')).toBeVisible();await expect(page.locator('#comboHud')).toBeVisible();
+  // The combo score shows in a free session only (2026-11-29): hidden before one, and during a directed one.
+  await expect(page.locator('#viewHud')).toBeVisible();await expect(page.locator('#comboHud')).toBeHidden();
+  await page.evaluate(()=>window.buildingFragmentTest.startSession('directed'));await expect(page.locator('#comboHud')).toBeHidden();
+  await page.evaluate(()=>document.querySelector('#sessionToggle').onclick());   // stops it: what it changed goes back ...
+  await page.waitForTimeout(500);
+  await page.evaluate(()=>window.buildingFragmentTest.startSession('free'));await expect(page.locator('#comboHud')).toBeVisible();   // ... a free one shows it
   await swing(page);
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().modelState.combo.game_score_units)).toBeGreaterThan(0);
   const first=await page.evaluate(()=>window.buildingFragmentTest.snapshot());

@@ -16,6 +16,31 @@ body.play-view #superPanel{position:fixed;top:0;left:0;right:0;font-size:13px}bo
 /* Duo full screen (2026-11-24): only the matched V view, centred at its own aspect ratio, with the collapse/time HUD. */
 .view-full-button{position:absolute;right:8px;bottom:8px;z-index:3;padding:6px 12px;background:#0f172acc;border-color:#64748b}
 .view-hud{display:none}
+.session-actions{display:none;position:absolute;left:8px;bottom:8px;z-index:3;gap:8px}
+.session-actions button{padding:10px 20px;font-size:clamp(14px,1.6vw,22px);background:#14532dcc;border-color:#4ade80;color:#fff}
+.session-actions button#sessionSave{background:#1e3a8acc;border-color:#60a5fa}.session-actions button[hidden]{display:none}
+body.view-full .session-actions{display:flex}.session-actions button.running{background:#7f1d1dcc;border-color:#f87171}
+.session-save{position:absolute;left:8px;bottom:64px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;border-radius:12px;background:#000000d9;color:#fff;border:1px solid #64748b}
+.session-save[hidden],body:not(.view-full) .session-save{display:none}.session-save label{display:flex;flex-direction:column;gap:4px;font-size:14px}.session-save input{min-width:220px;padding:8px;font-size:16px}
+.session-save button{padding:8px 14px}.session-save p{flex-basis:100%;margin:0;color:#fca5a5;font-size:13px;min-height:1em}
+.session-guide{display:none;position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:3;width:min(94%,720px);box-sizing:border-box;padding:12px 16px;border-radius:14px;background:#000000b3;color:#fff;text-align:center}
+body.view-full .session-guide{display:block}.session-guide[hidden]{display:none!important}
+.session-guide #guideOpts{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;font-size:clamp(13px,1.5vw,18px)}
+.session-guide label{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.session-guide input[type=checkbox]{width:1.1em;height:1.1em;margin:0}.session-guide input[type=number]{width:4.2em;padding:4px;font-size:inherit}
+.session-guide #guidedOrder{flex-basis:100%;margin:0;color:#fde68a;font-size:clamp(12px,1.4vw,16px)}
+.session-guide #guideRun[hidden]{display:none}.session-guide #guideRun{pointer-events:none}
+#guidePhase{display:block;font-size:clamp(14px,2vw,24px);letter-spacing:.05em;color:#fde68a}
+#guideTitle{display:block;margin:2px 0;font-size:clamp(30px,6vw,68px);line-height:1.1;text-shadow:0 2px 6px #000}
+#guideHow{margin:4px 0 8px;font-size:clamp(14px,2vw,26px);line-height:1.3;color:#e2e8f0}
+.guide-bar{height:10px;border-radius:5px;background:#ffffff33;overflow:hidden}.guide-bar i{display:block;height:100%;width:0;background:#fbbf24}
+#guideNext{display:block;margin-top:6px;font-size:clamp(12px,1.6vw,20px);color:#cbd5e1}
+#guideRun[data-kind=do]{outline:3px solid #4ade80;outline-offset:6px;border-radius:10px}#guideRun[data-kind=do] #guidePhase{color:#4ade80}#guideRun[data-kind=do] .guide-bar i{background:#4ade80}
+#guideRun[data-kind=free] #guidePhase{color:#60a5fa}#guideRun[data-kind=free] .guide-bar i{background:#60a5fa}
+.session-actions a.session-link{display:inline-block;padding:10px 20px;font-size:clamp(14px,1.6vw,22px);background:#78350fcc;border:1px solid #fbbf24;border-radius:6px;color:#fff;text-decoration:none}
+.session-actions a[hidden]{display:none}.session-actions button#sessionList{background:#1f2937cc;border-color:#94a3b8}
+.session-listing{display:block;box-sizing:border-box;width:min(92vw,680px);max-height:50vh;overflow:auto}.session-listing b{display:inline-block;margin:0 14px 8px 0;font-size:15px}
+.session-listing ul{list-style:none;margin:0;padding:0}.session-listing li{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #334155;font-size:13px}
+.session-listing li a{color:#fbbf24;white-space:nowrap}.session-listing p{color:#cbd5e1}
 :root:has(body.view-full),body.view-full{background:#000;overflow:hidden}
 body.view-full header,body.view-full aside,body.view-full .main-panel,body.view-full .camera-panel h2,body.view-full #superPanel{display:none}
 body.view-full .camera:not(.main-view){display:none}
@@ -33,6 +58,8 @@ body.view-full .view-hud{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:f
 .duo-group label:has(>input[type=checkbox]){display:flex;gap:8px;align-items:center}.duo-group input[type=checkbox]{display:inline;width:auto;margin:0}
 .duo-group #stageTitle{font-size:13px;color:#94a3b8;margin:4px 0}.duo-group fieldset{border:0;padding:0;margin:0}.duo-group fieldset>legend{display:none}
 #duoSuperStatus,#duoReduceHint,#duoNormalNote{display:block;margin-top:6px}
+.session-actions button#sessionDirected{background:#581c87cc;border-color:#c084fc}.session-guide .guide-head{flex-basis:100%;color:#c4b5fd}
+#guideRun[data-kind=prep] #guidePhase,#guideRun[data-kind=lead] #guidePhase{color:#c4b5fd}#guideRun[data-kind=prep] .guide-bar i,#guideRun[data-kind=lead] .guide-bar i{background:#a78bfa}
 /* Server-owned combo HUD on the PC's V view, both in the page and in full screen. */
 body.duo-mode .view-hud{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:absolute;top:12px;left:12px;z-index:3;
   width:min(340px,calc(100% - 24px));box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#08111cd9;
@@ -62,3 +89,4 @@ body.duo-mode .combo-hud .combo-cleared{display:block;font-size:12px;margin-top:
   body.duo-mode .view-hud .hud-stats,body.duo-mode .view-hud p,body.duo-mode .combo-hud .combo-cleared{display:none}
   body.duo-mode .combo-hud .combo-total b{font-size:22px}body.duo-mode .combo-hud .combo-line b{font-size:16px}
   body.duo-mode .combo-hud .combo-line{margin:3px 0}.combo-retry{font-size:11px;padding:4px 6px}}
+body.view-full .combo-retry{left:auto;right:8px}   /* the session buttons sit bottom left in full screen */

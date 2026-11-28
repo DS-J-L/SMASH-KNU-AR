@@ -11,6 +11,7 @@ import {disposeRoots} from '../game/dispose-roots.js';
 import {TrackedPerson} from './tracked-person.js';
 import {PersonOcclusion,loadOcclusionTexture} from './person-occlusion.js';
 import {createRtcReceiver} from '/test/stage-view/rtc.js?v=20261120-r1';
+import {GUIDE_MOTIONS,GUIDE_TIMES,guideOrder,guideTimeline,guideAt,guideSkip,guideMarkers,motionLabel} from './session-guide.js';
 import {createPcOutline} from '/test/stage-view/pc-outline.js?v=20261120-r1';
 import {createSuperFeedback} from './super-smash-feedback.js';
 import {DEFAULT_FEEDBACK,FEEDBACK_PRESETS} from './feedback-presets.js';
@@ -24,11 +25,13 @@ const mode=new URLSearchParams(location.search).get('mode');
 // duo: two judging phones on ID0/ID1 plus a view-only phone V on the far side; V's video is the main screen
 // (docs/DUO_STAGE_TEST.md). `wide` covers both stages; `duo` only what differs.
 const mono=mode==='mono',duo=mode==='duo',wide=mode==='wide'||duo,approx=mono||wide;
+// The main screen is one phone's camera over WebRTC: the view phone V on the 2-camera stage, the only phone C0 on the 1-camera test.
+const MAINCAM=duo?'V':mono?'C0':null,hasMain=duo||mono;
 $('superPanel').hidden=approx;
 $('sourceMode').textContent=mono?'카메라 1대 · 근사 3D · source=mono_approx':duo?'판정 폰 2대 + 화면 폰 · 2대 무대 · 폰별 근사 3D · source=mono_approx':wide?'카메라 3대 가로 · 넓은 무대 · 폰별 근사 3D · source=mono_approx':'카메라 3대 · 삼각측량 · source=multi_view_test';
 $('occlusionControl').hidden=false;
 if(mono){document.body.classList.add('mono-mode');$('legacyLink').href='/test/mono3d/view.html';$('legacyLink').textContent='기존 1대 상자 시험';
-  $('depthControl').hidden=false;$('trackingDiagnosis').hidden=false;
+  $('depthControl').hidden=false;$('trackingDiagnosis').hidden=false;$('viewTransport').hidden=false;$('phoneHelp').after($('viewTransport'));   // the video line, outside the hidden stage group
   $('occlusionControl').hidden=false;
   $('phoneHelp').innerHTML='폰에서 <a href="/test/mono3d/">1대 근사 3D 시험</a>을 열고 마커 보정 → 몸 보정 → 측정까지 진행하세요. PC 화면으로 보내기를 켜면 됩니다. 깊이는 근사값입니다.';}
 if(wide){document.body.classList.add('wide-mode');$('legacyLink').hidden=true;
@@ -220,7 +223,7 @@ for (const id of (mono?['C0']:duo?['V','C0','C1']:['C0','C1','C2'])) {
   s.occlusion=new PersonOcclusion(s.scene);s.occlusionInputValid=false;s.effect=effectOverlay(div);
   // Duo main screen: V sends the real person's outline with a depth (its own segmentation); the judging phones'
   // joint bars hide what is behind the person only while that outline is missing.
-  if(id==='V'){div.classList.add('main-view');s.isView=true;s.personProxy=new TrackedPerson(s.scene,{occluder:true});
+  if(id===MAINCAM){div.classList.add('main-view');s.isView=true;if(duo)s.personProxy=new TrackedPerson(s.scene,{occluder:true});
     // WebRTC (2026-11-20): V's camera arrives directly; each new frame is drawn here and given to MediaPipe on the PC.
     s.rtcVideo=Object.assign(document.createElement('video'),{muted:true,playsInline:true,autoplay:true});
     s.rtcVideo.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
@@ -230,11 +233,28 @@ for (const id of (mono?['C0']:duo?['V','C0','C1']:['C0','C1','C2'])) {
     // Full screen (2026-11-24, user): only this matched view, with the building's collapse and elapsed time on top.
     const full=Object.assign(document.createElement('button'),{type:'button',id:'viewFullscreen',className:'view-full-button',textContent:'전체화면'});
     const hud=Object.assign(document.createElement('div'),{id:'viewHud',className:'view-hud'});
-    hud.innerHTML='<div class="hud-stats"><div><small>무너짐</small><b id="hudCollapse">0%</b></div><div><small>걸린 시간</small><b id="hudTime">0:00.0</b></div></div><div id="comboHud"></div><p id="hudNote"></p>';
-    div.append(hud,full);full.onclick=toggleViewFull;
+    hud.innerHTML='<div class="hud-stats"><div><small>무너짐</small><b id="hudCollapse">0%</b></div><div><small>걸린 시간</small><b id="hudTime">0:00.0</b></div><div><small id="hudSessionLabel">세션 · 대기</small><b id="hudSession">0.0초</b></div></div><div id="comboHud"></div><p id="hudNote"></p>';
+    // Session (2026-11-28, user): start/stop on the full screen, counted in seconds, stops by itself at 60 s.
+    // Once it has stopped (button or limit): name it (the server keeps what it recorded), download it, or start a new one.
+    const sess=Object.assign(document.createElement('div'),{id:'sessionActions',className:'session-actions'});
+    sess.innerHTML='<button type="button" id="sessionToggle">자유 동작 시작</button><button type="button" id="sessionDirected">지정 동작 시작</button><button type="button" id="sessionSave" hidden>저장하기</button><a id="sessionDownload" class="session-link" hidden>내려받기</a><button type="button" id="sessionList">저장 목록</button>';
+    const savePanel=Object.assign(document.createElement('form'),{id:'sessionSavePanel',className:'session-save',hidden:true});
+    savePanel.innerHTML='<label>저장 이름<input id="sessionName" maxlength="60" autocomplete="off" placeholder="예: P01 지정 동작"></label><button type="submit" id="sessionSaveOk">저장</button><button type="button" id="sessionSaveCancel">취소</button><p id="sessionSaveNote"></p>';
+    const listPanel=Object.assign(document.createElement('div'),{id:'sessionListPanel',className:'session-save session-listing',hidden:true});
+    listPanel.innerHTML='<b>서버에 저장된 세션</b><button type="button" id="sessionListClose">닫기</button><ul id="sessionListRows"></ul><p id="sessionListNote"></p>';
+    // Guided run (2026-11-28, user): before a session the options, during it the directed motions with a countdown.
+    const guide=Object.assign(document.createElement('div'),{id:'guidePanel',className:'session-guide'});
+    guide.innerHTML='<div id="guideOpts"><b class="guide-head">지정 동작 시작 · 동작 5개를 차례로 (자유 동작은 따로)</b><label>참가자 번호 <input type="number" id="guidedNo" min="1" max="99" value="1"></label><label class="guide-check"><input type="checkbox" id="guidedShuffle" checked> 순서 섞기</label><p id="guidedOrder"></p></div><div id="guideRun" hidden><small id="guidePhase"></small><b id="guideTitle"></b><p id="guideHow"></p><div class="guide-bar"><i id="guideFill"></i></div><small id="guideNext"></small></div>';
+    div.append(hud,full,sess,savePanel,listPanel,guide);full.onclick=toggleViewFull;
     comboHud=createComboHud($('comboHud'));
     const retry=Object.assign(document.createElement('button'),{type:'button',className:'combo-retry',textContent:'점수 초기화 · 다시 세우기'});
-    div.append(retry);retry.onclick=()=>$('restore').click();}
+    div.append(retry);retry.onclick=()=>$('restore').click();
+    sess.querySelector('#sessionToggle').onclick=toggleSession;sess.querySelector('#sessionDirected').onclick=()=>startSession('directed');sess.querySelector('#sessionSave').onclick=openSessionSave;
+    sess.querySelector('#sessionList').onclick=toggleSessionList;listPanel.querySelector('#sessionListClose').onclick=closeSessionList;
+    savePanel.onsubmit=e=>{e.preventDefault();saveSession(savePanel.querySelector('#sessionName').value);};
+    savePanel.querySelector('#sessionSaveCancel').onclick=closeSessionSave;
+    // Typing a name must not reach the page's own key handling (Escape would leave full screen).
+    for(const panel of [savePanel,listPanel,guide])panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){closeSessionSave();closeSessionList();}});}
 }
 // Duo full screen: the page (not the panel) goes full screen so the view keeps its own aspect ratio, centred.
 function setViewFull(on){document.body.classList.toggle('view-full',on);const b=$('viewFullscreen');if(b)b.textContent=on?'전체화면 끝내기':'전체화면';}
@@ -262,11 +282,163 @@ function viewHudText(now){
   return {collapse:`${percent}%`,time:buildingTimer.key?clockText((done?buildingTimer.doneAt:now)-buildingTimer.startAt):'—',
     note:done?(autoNextTimer!==null?'무너뜨림 · 곧 다음 건물':'무너뜨림'):guard||`파편 ${removed}/${total}개`,done};
 }
+// One session on this page: idle -> running -> stopped (by the button, or by itself after the limit). It counts from
+// the click; leaving full screen does not stop it. A new start replaces the stopped one.
+const session={state:'idle',startAt:0,wallStart:0,wallEnd:null,endAt:null,reason:null,savedName:null,server:null,sent:true,limitMs:60000,defaultLimitMs:60000,count:0,kind:'free',guide:null,guideSent:0,blastBefore:null};
+const SESSION_API=mono?'/api/test/mono3d/pck/sessions':'/api/test/duo3d/pck/sessions';
+const SESSION_ERRORS={bad_name:'사용할 수 없는 이름입니다',no_stopped_session:'서버에 기록된 세션이 없습니다 (서버에 연결되지 않은 채 진행됨)'};
+// The guided plan of the next run (or null): the order follows the participant number, the length is the whole timeline.
+function guidedPlan(){
+  const no=Math.max(1,Math.min(99,Math.trunc(Number($('guidedNo').value)||1))),shuffle=$('guidedShuffle').checked,order=guideOrder(no,shuffle);
+  return {no,shuffle,order,tl:guideTimeline(order,GUIDE_TIMES)};
+}
+// The directed session runs as the 1-camera mode does (2026-11-29, user): the building is the one picked before the start,
+// and one hit blows the whole of it away (wide blast), not the super smash. The stage's super mode is switched off for it.
+function prepareDirected(){
+  const superBox=$('duoSuper');
+  if(duo&&superBox?.checked){superBox.checked=false;superBox.onchange();}
+  const strength=Number($('pushStrength').value),radius=Number($('blastRadius').value)||3;
+  session.blastBefore={enabled:state?.blast_enabled===true,radius,strength};      // given back when the directed session ends
+  link.send({type:'multi3d_model_blast_config',enabled:true,radius:Math.max(3,radius),strength});
+}
+// What the directed session changed goes back (a free session after it plays the stage's own rules, e.g. the combo score).
+function endDirected(){
+  const before=session.blastBefore;session.blastBefore=null;
+  link.send({type:'multi3d_model_guard',ms:0});
+  if(before)link.send({type:'multi3d_model_blast_config',...before});
+}
+// Two kinds (2026-11-29, user): 'free' = 60 s of breaking buildings as one likes; 'directed' = the five motions in turn.
+function startSession(kind='free'){
+  const plan=kind==='directed'?guidedPlan():null;
+  if(plan)prepareDirected();
+  Object.assign(session,{state:'running',startAt:performance.now(),wallStart:Date.now(),wallEnd:null,endAt:null,reason:null,savedName:null,server:null,count:session.count+1,
+    kind,guide:plan,guideSent:0,restoreAt:null,limitMs:plan?plan.tl.total:session.defaultLimitMs});
+  const guided=plan&&{participant:plan.no,shuffle:plan.shuffle,order:plan.order,lead_s:GUIDE_TIMES.leadS,prep_s:GUIDE_TIMES.prepS,
+    motion_s:Object.fromEntries(plan.order.map(id=>[id,GUIDE_TIMES.motionS??GUIDE_MOTIONS.find(m=>m.id===id).sec])),ends_on_break:true};
+  session.sent=link.send(guided?{type:'duo_session_start',kind,guided}:{type:'duo_session_start',kind});   // the server records from here on; without it nothing is kept
+  if(!plan)link.send({type:'duo_session_marker',label:'free_start'});
+  closeSessionSave();closeSessionList();
+}
+function stopSession(reason,at=performance.now()){
+  if(session.state!=='running')return;
+  Object.assign(session,{state:'stopped',endAt:at,wallEnd:Date.now(),reason});link.send({type:'duo_session_stop',reason});
+  if(session.guide)endDirected();
+}
+function toggleSession(){if(session.state==='running')stopSession('manual');else startSession('free');}
+const sessionElapsed=now=>session.state==='idle'?0:Math.min(session.limitMs,Math.max(0,(session.endAt??now)-session.startAt));
+function openSessionSave(){
+  if(session.state!=='stopped')return;
+  closeSessionList();
+  const panel=$('sessionSavePanel'),input=$('sessionName');$('sessionSaveNote').textContent='';
+  panel.hidden=false;input.value=session.savedName??'';input.focus();input.select();
+}
+function closeSessionSave(){const p=$('sessionSavePanel');if(p)p.hidden=true;}
+// The name is given to the server, which moves the recorded session to a folder of that name.
+function saveSession(rawName){
+  const name=String(rawName).trim(),note=$('sessionSaveNote');
+  if(session.state!=='stopped')return;
+  if(!name){note.textContent='저장 이름을 입력하세요';return;}
+  note.textContent=link.send({type:'duo_session_save',name})?'저장 중…':'서버에 연결되지 않아 저장할 수 없습니다';
+}
+// The server's answer to start / stop / save (and its state when this page connects).
+function onServerSession(m){
+  session.server=m;
+  if(m.state==='saved'&&session.state==='stopped'){
+    if(session.guide&&session.savedName===null)$('guidedNo').value=String(Math.min(99,(Number($('guidedNo').value)||0)+1));   // the next participant
+    session.savedName=m.name;closeSessionSave();
+  }
+  else if(m.state==='error'&&!$('sessionSavePanel').hidden)$('sessionSaveNote').textContent=SESSION_ERRORS[m.code]??`저장하지 못했습니다 (${m.code})`;
+}
+const bytesText=n=>n>=1048576?`${(n/1048576).toFixed(1)} MB`:`${Math.max(1,Math.round(n/1024))} KB`;
+function closeSessionList(){const p=$('sessionListPanel');if(p)p.hidden=true;}
+async function toggleSessionList(){
+  const panel=$('sessionListPanel');if(!panel.hidden){closeSessionList();return;}
+  closeSessionSave();panel.hidden=false;
+  const rows=$('sessionListRows'),note=$('sessionListNote');rows.replaceChildren();note.textContent='불러오는 중…';
+  try{
+    const answer=await fetch(SESSION_API,{cache:'no-store'});if(!answer.ok)throw new Error(answer.status);
+    const {sessions}=await answer.json();note.textContent=sessions.length?'':'저장된 세션이 없습니다';
+    for(const item of sessions){
+      const li=document.createElement('li'),a=Object.assign(document.createElement('a'),{href:`${SESSION_API}/${encodeURIComponent(item.name)}.zip`,download:`${item.name}.zip`,textContent:'내려받기'});
+      const when=item.started_at?new Date(item.started_at).toLocaleString('ko-KR',{hour12:false}):'';
+      li.append(Object.assign(document.createElement('div'),{textContent:`${item.name} · ${when} · ${((item.duration_ms??0)/1000).toFixed(1)}초 · 사진 ${item.frames}장 · ${bytesText(item.size_bytes)}${item.dropped?` · 놓침 ${item.dropped}`:''}`}),a);
+      rows.append(li);
+    }
+  }catch(error){note.textContent=`목록을 불러오지 못했습니다 (${error.message})`;}
+}
+const SESSION_LABEL={idle:'세션 · 대기',running:'진행 중',manual:'중지함',timeout:'60초 종료'};
+const BREAK_SHOW_MS=2000;   // how long a broken building stays in view before the next preparation restores it
+const KIND_LABEL={free:'자유 동작',directed:'지정 동작'};
+// The directed run: each time it enters a segment, what that segment starts is written on the server. A new building
+// (restored) that cannot be hit stands for each preparation; a motion ends the moment its building breaks.
+function runGuide(now){
+  const g=session.guide;if(!g||session.state!=='running')return;
+  let ms=now-session.startAt,seg=guideAt(g.tl,ms).seg;
+  if(seg?.kind==='do'&&buildingTimer.doneAt!==null&&buildingTimer.doneAt>=session.startAt+seg.start){
+    g.tl=guideSkip(g.tl,ms);session.limitMs=g.tl.total;
+  }
+  const at=guideAt(g.tl,ms),upTo=at.done?g.tl.segs.length:at.index;
+  while(session.guideSent<=upTo){
+    const entering=g.tl.segs[session.guideSent];
+    if(entering?.kind==='lead'||entering?.kind==='prep'){
+      // The first building is whole at once; after a motion the broken one stays in view for a moment (2026-11-29, user:
+      // the break was not to be seen) and is restored then. The whole preparation is guarded either way.
+      if(session.guideSent===0)$('restore').onclick();
+      else session.restoreAt=session.startAt+entering.start+Math.min(BREAK_SHOW_MS,(entering.end-entering.start)*.4);
+      link.send({type:'multi3d_model_guard',ms:entering.end-entering.start});
+    }
+    for(const marker of guideMarkers(g.tl,session.guideSent))link.send({type:'duo_session_marker',...marker});
+    session.guideSent++;
+  }
+  if(session.restoreAt!==null&&now>=session.restoreAt){session.restoreAt=null;$('restore').onclick();}
+}
+function guideOrderText(){
+  const plan=guidedPlan(),doSeg=plan.tl.segs.find(s=>s.kind==='do'),text=`순서: ${plan.order.map(motionLabel).join(' → ')} · 동작마다 준비 ${GUIDE_TIMES.prepS}초(무적) + 최대 ${(doSeg.end-doSeg.start)/1000}초 · 부서지면 바로 다음 · 최대 약 ${Math.round(plan.tl.total/1000)}초`;
+  const el=$('guidedOrder');if(el.textContent!==text)el.textContent=text;
+}
+function renderGuide(now){
+  const opts=$('guideOpts');if(!opts)return;
+  const g=session.guide,running=session.state==='running';
+  $('guidePanel').hidden=running&&!g;opts.hidden=running;$('guideRun').hidden=!(running&&g);
+  if(!running){guideOrderText();return;}
+  if(!g)return;
+  const at=guideAt(g.tl,now-session.startAt);if(at.done)return;
+  const seg=at.seg,secs=Math.max(0,Math.ceil(at.remainingMs/1000)),count=g.order.length,how=id=>GUIDE_MOTIONS.find(m=>m.id===id).how;
+  const upcoming=g.tl.segs.slice(at.index+1).find(s=>s.kind==='prep');
+  let phase,title,text,next='';
+  if(seg.kind==='lead'){phase='지정 동작 · 시작 준비 (건물 무적)';title=`${secs}`;text='카메라에 머리부터 발끝까지 보이게 서세요';next=`첫 동작: ${motionLabel(g.order[0])}`;}
+  else if(seg.kind==='prep'){phase=`준비 · ${seg.index+1}/${count} (건물 무적)`;title=`${motionLabel(seg.id)} · ${secs}`;text=how(seg.id);next='준비 시간에는 건물이 부서지지 않습니다';}
+  else{phase=`지금! · ${seg.index+1}/${count}`;title=`${motionLabel(seg.id)} · ${secs}초`;text=how(seg.id);next=upcoming?`부서지면 바로 다음: ${motionLabel(upcoming.id)}`:'부서지면 끝납니다';}
+  const el=$('guideRun');el.dataset.kind=seg.kind;
+  $('guidePhase').textContent=phase;$('guideTitle').textContent=title;$('guideHow').textContent=text;$('guideNext').textContent=next;
+  $('guideFill').style.width=`${Math.round((seg.kind==='prep'||seg.kind==='lead'?1-at.progress:at.progress)*100)}%`;
+}
+function updateSession(now){
+  runGuide(now);                                           // before the stop: the last markers belong to the session
+  if(session.state==='running'&&now-session.startAt>=session.limitMs)stopSession('timeout',session.startAt+session.limitMs);
+  renderGuide(now);
+  const b=$('sessionToggle');if(!b)return;
+  const stopped=session.state==='stopped',running=session.state==='running',key=stopped?session.reason:session.state;
+  b.textContent=running?'세션 중지':stopped?'자유 동작 다시 시작':'자유 동작 시작';
+  $('sessionDirected').hidden=running;$('sessionDirected').textContent=stopped?'지정 동작 다시 시작':'지정 동작 시작';
+  b.classList.toggle('running',running);
+  $('sessionSave').hidden=!stopped;if(!stopped)closeSessionSave();
+  const download=$('sessionDownload'),saved=stopped&&session.savedName;
+  download.hidden=!saved;
+  if(saved){const file=session.server?.name??session.savedName,href=`${SESSION_API}/${encodeURIComponent(file)}.zip`;if(download.getAttribute('href')!==href){download.href=href;download.download=`${file}.zip`;}}
+  $('sessionList').hidden=running;if(running)closeSessionList();
+  const kindName=session.state==='idle'?'':`${KIND_LABEL[session.kind]} 세션 · `;
+  $('hudSessionLabel').textContent=(session.state==='idle'?SESSION_LABEL.idle:kindName+(key==='timeout'&&session.guide?'안내 끝':SESSION_LABEL[key]))+(session.state!=='idle'&&!session.sent?' · 서버 미연결(기록 안 됨)':'')+(saved?' · 저장함':'');
+  $('hudSession').textContent=`${(sessionElapsed(now)/1000).toFixed(1)}초`;
+}
 function updateViewHud(now){
-  if(!duo)return;
+  if(!hasMain||(!duo&&!document.body.classList.contains('view-full')))return;   // the duo page shows it in the page too (combo HUD)
   const t=viewHudText(now);$('hudCollapse').textContent=t.collapse;$('hudTime').textContent=t.time;$('hudNote').textContent=t.note;
   $('viewHud').classList.toggle('done',t.done);
-  $('comboHud').hidden=state?.smash_mode==='super_smash';comboHud?.draw();
+  // The combo score belongs to the free session only (2026-11-29, user): hidden before a session and during a directed one.
+  const showCombo=duo&&session.kind==='free'&&session.state!=='idle'&&state?.smash_mode!=='super_smash';
+  $('comboHud').hidden=!showCombo;document.querySelector('.combo-retry').hidden=!(showCombo&&session.state==='running');   // the score stays after the stop, the retry button does not
+  if(showCombo)comboHud?.draw();
 }
 let previewRequest=0;
 // Super feedback: the 3-camera mode on C0, and the duo stage (2026-11-24, user: on/off there too) on V's main view.
@@ -413,7 +585,7 @@ function syncState(m) {
   // Wide stage scene ids carry spacing and height; the list shows the zone it was built from.
   const selected=wide?m.stage?.zone_id:desired;
   if(scenePending&&selected===$('sceneSelect').value){scenePending=false;status('구역 준비 완료 · 손목/마우스로 타격하세요');}
-  checkAutoNext(m);if(duo)trackBuildingTimer(m);
+  checkAutoNext(m);if(hasMain)trackBuildingTimer(m);
   const reset=epoch!==m.epoch;
   if(reset)hitEffect.clear();
   observeHit(m);
@@ -476,6 +648,14 @@ function onMessage(m){
     if(controlPending?.request_id===m.request_id){controlPending.ack=m;completeControl();}return;
   }
   if(m.body_calibration&&m.model_test)m.model_test.body_calibration=m.body_calibration;
+  if(hasMain&&m.type==='duo_session'){onServerSession(m);return;}
+  if(mono){
+    // WebRTC (1 camera): the phone's video comes straight here; the server relays only the signalling.
+    if(m.type==='rtc_signal'&&m.from==='C0'){rtcReceiver.onSignal(m.data);return;}
+    if(m.type==='rtc_signal_failed'){rtcReceiver.failed(m.reason??'not_connected');return;}
+    if(m.type==='rtc_hello')return;
+    if(m.type==='mono3d_status')rtcReceiver.setWanted(!!m.phone_connected);
+  }
   if(mono){
     if(m.type==='mono3d_calib'&&m.camera&&m.K&&m.image)m={...m,type:'multi3d_calib',camera_id:'C0',...m.camera};
     else if(m.type==='mono3d_jpeg')m={...m,type:'multi3d_jpeg',camera_id:'C0'};
@@ -491,6 +671,7 @@ function onMessage(m){
     }else if(m.type==='mono3d_status'&&!m.phone_connected){frameAt=0;lastJoints={};personJoints={};personAt=-Infinity;const c=cameras.get('C0');c.calibrated=false;c.img.hidden=true;c.occlusionInputValid=false;c.occlusion.clear();c.jpegVersion++;return;}
   }
   if(duo){
+    if(m.type==='duo_session'){onServerSession(m);return;}
     if(m.type==='rtc_signal'&&m.from==='V'){rtcReceiver.onSignal(m.data);return;}
     if(m.type==='rtc_signal_failed'){rtcReceiver.failed(m.reason??'not_connected');return;}
     if(m.type==='rtc_hello')return;
@@ -580,7 +761,7 @@ function depthTexture(d){
   return t;
 }
 function onRtcFrame(){
-  const c=cameras.get('V'),v=c?.rtcVideo;if(!v?.srcObject)return;
+  const c=cameras.get(MAINCAM),v=c?.rtcVideo;if(!v?.srcObject)return;
   v.requestVideoFrameCallback(onRtcFrame);
   const w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
   if(c.frame.width!==w||c.frame.height!==h){c.frame.width=w;c.frame.height=h;}
@@ -595,21 +776,21 @@ function onRtcFrame(){
   else c.visualDepthValid=false;
 }
 const rtcReceiver=createRtcReceiver({
-  send:data=>link.send({type:'rtc_signal',to:'V',data}),
-  onStream:stream=>{const c=cameras.get('V');c.rtcVideo.srcObject=stream;c.rtcVideo.play().catch(()=>{});c.rtcVideo.requestVideoFrameCallback(onRtcFrame);},
+  send:data=>link.send({type:'rtc_signal',to:MAINCAM,data}),
+  onStream:stream=>{const c=cameras.get(MAINCAM);c.rtcVideo.srcObject=stream;c.rtcVideo.play().catch(()=>{});c.rtcVideo.requestVideoFrameCallback(onRtcFrame);},
   onChange:()=>{},
 });
 let rtcFpsAt=0,rtcFpsFrames=0,rtcStats=null;
 const RTC_TEXT={idle:'화면 폰 연결 대기',connecting:'연결 중',phone_not_ready:'화면 폰 카메라 시작 대기',disabled:'화면 폰이 JPEG 방식 선택',failed:'연결 실패 · 다시 시도 중'};
 function showViewTransport(now){
-  const c=cameras.get('V');if(!c)return;
+  const c=cameras.get(MAINCAM);if(!c)return;
   if(now-rtcFpsAt>=1000){c.rtcFps=(c.rtcFrames-rtcFpsFrames)*1000/Math.max(1,now-rtcFpsAt);rtcFpsAt=now;rtcFpsFrames=c.rtcFrames;
     rtcReceiver.stats().then(s=>{rtcStats=s;});}
   const live=now-c.rtcFrameAt<1000;
   if(!live&&!c.frame.hidden){c.frame.hidden=true;}
   const s=rtcStats,jitter=s?.jitterBufferDelay&&s?.jitterBufferEmittedCount?` · 수신 대기 ${(1000*s.jitterBufferDelay/s.jitterBufferEmittedCount).toFixed(0)}ms`:'';
-  $('viewTransport').textContent=live?`V 영상: WebRTC 직접 · ${c.frame.width}×${c.frame.height} · ${c.rtcFps.toFixed(0)}장/초${jitter}${c.outlineMs!==null?` · 윤곽 PC 계산 ${c.outlineMs.toFixed(0)}ms`:''}`
-    :`V 영상: JPEG 서버 중계 · WebRTC ${RTC_TEXT[rtcReceiver.status]??rtcReceiver.status}`;
+  $('viewTransport').textContent=live?`${MAINCAM} 영상: WebRTC 직접 · ${c.frame.width}×${c.frame.height} · ${c.rtcFps.toFixed(0)}장/초${jitter}${c.outlineMs!==null?` · 윤곽 PC 계산 ${c.outlineMs.toFixed(0)}ms`:''}`
+    :`${MAINCAM} 영상: JPEG 서버 중계 · WebRTC ${RTC_TEXT[rtcReceiver.status]??rtcReceiver.status}`;
 }
 $('applySpacing').onclick=()=>{if(!$('stageSpacing').reportValidity())return;
   scenePending=link.send({type:'wide3d_stage_config',spacing_m:Number($('stageSpacing').value)});if(scenePending)status('마커 간격 적용 중… 구역을 다시 배치합니다.');};
@@ -645,6 +826,7 @@ function checkAutoNext(m){
   if(!approx)return;
   const comboMode=duo&&!!m.combo&&m.smash_mode!=='super_smash';
   if(duo){$('autoNextPercent').disabled=$('autoNextDelay').disabled=comboMode;$('autoNextDelay').closest('label').hidden=comboMode;if(comboMode)$('autoNextPercent').value=80;}
+  if(session.state==='running'&&session.guide){cancelAutoNext();return;}   // the directed session restores the building itself
   if(!$('autoNext').checked){cancelAutoNext();$('autoNextStatus').textContent='';return;}
   const total=m.fragment_count||0,removed=m.removed_ids?.length??0;
   const need=autoNextNeed(total);
@@ -760,7 +942,7 @@ function draw(now){
     }
   }
   const live=connected&&now-frameAt<500;
-  updateSuperUi(now);updateViewHud(now);
+  updateSuperUi(now);updateSession(now);updateViewHud(now);
   if(state?.smash_mode==='super_smash'&&!presentable()&&feedback?.info().screen.active&&!feedback.info().screen.preview){feedback.cancel('presentation_lost');physics?.stopSuper();}
   if(physics&&state?.smash_mode==='super_smash')for(const s of scenes)for(const [id,n] of s.nodes)if(physics.superHidden.has(id))n.visible=false;
   const personLive=connected&&now-personAt<500;
@@ -778,11 +960,11 @@ function draw(now){
     s.outer.visible=s===orbit||(connected&&s.calibrated&&now-s.lastImage<1500);
     if(s.occlusion){
       // V's outline carries its own depth (judging joints or its own feet), so it does not wait for a judging frame.
-      const inputOk=s.isView?s.visualDepthValid:(s.occlusionInputValid||s.visualDepthValid)&&live;
+      const inputOk=duo&&s.isView?s.visualDepthValid:(s.occlusionInputValid||s.visualDepthValid)&&live;   // 1 camera: a valid joint frame or the PC's own outline
       const fresh=connected&&s.calibrated&&now-s.lastImage<1500&&now-(s.depthAt??-Infinity)<500&&inputOk;
       if(!fresh)s.occlusion.clear();
       s.occlusion.update(fresh&&$('personOcclusion').checked);
-      if(!duo||s.isView)$('occlusionStatus').textContent=!$('personOcclusion').checked?'사람 뒤 가림 OFF':s.occlusion.mesh.visible?(s.isView?'V 실제 사람 윤곽 가림 · 근사 깊이':'사람 뒤 가림 적용 · 근사 깊이'):(s.isView&&personLive&&s.calibrated?'V 윤곽 없음 · 판정 관절 막대로 대신 가림':s.occlusionReason??'사람 뒤 가림 대기 · 유효한 깊이/윤곽 필요');
+      if(!duo||s.isView)$('occlusionStatus').textContent=!$('personOcclusion').checked?'사람 뒤 가림 OFF':s.occlusion.mesh.visible?(duo&&s.isView?'V 실제 사람 윤곽 가림 · 근사 깊이':'사람 뒤 가림 적용 · 근사 깊이'):(duo&&s.isView&&personLive&&s.calibrated?'V 윤곽 없음 · 판정 관절 막대로 대신 가림':s.occlusionReason??'사람 뒤 가림 대기 · 유효한 깊이/윤곽 필요');
     }
     s.personProxy?.update(personJoints,personLive&&s.calibrated&&$('personOcclusion').checked&&!s.occlusion?.mesh.visible);
     s.renderer.render(s.scene,s.camera);
@@ -809,14 +991,16 @@ window.buildingFragmentTest=Object.freeze({previewImpact:originPx=>feedback?.pre
     const v=n.getWorldPosition(new THREE.Vector3()).project(orbit.camera);
     return {id,x:v.x,y:v.y,z:v.z,buildingId:colliderData.fragments.find(f=>f.fragment_id===id)?.building_id};
   }).filter(p=>Math.abs(p.x)<.98&&Math.abs(p.y)<.98&&p.z>0&&p.z<1).sort((a,b)=>a.z-b.z);
-},snapshot:()=>({ready,connected,removed:state?.removed_ids??[],score:state?.score??0,epoch,
+},setSessionLimit:ms=>{session.limitMs=ms;session.defaultLimitMs=ms;},setGuideTimes:times=>Object.assign(GUIDE_TIMES,times),sendToServer:m=>link.send(m),startSession:kind=>startSession(kind),snapshot:()=>({ready,connected,removed:state?.removed_ids??[],score:state?.score??0,epoch,
   nextPreload:duoPreload?{sceneId:duoPreload.id,ready:!!duoPreload.data}:null,
   placement:state?.placement,super:feedback?.info()??null,modelState:state,viewerId,controlPending,
   sceneId:loadedScene,buildingCount,loadingScene,fixedSize,buildings:sceneBuildings,
   removedBuildings:colliderData?[...new Set(colliderData.fragments.filter(f=>state?.removed_ids.includes(f.fragment_id)).map(f=>f.building_id))]:[],
   physics:physics?.snapshot()??null,fps,frameCpuMs:renderMs,collapse:state?.collapse,
   blastEnabled:state?.blast_enabled,autoNextPending:autoNextTimer!==null,
-  viewFull:duo?{on:document.body.classList.contains('view-full'),hud:viewHudText(performance.now())}:null,
+  viewFull:hasMain?{on:document.body.classList.contains('view-full'),hud:viewHudText(performance.now())}:null,
+  rtcMain:hasMain?(c=>({status:rtcReceiver.status,frames:c.rtcFrames,live:performance.now()-c.rtcFrameAt<1000,width:c.frame.width,height:c.frame.height,frameVisible:!c.frame.hidden,outlineMs:c.outlineMs}))(cameras.get(MAINCAM)):null,
+  session:hasMain?{state:session.state,reason:session.reason,elapsedMs:sessionElapsed(performance.now()),limitMs:session.limitMs,count:session.count,savedName:session.savedName,server:session.server,sent:session.sent,kind:session.kind,guide:session.guide?{order:session.guide.order,total:session.guide.tl.total,sent:session.guideSent,participant:session.guide.no}:null,saveOpen:!!$('sessionSavePanel')&&!$('sessionSavePanel').hidden,listOpen:!!$('sessionListPanel')&&!$('sessionListPanel').hidden}:null,
   stage:state?.stage??null,owner:stageOwner,borrowed:stageBorrowed,markerX:markers.children.map(m=>m.position.x),
   cameraPanels:[...cameras].map(([id,c])=>{const r=c.div.getBoundingClientRect();return {id,x:r.x,y:r.y,width:r.width,height:r.height,visible:!c.img.hidden};}),
   occlusion:cameras.get('C0').occlusion.snapshot(),person:trackedPerson.snapshot(),
