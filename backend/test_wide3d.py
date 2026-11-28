@@ -26,7 +26,8 @@ server only shifts it by that offset; nothing is triangulated. The phone whose m
 person judges the hits (with hysteresis), so one swing is never judged from two phones' different estimates.
 A wrist/ankle the judging phone cannot see is borrowed from a neighbour that sees the same person right now; when
 a joint's source phone changes, only that joint's path is cut, so the jump between two estimates is never a swing.
-Results stay `source: mono_approx`. Nothing is stored on disk. Protected by the normal access key.
+Results stay `source: mono_approx`. Nothing is stored on disk unless the PC starts a recorded session
+(duo_session_start/stop/save, backend/pck_recorder.py, docs/DUO_STAGE_TEST.md). Protected by the normal access key.
 
 duo super smash (2026-11-24, user: "그 기능 2대 무대에서도 on/off"): with duo_super on, one hit of the judging phone
 breaks the whole stage set and the PC plays the chosen 3-camera super feedback preset on V's view. The judging rule
@@ -54,6 +55,7 @@ from .combo_scoring import ComboScoring, CLEAR_PERCENT
 from .fragment_test import FragmentTest, model_command
 from .super_smash import FEEDBACK_PRESETS, SuperSmash
 from .model_strike import Placement
+from .pck_recorder import PckRecorder, SESSION_COMMANDS, add_session_routes, run_session_command
 
 CAMERAS = ("C0", "C1", "C2")    # the wide layout; see LAYOUTS
 VIEW_CAMERA = "V"
@@ -73,6 +75,7 @@ AUTO_SPACING_MIN_M = 0.005       # duo: V's measured spacing replaces the stage 
 STALE_MS = 400                   # a phone's last valid frame older than this cannot judge
 SWITCH_MARGIN_M = 0.15           # another phone takes over only when the person is this much closer to its marker
 BLAST_RADIUS_M = 0.6             # default blast reach: one building in one section, not the whole row
+VIEW_RECORD_GAP_MS = 220         # a recorded session keeps at most one still of the view phone per this long
 BORROW_MAX_AGE_MS = 150          # a borrowed joint must be this fresh (it is judged at the owner's frame time)
 BORROW_ANCHOR_TOLERANCE_M = 0.4  # the neighbour's person must stand this close to the owner's person (same person)
 BORROW_JOINTS = ("left_wrist", "right_wrist", "left_ankle", "right_ankle")
@@ -219,6 +222,10 @@ class WideStage:
         self.preload_task = None
         self.preload_scene = None
         self.input_modes: dict[str, str] = {}   # phone -> live | synthetic | replay (from ?input_mode=)
+        self.recorder = PckRecorder()           # user-test session files (only while the PC has a session running)
+        self.raw_calibs: dict[str, dict] = {}   # camera -> the mono3d_calib message as received (written at session start)
+        self.raw_view_calib: dict | None = None  # duo: V's wide3d_view_calib as received
+        self.recording_told = False             # what the phones were last told about a running session
 
     def super_on(self) -> bool:
         return self.smash is not None and self.smash.mode == "super_smash"
@@ -435,6 +442,7 @@ class WideStage:
             # The view phone solves its pose from these marker positions; a spacing change makes it solve again.
             phone.send({"type": "mono3d_status", "phone_connected": True, "viewers": len(self.viewers),
                         "camera": camera, "owner": self.owner, "layout": self.layout, "spacing_m": self.spacing,
+                        "recording": self.recorder.active is not None, "judging": self.model is not None,
                         "markers": {int(c[1:]): self.marker_x(c) for c in self.cameras},
                         "view_calibrated": self.view_calib is not None if camera == VIEW_CAMERA else None})
 
@@ -519,11 +527,12 @@ class WideStage:
                 "borrowed": self.borrowed() if camera == self.owner else {}}, state
 
     def forget(self, camera: str) -> None:
-        for store in (self.calibs, self.jpegs, self.frames):
+        for store in (self.calibs, self.jpegs, self.frames, self.raw_calibs):
             store.pop(camera, None)
         if camera == VIEW_CAMERA:
             before = self.correction_key()
             self.view_calib = None
+            self.raw_view_calib = None
             self.view_layout = None
             self.last_outline = None
             self.refresh_correction(before)
@@ -582,8 +591,32 @@ def stage_router(layout: str) -> APIRouter:
             return
         target.send({"type": "rtc_signal", "from": sender, "data": data})
 
+    async def session_command(peer: Peer, m: dict) -> None:
+        """PC -> server: start / stop / name the recorded user-test session; every PC gets the new state."""
+        info = {"layout": layout, "cameras": list(phone_ids), "spacing_m": hub.spacing, "zone_id": hub.zone_id,
+                "super": hub.super_on(), "input_modes": dict(hub.input_modes)}
+        packet = await run_session_command(hub.recorder, m, info, now_ms(), dict(hub.raw_calibs), hub.raw_view_calib)
+        if packet is None:
+            return
+        if packet["state"] == "error":
+            peer.send(packet)
+            return
+        for viewer in hub.viewers:
+            viewer.send(packet)
+        sync_recording()
+
+    def sync_recording() -> None:
+        """Tells the phones when a session starts or ends (the view phone then sends stills even over WebRTC)."""
+        now = hub.recorder.recording()
+        if now != hub.recording_told:
+            hub.recording_told = now
+            hub.broadcast_status()
+
     async def viewer_command(peer: Peer, m: dict) -> None:
         kind = m.get("type")
+        if kind in SESSION_COMMANDS:
+            await session_command(peer, m)
+            return
         delivery = "update"
         async with hub.lock:
             old_epoch = hub.model.epoch
@@ -678,6 +711,8 @@ def stage_router(layout: str) -> APIRouter:
         async with hub.lock:
             changed = hub.calibs.get(camera) != calib
             hub.calibs[camera] = calib
+            hub.raw_calibs[camera] = m
+            hub.recorder.calib(camera, m, now_ms())
             ref = body_reference(calib)
             owner_redo = ref and hub.reference and hub.reference.get("camera_id") == camera and ref["id"] != hub.reference["id"]
             if ref and (hub.reference is None or owner_redo):
@@ -703,6 +738,8 @@ def stage_router(layout: str) -> APIRouter:
                 peer.send({"type": "error", "code": code, "detail": str(exc)[:200], "spacing_m": hub.spacing})
                 return
             hub.refresh_correction(before)
+            hub.raw_view_calib = m
+            hub.recorder.view_calib(m, now_ms())
             packet = hub.view_packet()
         for viewer in hub.viewers:
             viewer.send(packet)
@@ -732,6 +769,7 @@ def stage_router(layout: str) -> APIRouter:
                 if c in hub.jpegs:
                     peer.send(hub.jpegs[c])
             peer.send(hub.model_packet(delivery="snapshot"))
+            peer.send({"type": "duo_session", **hub.recorder.status()})
         else:
             old = hub.phones.get(camera)
             hub.phones[camera] = peer
@@ -785,6 +823,16 @@ def stage_router(layout: str) -> APIRouter:
                     elif kind == "mono3d_frame":
                         async with hub.lock:
                             frame, state = hub.on_frame(camera, m)
+                            t_rec = now_ms()
+                            hub.recorder.joints(camera, camera == hub.owner, m, t_rec)
+                            hub.recorder.stage_joints(camera, frame, t_rec)
+                            if isinstance(state, dict) and state.get("event"):
+                                hub.recorder.event(state["event"], state.get("score"), t_rec)
+                                hit = state["event"]
+                                if hit.get("joint"):   # 2026-11-29: the phone whose estimate hit plays the sound, not its own guess
+                                    source = hub.phones.get(hub.joint_sources.get(hit["joint"], hub.owner))
+                                    if source is not None:
+                                        source.send({"type": "mono3d_hit", "joint": hit["joint"], "event_id": hit.get("event_id")})
                             for viewer in hub.viewers:
                                 viewer.send_video(f"frame:{camera}", frame)
                             view = hub.phones.get(VIEW_CAMERA) if hub.has_view else None
@@ -797,6 +845,11 @@ def stage_router(layout: str) -> APIRouter:
                     elif kind == "mono3d_jpeg":
                         if not isinstance(m.get("data"), str) or not m["data"].startswith("data:image/jpeg;base64,"):
                             raise ValueError("jpeg data URL expected")
+                        hub.recorder.jpeg(camera, m.get("t_ms"), m["data"], now_ms(),
+                                          VIEW_RECORD_GAP_MS if camera == VIEW_CAMERA else 0.0)
+                        if m.get("record_only") is True and camera == VIEW_CAMERA:
+                            sync_recording()      # a still for the session only: not shown on the PC, never queued for it
+                            continue
                         occlusion, keep, mask_t = m.get("occlusion"), False, m.get("t_ms")
                         if m.get("occlusion_keep") is True and camera == VIEW_CAMERA:
                             # A video-only frame: re-attach the last outline, so a dropped outline frame is not lost.
@@ -834,6 +887,8 @@ def stage_router(layout: str) -> APIRouter:
                 log.info("%s3d %s disconnected", layout, camera)
             hub.broadcast_status()
             await peer.stop()
+
+    add_session_routes(router, f"/api/test/{layout}3d/pck", hub.recorder)
 
     return router
 
