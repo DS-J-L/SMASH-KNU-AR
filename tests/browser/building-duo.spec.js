@@ -452,3 +452,70 @@ test('duo directed session (2026-11-29): it runs as the 1-camera mode does, whol
   await expect.poll(async()=>(await snap()).blastEnabled).toBe(false);                    // what the directed session changed goes back
   expect(errors).toEqual([]);
 });
+
+test('duo depth fusion (2026-11-30): switch on the PC, the PC forwards the view phone 2D pose, the status line shows it',async({page})=>{
+  test.setTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.__sent=[];const send=WebSocket.prototype.send;
+    WebSocket.prototype.send=function(d){try{if(typeof d==='string'&&d.includes('duo_view_'))window.__sent.push(JSON.parse(d));}catch{}return send.call(this,d);};});
+  await page.goto('/test/building/?mode=duo&key=fragment-test');
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().ready),{timeout:60000}).toBe(true);
+  await page.evaluate(async viewCalib=>{
+    const u=new URL('/ws/test/duo3d?role=phone&camera=V&key=fragment-test',location.href);u.protocol='ws:';
+    const ws=new WebSocket(u);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});window.duoV=ws;ws.send(JSON.stringify(viewCalib));
+  },view(2));
+  const sw=page.locator('#viewDepth');
+  await expect(sw).toBeVisible();await expect(sw).toBeChecked();
+  await expect(page.locator('#stageStatus')).toContainText('판정 깊이 보정(화면 폰 관절) 켜짐 · 화면 폰 관절 수신 없음');
+  // 33 MediaPipe landmarks; only the 8 needed ones are sent, normalised, with visibility.
+  await page.evaluate(()=>{const l=Array.from({length:33},(_,i)=>({x:.3+i*.01,y:.4,visibility:.9}));window.buildingFragmentTest.sendViewPose(l);});
+  const sent=await page.evaluate(()=>window.__sent.filter(m=>m.type==='duo_view_pose'));
+  expect(sent).toHaveLength(1);expect(Object.keys(sent[0].joints).sort()).toEqual(['left_ankle','left_hip','left_shoulder','left_wrist','right_ankle','right_hip','right_shoulder','right_wrist']);
+  expect(sent[0].joints.right_wrist).toEqual([.46,.4,.9]);
+  await expect(page.locator('#stageStatus')).not.toContainText('화면 폰 관절 수신 없음');
+  await expect(page.locator('#stageStatus')).toContainText('판정 깊이 보정(화면 폰 관절) 켜짐 · 적용 없음');
+  await page.evaluate(()=>window.buildingFragmentTest.sendViewPose(null));
+  expect(await page.evaluate(()=>window.__sent.filter(m=>m.type==='duo_view_pose').length)).toBe(1);   // no person: nothing sent
+  await sw.uncheck();
+  await expect(page.locator('#stageStatus')).toContainText('판정 깊이 보정(화면 폰 관절) 꺼짐');
+  expect(await page.evaluate(()=>window.__sent.filter(m=>m.type==='duo_view_depth').map(m=>m.enabled))).toEqual([false]);
+  await sw.check();
+  await expect(page.locator('#stageStatus')).toContainText('판정 깊이 보정(화면 폰 관절) 켜짐');
+  await page.evaluate(()=>window.duoV.close());
+  expect(errors).toEqual([]);
+});
+
+test('main screen mirror (2026-11-30): picture and building flip, text does not, and it is remembered',async({page})=>{
+  test.setTimeout(90000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/test/building/?mode=duo&key=fragment-test');
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().ready),{timeout:60000}).toBe(true);
+  const box=page.locator('#viewMirror');await expect(box).toBeVisible();await expect(box).not.toBeChecked();
+  const flips=()=>page.evaluate(()=>{const main=document.querySelector('.camera.main-view'),t=el=>getComputedStyle(el).transform;
+    return {canvases:[...main.querySelectorAll(':scope>canvas')].map(c=>{c.hidden=false;return t(c);}),hud:t(main.querySelector('.view-hud')),other:t(document.querySelector('.camera:not(.main-view)>canvas'))};});
+  let f=await flips();expect(f.canvases.every(x=>x==='none')).toBe(true);
+  await box.check();
+  f=await flips();expect(f.canvases.length).toBeGreaterThan(1);expect(f.canvases.every(x=>x==='matrix(-1, 0, 0, 1, 0, 0)')).toBe(true);
+  expect(f.hud).toBe('none');expect(f.other).toBe('none');     // text and the judging phones' small views stay as they are
+  await page.reload();
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().ready),{timeout:60000}).toBe(true);
+  await expect(page.locator('#viewMirror')).toBeChecked();
+  f=await flips();expect(f.canvases.every(x=>x==='matrix(-1, 0, 0, 1, 0, 0)')).toBe(true);
+  await page.locator('#viewMirror').uncheck();
+  f=await flips();expect(f.canvases.every(x=>x==='none')).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('duo orientation (2026-11-30): the drawn building fills the same box as the server colliders, long side along the row',async({page})=>{
+  test.setTimeout(150000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/test/building/?mode=duo&key=fragment-test');
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().ready),{timeout:60000}).toBe(true);
+  // s04, s06: turned about 55 and 77 degrees; s41, s46: long thin, squeezed along the row.
+  for(const set of ['s04','s06','s41','s46']){
+    await page.evaluate(id=>window.buildingFragmentTest.sendToServer({type:'multi3d_model_scene',scene_id:id}),set);
+    await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.renderedBounds().sceneId),{timeout:60000}).toContain(`:${set}:`);
+    await page.waitForTimeout(1500);
+    const {render,server}=await page.evaluate(()=>window.buildingFragmentTest.renderedBounds());
+    for(let k=0;k<3;k++){expect(render.lo[k]).toBeCloseTo(server.lo[k],2);expect(render.hi[k]).toBeCloseTo(server.hi[k],2);}
+    expect(server.hi[0]-server.lo[0]).toBeGreaterThanOrEqual(server.hi[1]-server.lo[1]-1e-6);   // marker frame: x width, y depth
+  }
+  expect(errors).toEqual([]);
+});

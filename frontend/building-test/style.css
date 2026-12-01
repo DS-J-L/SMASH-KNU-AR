@@ -90,3 +90,6 @@ body.duo-mode .combo-hud .combo-cleared{display:block;font-size:12px;margin-top:
   body.duo-mode .combo-hud .combo-total b{font-size:22px}body.duo-mode .combo-hud .combo-line b{font-size:16px}
   body.duo-mode .combo-hud .combo-line{margin:3px 0}.combo-retry{font-size:11px;padding:4px 6px}}
 body.view-full .combo-retry{left:auto;right:8px}   /* the session buttons sit bottom left in full screen */
+
+/* Main screen mirror (2026-11-30): picture, building and hit effect flip together; text and buttons do not. */
+.camera.mirrored>img,.camera.mirrored>canvas{transform:scaleX(-1)}

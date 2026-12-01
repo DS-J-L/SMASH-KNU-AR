@@ -1,6 +1,7 @@
 """Small test stages with a shared absolute scale and destructible packages."""
 import copy
 import json
+import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -154,13 +155,16 @@ def stage_prefix(scene_id):
     return next((p for p in STAGE_SECTIONS if scene_id.startswith(p)),None)
 
 
-def wide_scene_id(zone_id,spacing_m,height_m=None,prefix=WIDE_PREFIX):
-    return f'{prefix}{zone_id}:{round(spacing_m*1000)}:{round((height_m or 0)*1000)}'
+def wide_scene_id(zone_id,spacing_m,height_m=None,prefix=WIDE_PREFIX,back=False):
+    return f'{prefix}{zone_id}:{round(spacing_m*1000)}:{round((height_m or 0)*1000)}'+(BACK_SUFFIX if back else '')
 
 
 def parse_wide_scene(scene_id):
     prefix=stage_prefix(scene_id)
     if prefix is None:raise ValueError('unknown scene')
+    if scene_back(scene_id):
+        if prefix not in ORIENTED_PREFIXES:raise ValueError('unknown scene')
+        scene_id=scene_id[:-len(BACK_SUFFIX)]
     try:
         zone_id,spacing,height=scene_id[len(prefix):].rsplit(':',2)
         spacing_m,height_m=int(spacing)/1000,int(height)/1000
@@ -175,11 +179,11 @@ def campus_size(package_id):
     return [v*absolute_campus_scale()/m['scale_from_campus'] for v in m['dimensions_m']]
 
 
-def _axes(band,max_w,max_d):
+def _axes(band,max_w,max_d,size=None):
     """Per-axis scale [x width, y height, z depth] from each eligible building's campus size: taller on campus ->
     nearer the top of the height band; only a too-long footprint axis is squeezed (at most by half), then all of it."""
     ids=[b['id'][len(SINGLE_PREFIX):] for b in single_buildings()]
-    real={id:campus_size(id) for id in ids};hs=[v[1] for v in real.values()];lo,hi=min(hs),max(hs)
+    real={id:(size or campus_size)(id) for id in ids};hs=[v[1] for v in real.values()];lo,hi=min(hs),max(hs)
     a,b=band;out={}
     for id,(w,h,d) in real.items():
         k=(a+(b-a)*((h-lo)/(hi-lo) if hi>lo else 1))/h
@@ -244,6 +248,101 @@ def stage_scene_list(prefix,spacing_m):
     return [{k:v for k,v in g.items() if k!='packages'} for g in stage_sets(STAGE_SECTIONS[prefix],round(spacing_m,3))]
 
 
+# 2-camera stage orientation (2026-11-30, user): every building stands with its long footprint side along the marker row
+# (X) and the facade toward the camera V, so a building deeper than wide is turned 90 degrees and a diagonal one is
+# squared up. The footprint is the minimum-area rectangle of all fragment vertices (the packages are cut from campus
+# axes, so a building rotated on campus sits diagonally in its box). The data holds no entrance side: the long facade that
+# the package already shows toward -Y (campus south) is kept toward the camera, the other one when V is on the +Y side
+# (scene id suffix ':b'). Only the 2-camera stage; the wide stage and the 1-camera list keep their boxes.
+ORIENTED_PREFIXES=(DUO_PREFIX,)
+BACK_SUFFIX=':b'
+
+
+def scene_back(scene_id):
+    return isinstance(scene_id,str) and scene_id.endswith(BACK_SUFFIX)
+
+
+def scene_oriented(scene_id):
+    return isinstance(scene_id,str) and any(scene_id.startswith(p) for p in ORIENTED_PREFIXES)
+
+
+def _hull(points):
+    pts=sorted(set(points))
+    if len(pts)<3:return pts
+    def cross(o,a,b):return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+    chains=[]
+    for seq in (pts,pts[::-1]):
+        chain=[]
+        for p in seq:
+            while len(chain)>=2 and cross(chain[-2],chain[-1],p)<=0:chain.pop()
+            chain.append(p)
+        chains.append(chain[:-1])
+    return chains[0]+chains[1]
+
+
+@lru_cache(maxsize=None)
+def footprint(package_id):
+    """Minimum-area footprint rectangle in the package frame (x, z): (long axis angle, long side, short side, centre x, centre z)."""
+    entry=package_metadata()[package_id][0]
+    source=json.loads((ASSETS/entry['folder']/'colliders.json').read_text(encoding='utf-8'))
+    pts=[]
+    for f in source['fragments']:
+        rx,_,rz=f['rest_position_m'];v=f['vertices_m']
+        pts.extend((rx+v[i],rz+v[i+2]) for i in range(0,len(v)-2,3))
+    hull=_hull(pts);best=None
+    for i,a in enumerate(hull):
+        b=hull[(i+1)%len(hull)];theta=math.atan2(b[1]-a[1],b[0]-a[0]);c,sn=math.cos(theta),math.sin(theta)
+        xs=[p[0]*c+p[1]*sn for p in hull];ys=[-p[0]*sn+p[1]*c for p in hull]
+        w,d=max(xs)-min(xs),max(ys)-min(ys)
+        if best is None or w*d<best[0]-1e-12:best=(w*d,theta,w,d,(min(xs)+max(xs))/2,(min(ys)+max(ys))/2)
+    _,theta,w,d,ux,uy=best
+    c,sn=math.cos(theta),math.sin(theta);cx,cz=ux*c-uy*sn,ux*sn+uy*c
+    return ((theta if w>=d else theta+math.pi/2),max(w,d),min(w,d),cx,cz)
+
+
+def orientation(package_id,back=False):
+    """{yaw_rad, center}: turning the package by yaw about the vertical axis (after moving `center` to the origin) puts
+    the long footprint side along +X. Of the two ways to do it, the one that turns less keeps the package's own -Y
+    (campus south) facade toward the camera; `back` takes the other one (camera on the +Y side)."""
+    long_axis,_,_,cx,cz=footprint(package_id)
+    yaw=math.atan2(math.sin(long_axis),math.cos(long_axis))
+    if (math.cos(yaw)<0)!=bool(back):yaw=math.atan2(math.sin(yaw+math.pi),math.cos(yaw+math.pi))
+    return {'yaw_rad':yaw,'center':[cx,0.0,cz]}
+
+
+def oriented_size(package_id):
+    """Campus-scale [long side (along X), height, short side (along Z)]."""
+    _,long,short,_,_=footprint(package_id)
+    return [long*absolute_campus_scale()/package_metadata()[package_id][1]['scale_from_campus'],campus_size(package_id)[1],
+            short*absolute_campus_scale()/package_metadata()[package_id][1]['scale_from_campus']]
+
+
+@lru_cache(maxsize=1)
+def oriented_axes():
+    return _axes(STAGE_HEIGHT_BAND_M,STAGE_MAX_WIDTH_M,STAGE_MAX_DEPTH_M,oriented_size)
+
+
+def oriented_stage_size(package_id):
+    return [v*k for v,k in zip(oriented_size(package_id),oriented_axes()[package_id])]
+
+
+def _bake(axes,yaw,fragment,center,offset):
+    """One fragment of an oriented building: new rest position, rest rotation and hull vertices. A package point p goes to
+    D R (p - c) + offset (R = turn by yaw about Y, D = the stage's per-axis scale). The body turns rigidly (rest rotation
+    Ry q) and its hull takes the leftover stretch L = R^T D R, so the placed shape is exactly D R (p - c)."""
+    c,sn=math.cos(yaw),math.sin(yaw)
+    R=[[c,0,sn],[0,1,0],[-sn,0,c]]
+    def mul(m,v):return [sum(m[i][k]*v[k] for k in range(3)) for i in range(3)]
+    p=[a-b for a,b in zip(fragment['rest_position_m'],center)]
+    rp=mul(R,p);rest=[axes[k]*rp[k]+offset[k] for k in range(3)]
+    L=[[sum(R[k][i]*axes[k]*R[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    v=fragment['vertices_m'];verts=[]
+    for i in range(0,len(v)-2,3):verts.extend(mul(L,v[i:i+3]))
+    qx,qy,qz,qw=fragment.get('rest_quaternion_xyzw') or [0,0,0,1];hy,hw=math.sin(yaw/2),math.cos(yaw/2)
+    quat=[hw*qx+hy*qz,hw*qy+hy*qw,hw*qz-hy*qx,hw*qw-hy*qy]
+    return rest,quat,verts
+
+
 def wide_layout(sizes,spacing,sections=3):
     """Buildings in one front row along +X, centred on the stage; never overlapping.
 
@@ -265,7 +364,7 @@ def wide_layout(sizes,spacing,sections=3):
 def scene_spec(scene_id='it1'):
     metadata=package_metadata()
     zone=next((z for z in small_zones() if z['id']==scene_id),None)
-    wide=None
+    wide=None;orient=None
     if stage_prefix(scene_id):
         zone_id,spacing_m,height_m=parse_wide_scene(scene_id)
         sections=STAGE_SECTIONS[stage_prefix(scene_id)]
@@ -291,9 +390,14 @@ def scene_spec(scene_id='it1'):
             factors=[[f*k for k in mono_axes()[id]] for f,id in zip(factors,ids)]
         elif wide:
             # Per-axis stage size (footprint may be squeezed); a stage narrower than the building shrinks it as a whole.
-            sizes=[stage_size(id) for id in ids]
+            oriented=scene_oriented(scene_id)
+            sizes=[(oriented_stage_size if oriented else stage_size)(id) for id in ids]
             offsets,group_dimensions,wide['pitch_m'],wide['fit_scale']=wide_layout(sizes,wide['spacing_m'],wide['sections'])
-            factors=[[f*k*wide['fit_scale'] for k in stage_factor(id)] for f,id in zip(factors,ids)]
+            axes_of=(lambda id:list(oriented_axes()[id])) if oriented else stage_factor
+            factors=[[f*k*wide['fit_scale'] for k in axes_of(id)] for f,id in zip(factors,ids)]
+            if oriented:
+                orient=[orientation(id,scene_back(scene_id)) for id in ids]
+                wide.update(oriented=True,facing='back' if scene_back(scene_id) else 'front')
             wide['height_m']=round(group_dimensions[1],3)
         else:
             sizes=[[v*f for v in m['dimensions_m']] for (_,m),f in zip(packages,factors)]
@@ -313,10 +417,14 @@ def scene_spec(scene_id='it1'):
             fragment.update(fragment_id=id,node=f'{index}:{f["node"]}',building_id=entry['id'],
                 vertices_m=[v*axes[k%3] for k,v in enumerate(f['vertices_m'])],
                 rest_position_m=[v*axes[k]+offset[k] for k,v in enumerate(f['rest_position_m'])])
+            if orient:
+                rest,quat,verts=_bake(axes,orient[index]['yaw_rad'],f,orient[index]['center'],offset)
+                fragment.update(rest_position_m=rest,rest_quaternion_xyzw=quat,vertices_m=verts)
             if 'volume_m3' in fragment:fragment['volume_m3']*=axes[0]*axes[1]*axes[2]
             data['fragments'].append(fragment);nodes.append({'id':id,'source_node':f['node'],'node':fragment['node']})
         render.append({'id':entry['id'],'label':entry['label'],'url':f'/public/assets/buildings/{entry["folder"]}/{m["assets"]["fragments"]}',
-                       'scale':factor,'offset':offset,'height_m':m['dimensions_m'][1]*axes[1],'fragments':nodes})
+                       'scale':factor,'offset':offset,'height_m':m['dimensions_m'][1]*axes[1],'fragments':nodes,
+                       **({'yaw_rad':orient[index]['yaw_rad'],'center':orient[index]['center']} if orient else {})})
         height=max(height,m['dimensions_m'][1]*axes[1])
     dimensions=packages[0][1]['dimensions_m'] if campus_scale is None else group_dimensions
     return {'id':scene_id,'label':'IT1 단독 시험' if zone is None else zone['label'],

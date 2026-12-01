@@ -27,6 +27,15 @@ const mode=new URLSearchParams(location.search).get('mode');
 const mono=mode==='mono',duo=mode==='duo',wide=mode==='wide'||duo,approx=mono||wide;
 // The main screen is one phone's camera over WebRTC: the view phone V on the 2-camera stage, the only phone C0 on the 1-camera test.
 const MAINCAM=duo?'V':mono?'C0':null,hasMain=duo||mono;
+// Mirror the main screen (2026-11-30, user): the picture and the building drawn on it flip together; text, buttons and
+// everything the server judges or records stay as they are. Remembered per browser.
+function applyMirror(on){cameras.get(MAINCAM)?.div.classList.toggle('mirrored',on);}
+function setupMirror(){
+  if(!hasMain)return;
+  let on=false;try{on=localStorage.getItem('smash.viewMirror')==='1';}catch{}
+  $('viewMirrorRow').hidden=false;$('viewMirror').checked=on;applyMirror(on);
+  $('viewMirror').onchange=()=>{const v=$('viewMirror').checked;try{localStorage.setItem('smash.viewMirror',v?'1':'0');}catch{}applyMirror(v);};
+}
 $('superPanel').hidden=approx;
 $('sourceMode').textContent=mono?'카메라 1대 · 근사 3D · source=mono_approx':duo?'판정 폰 2대 + 화면 폰 · 2대 무대 · 폰별 근사 3D · source=mono_approx':wide?'카메라 3대 가로 · 넓은 무대 · 폰별 근사 3D · source=mono_approx':'카메라 3대 · 삼각측량 · source=multi_view_test';
 $('occlusionControl').hidden=false;
@@ -42,7 +51,7 @@ if(wide){document.body.classList.add('wide-mode');$('legacyLink').hidden=true;
   $('autoNext').checked=true;
   if(duo){document.body.classList.add('duo-mode');$('stageSpacing').value=2;$('stageTitle').textContent='2대 무대 · A3 마커 2장 + 반대편 화면 폰';
     $('stageHint').textContent='ID0(C0)·ID1(C1) 마커를 같은 방향(무늬 위쪽=판정 폰에서 먼 쪽)으로 왼쪽부터 일직선에 놓으세요. 간격은 정해져 있지 않습니다(0.5~3m): 자동 적용이 켜져 있으면 화면 폰이 두 마커로 잰 간격을 그대로 씁니다. 끄면 줄자로 잰 간격을 넣으세요. 판정 폰은 각자 자기 마커 앞(높이 두고 내려다봐도 됨), 화면 폰은 반대편에서 두 마커가 모두 보이게 가로로 둡니다.';
-    $('autoSpacingRow').hidden=false;$('autoRotationRow').hidden=false;$('viewTransport').hidden=false;$('duoSuperRow').hidden=false;
+    $('autoSpacingRow').hidden=false;$('autoRotationRow').hidden=false;$('viewDepthRow').hidden=false;$('viewTransport').hidden=false;$('duoSuperRow').hidden=false;
     $('captureBody').textContent='판정 폰 몸 보정 시작 · 허리 기준 고정';}
   $('phoneHelp').innerHTML=duo?'판정 폰 2대에서 <a href="/test/mono3d/?stage=duo&camera=C0">C0</a>·<a href="/test/mono3d/?stage=duo&camera=C1">C1</a> 2대 무대 페이지를 열고 각자 자기 번호 A3 마커(ID0 왼쪽·ID1 오른쪽)로 마커 보정 → 몸 보정 → 측정까지 진행하세요. 반대편 폰은 <a href="/test/stage-view/">화면 폰</a> 페이지를 가로로 열어 두 마커를 한 번에 인식합니다. 그 영상이 위쪽 메인 화면입니다.':'폰 3대에서 <a href="/test/mono3d/?stage=wide&camera=C0">C0</a>·<a href="/test/mono3d/?stage=wide&camera=C1">C1</a>·<a href="/test/mono3d/?stage=wide&camera=C2">C2</a> 넓은 무대 페이지를 열고, 각자 자기 번호 마커(ID0·ID1·ID2)로 마커 보정 → 몸 보정 → 측정까지 진행하세요. 사람이 있는 구간의 폰이 판정합니다. 깊이는 폰별 근사값입니다.';}
 // Duo PC side panel (2026-11-24, user: settings were duplicated/mixed): the same controls, regrouped into
@@ -256,6 +265,7 @@ for (const id of (mono?['C0']:duo?['V','C0','C1']:['C0','C1','C2'])) {
     // Typing a name must not reach the page's own key handling (Escape would leave full screen).
     for(const panel of [savePanel,listPanel,guide])panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){closeSessionSave();closeSessionList();}});}
 }
+setupMirror();
 // Duo full screen: the page (not the panel) goes full screen so the view keeps its own aspect ratio, centred.
 function setViewFull(on){document.body.classList.toggle('view-full',on);const b=$('viewFullscreen');if(b)b.textContent=on?'전체화면 끝내기':'전체화면';}
 function toggleViewFull(){
@@ -453,7 +463,8 @@ const feedback=approx&&!duo?null:createSuperFeedback({canvas:$('screenImpact'),
     if((!onView&&!duo)||!point)return null;
     const cam=onView?c.camera:orbit.camera,el=onView?c.div:orbit.renderer.domElement;
     const p=new THREE.Vector3(...point).project(cam),box=el.getBoundingClientRect();
-    return p.z>=-1&&p.z<=1&&(unclipped||(Math.abs(p.x)<=1&&Math.abs(p.y)<=1))?[box.left+(p.x+1)*box.width/2,box.top+(1-p.y)*box.height/2]:null;
+    const px=onView&&c.div.classList.contains('mirrored')?-p.x:p.x;   // mirrored view: the effect lands where the picture shows it
+    return p.z>=-1&&p.z<=1&&(unclipped||(Math.abs(p.x)<=1&&Math.abs(p.y)<=1))?[box.left+(px+1)*box.width/2,box.top+(1-p.y)*box.height/2]:null;
   }});
 $('effectPreview').onclick=async()=>{const request=++previewRequest;await feedback?.unlock();if(request!==previewRequest||document.hidden||localStopped||$('effectPreview').disabled)return;feedback?.preview();$('superResult').textContent='화면·소리 미리보기 · 무득점';};
 $('feedbackStyle').onchange=()=>control('set_feedback',{feedback_selection:$('feedbackStyle').value});
@@ -677,7 +688,8 @@ function onMessage(m){
     if(m.type==='rtc_hello')return;
     if(m.type==='wide3d_status'){rtcReceiver.setWanted(!!m.view?.connected);
       if(typeof m.view?.auto_spacing==='boolean'&&document.activeElement!==$('autoSpacing'))$('autoSpacing').checked=m.view.auto_spacing;
-      if(typeof m.view?.auto_rotation==='boolean'&&document.activeElement!==$('autoRotation'))$('autoRotation').checked=m.view.auto_rotation;}
+      if(typeof m.view?.auto_rotation==='boolean'&&document.activeElement!==$('autoRotation'))$('autoRotation').checked=m.view.auto_rotation;
+      if(typeof m.view?.depth_fusion?.enabled==='boolean'&&document.activeElement!==$('viewDepth'))$('viewDepth').checked=m.view.depth_fusion.enabled;}
   }
   if(wide){
     if(m.type==='wide3d_status'){showStage(m);return;}
@@ -745,6 +757,10 @@ function showStage(m){
       return k.applied?`${id} 회전 ${k.yaw_deg>=0?'+':''}${k.yaw_deg.toFixed(1)}° · 위치 (${k.x_m.toFixed(3)}, ${k.y_m.toFixed(3)})m`
         :`${id} ${k.measured?'측정값 범위 밖 · 간격만 적용':'보정 없음 · 간격만 적용'}`;}).filter(Boolean);
     parts.splice(v.layout?2:1,0,`판정 좌표 보정 ${v.auto_rotation?'켜짐':'꺼짐'} · ${fixes.join(' / ')}`);}
+  const df=v?.depth_fusion;
+  if(duo&&v?.connected&&df){const last=Object.entries(df.last_shift_m??{}),fresh=df.applied_ms_ago!==null&&df.applied_ms_ago<1500;
+    const name=n=>n.replace('left_','왼').replace('right_','오른').replace('wrist','손목').replace('ankle','발목');
+    parts.push(`판정 깊이 보정(화면 폰 관절) ${df.enabled?'켜짐':'꺼짐'}${df.enabled?(df.pose_age_ms===null?' · 화면 폰 관절 수신 없음(영상·가림 설정 확인)':fresh&&last.length?` · ${last.map(([n,d])=>`${name(n)} ${d>=0?'+':''}${(d*100).toFixed(0)}cm`).join(' ')}`:' · 적용 없음'):''}`);}
   $('stageStatus').textContent=parts.join('\n');
 }
 let measuredSpacing=null;
@@ -752,6 +768,17 @@ $('applyMeasuredSpacing').onclick=()=>{if(!Number.isFinite(measuredSpacing))retu
   $('stageSpacing').value=String(Math.round(measuredSpacing*1000)/1000);$('applySpacing').onclick();};
 $('autoSpacing').onchange=()=>link.send({type:'duo_auto_spacing',enabled:$('autoSpacing').checked});
 $('autoRotation').onchange=()=>link.send({type:'duo_auto_rotation',enabled:$('autoRotation').checked});
+$('viewDepth').onchange=()=>link.send({type:'duo_view_depth',enabled:$('viewDepth').checked});
+// V's 2D shoulders/hips/wrists/ankles (MediaPipe, from the same frame as the outline) go to the server, which moves the
+// judging phone's wrist/ankle along its own ray to where V sees it (backend/view_fusion.py). Normalised x/y + visibility.
+const VIEW_POSE_JOINTS={left_shoulder:11,right_shoulder:12,left_wrist:15,right_wrist:16,left_hip:23,right_hip:24,left_ankle:27,right_ankle:28};
+function sendViewPose(landmarks){
+  if(!landmarks)return;
+  const joints={};
+  for(const [name,i] of Object.entries(VIEW_POSE_JOINTS)){const l=landmarks[i];
+    if(l&&Number.isFinite(l.x)&&Number.isFinite(l.y))joints[name]=[+l.x.toFixed(4),+l.y.toFixed(4),+(l.visibility??0).toFixed(2)];}
+  if(Object.keys(joints).length)link.send({type:'duo_view_pose',joints});
+}
 // ----- duo: V's video over WebRTC, outline computed on this PC -----
 const pcOutline=createPcOutline();
 function depthTexture(d){
@@ -768,10 +795,12 @@ function onRtcFrame(){
   // One frame: drawn on screen and given to MediaPipe, so the outline matches the picture exactly.
   c.frameCtx.drawImage(v,0,0,w,h);
   const at=performance.now();c.rtcFrameAt=at;c.lastImage=at;c.rtcFrames++;c.img.hidden=true;c.frame.hidden=false;
-  if(!$('personOcclusion').checked||!c.calibrated||!c.viewCalib){c.visualDepthValid=false;return;}
+  const fusing=duo&&$('viewDepth').checked;
+  if((!$('personOcclusion').checked&&!fusing)||!c.calibrated||!c.viewCalib){c.visualDepthValid=false;return;}
   pcOutline.load();
   const judge=personAt>-Infinity?{joints:Object.fromEntries(Object.entries(personJoints).map(([n,j])=>[n,j.p])),ageMs:at-personAt}:null;
   const r=pcOutline.run(c.frame,at,c.viewCalib,judge);c.outlineMs=r.ms??null;c.occlusionReason=r.reason;
+  if(fusing)sendViewPose(r.landmarks);
   if(r.depth){c.occlusion.setFrame(depthTexture(r.depth),c.rtcFrames);c.depthAt=performance.now();c.visualDepthValid=true;}
   else c.visualDepthValid=false;
 }
@@ -977,7 +1006,8 @@ function draw(now){
 }
 load().then(()=>link.setEnabled(true)).catch(showLoadError);
 orbit.renderer.setAnimationLoop(draw);
-window.buildingFragmentTest=Object.freeze({previewImpact:originPx=>feedback?.preview({originPx}),cameraPickPoints:()=>{
+window.buildingFragmentTest=Object.freeze({sendViewPose,renderedBounds:()=>{const b=new THREE.Box3();for(const n of orbit.nodes.values())b.expandByObject(n,true);
+  return {render:{lo:b.min.toArray(),hi:b.max.toArray()},server:state?.bounds??null,sceneId:state?.scene_id??null};},previewImpact:originPx=>feedback?.preview({originPx}),cameraPickPoints:()=>{
   const c=cameras.get('C0');if(!c?.calibrated)return [];
   c.scene.updateMatrixWorld(true);
   return [...c.nodes].map(([id,n])=>{const p=n.getWorldPosition(new THREE.Vector3()).project(c.camera);return {id,u:(p.x+1)/2,v:(1-p.y)/2};})
