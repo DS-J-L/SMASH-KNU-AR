@@ -16,7 +16,8 @@ Two layouts share this hub (one instance each):
         server -> phone: mono3d_status
     /ws/test/wide3d?role=viewer
         viewer -> server: multi3d_model_* commands, wide3d_stage_config {spacing_m}, duo: duo_auto_spacing {enabled},
-                          duo_super {enabled}, duo_super_feedback {feedback_selection}, rtc_signal {to:'V', data}
+                          duo_super {enabled}, duo_super_feedback {feedback_selection}, rtc_signal {to:'V', data},
+                          duo_view_pose {joints}, duo_view_depth {enabled} (V's 2D pose corrects judged depth, backend/view_fusion.py)
         server -> viewer: multi3d_calib / multi3d_jpeg / multi3d_phone_left (tagged with camera_id, stage frame),
                           wide3d_frame, wide3d_status, multi3d_model_state
 
@@ -54,6 +55,7 @@ from .connections import Peer
 from .combo_scoring import ComboScoring, CLEAR_PERCENT
 from .fragment_test import FragmentTest, model_command
 from .super_smash import FEEDBACK_PRESETS, SuperSmash
+from .view_fusion import MAX_POSE_AGE_MS, ViewCamera, fuse, parse_view_pose
 from .model_strike import Placement
 from .pck_recorder import PckRecorder, SESSION_COMMANDS, add_session_routes, run_session_command
 
@@ -204,6 +206,12 @@ class WideStage:
         self.last_outline: dict | None = None  # duo: V's last person outline, re-attached to video-only frames
         self.auto_spacing = self.has_view       # duo: V's measured spacing is applied by itself
         self.auto_rotation = self.has_view      # duo: V's measured marker poses turn/move the judging coordinates
+        self.view_back = False                  # duo: V stands on the +Y side of the row -> buildings face +Y (scene id ':b')
+        self.view_depth = self.has_view         # duo (2026-11-30): V's 2D wrists/ankles correct the judging phone's depth
+        self.view_pose: dict | None = None      # duo: V's last 2D pose {at, joints}, sent by the PC that decodes V's video
+        self.view_fused: dict = {"at": 0.0, "joints": {}}   # the last correction, for the PC's status line
+        self.view_status_at = 0.0               # when the status was last pushed because of V's pose
+        self._view_cam: tuple | None = None     # (view_calib it was made from, ViewCamera)
         self.rtc_ids: dict[str, Peer] = {}      # duo: viewer id -> viewer, for WebRTC signalling with V
         self.phones: dict[str, Peer] = {}
         self.viewers: set[Peer] = set()
@@ -249,13 +257,13 @@ class WideStage:
         self.zone_id = next((g["id"] for g in sets if first in g["packages"]), sets[0]["id"])
 
     def scene_id(self) -> str:
-        return wide_scene_id(self.zone_id, self.spacing, self.height(), LAYOUTS[self.layout]["prefix"])
+        return wide_scene_id(self.zone_id, self.spacing, self.height(), LAYOUTS[self.layout]["prefix"], self.view_back)
 
     def next_scene(self):
         sets = stage_sets(self.sections(), self.spacing)
         index = next(i for i, item in enumerate(sets) if item['id'] == self.zone_id)
         zone = sets[(index + 1) % len(sets)]['id']
-        return zone, wide_scene_id(zone, self.spacing, self.height(), LAYOUTS[self.layout]['prefix'])
+        return zone, wide_scene_id(zone, self.spacing, self.height(), LAYOUTS[self.layout]['prefix'], self.view_back)
 
     async def warm_next_model(self, scene_id):
         # Pure geometry/support caches only: never replace the current model or reset its tracking.
@@ -356,6 +364,25 @@ class WideStage:
         p = self.measured_pose(camera)
         return (p[0], p[1], math.radians(p[2])) if p else (self.marker_x(camera), 0.0, 0.0)
 
+    def camera_center(self, camera: str) -> list[float]:
+        ox, oy, a = self.marker_pose(camera)
+        C = self.calibs[camera]["C"]
+        return [ox + math.cos(a) * C[0] - math.sin(a) * C[1], oy + math.sin(a) * C[0] + math.cos(a) * C[1], C[2]]
+
+    def fuse_view(self, camera: str, joints: dict) -> tuple[dict, dict]:
+        """The judging phone's wrists/ankles with their distance sharpened by V's pose (backend/view_fusion.py)."""
+        if not (self.view_depth and self.view_calib and self.view_pose and camera in self.calibs):
+            return joints, {}
+        t = now_ms()
+        if t - self.view_pose["at"] > MAX_POSE_AGE_MS:
+            return joints, {}
+        if self._view_cam is None or self._view_cam[0] is not self.view_calib:
+            self._view_cam = (self.view_calib, ViewCamera(self.view_calib))
+        out, info = fuse(self._view_cam[1], self.view_pose["joints"], self.camera_center(camera), joints)
+        if info:
+            self.view_fused = {"at": t, "joints": {n: i["shift_m"] for n, i in info.items()}}
+        return out, info
+
     def to_stage(self, camera: str, q: list) -> list:
         ox, oy, a = self.marker_pose(camera)
         c, s = math.cos(a), math.sin(a)
@@ -429,7 +456,11 @@ class WideStage:
             view = {"connected": VIEW_CAMERA in self.phones, "calibrated": self.view_calib is not None,
                     "reprojection_max_px": (self.view_calib or {}).get("reprojection_max_px"),
                     "camera_height_m": round(self.view_calib["C"][2], 3) if self.view_calib else None,
-                    "layout": self.view_layout, "auto_spacing": self.auto_spacing, "auto_rotation": self.auto_rotation}
+                    "layout": self.view_layout, "auto_spacing": self.auto_spacing, "auto_rotation": self.auto_rotation,
+                    "depth_fusion": {"enabled": self.view_depth,
+                                     "pose_age_ms": round(t - self.view_pose["at"]) if self.view_pose else None,
+                                     "applied_ms_ago": round(t - self.view_fused["at"]) if self.view_fused["at"] else None,
+                                     "last_shift_m": self.view_fused["joints"]}}
         return {"type": "wide3d_status", "layout": self.layout, "cameras": cams, "view": view,
                 "owner": self.owner, "spacing_m": self.spacing,
                 "zone_id": self.zone_id, "viewers": len(self.viewers)}
@@ -500,6 +531,9 @@ class WideStage:
     def on_frame(self, camera: str, m: dict) -> tuple[dict, dict | None]:
         valid = m.get("valid") is True and camera in self.calibs
         joints = self.shift_joints(camera, m.get("joints")) if valid else {}
+        view_depth: dict = {}
+        if joints:
+            joints, view_depth = self.fuse_view(camera, joints)
         anchor = finite_list(m.get("anchor_m"), 3) if valid else None
         self.frames[camera] = {"at": now_ms(), "valid": valid and bool(joints), "joints": joints,
                                "anchor_x": self.to_stage(camera, anchor)[0] if anchor else None}
@@ -521,10 +555,13 @@ class WideStage:
             shown = {**joints, **judged}
         elif self.model and self.owner is None and not valid:
             state = self.model.update({}, now_ms())
-        return {"type": "wide3d_frame", "camera_id": camera, "source": "mono_approx", "valid": self.frames[camera]["valid"],
-                "reason": m.get("reason") if isinstance(m.get("reason"), str) else None,
-                "joints": shown or None, "owner": self.owner,
-                "borrowed": self.borrowed() if camera == self.owner else {}}, state
+        packet = {"type": "wide3d_frame", "camera_id": camera, "source": "mono_approx", "valid": self.frames[camera]["valid"],
+                  "reason": m.get("reason") if isinstance(m.get("reason"), str) else None,
+                  "joints": shown or None, "owner": self.owner,
+                  "borrowed": self.borrowed() if camera == self.owner else {}}
+        if view_depth:
+            packet["view_depth"] = view_depth    # which joints V's pose moved, and by how much along the judging ray
+        return packet, state
 
     def forget(self, camera: str) -> None:
         for store in (self.calibs, self.jpegs, self.frames, self.raw_calibs):
@@ -535,6 +572,8 @@ class WideStage:
             self.raw_view_calib = None
             self.view_layout = None
             self.last_outline = None
+            self.view_pose = None
+            self.view_fused = {"at": 0.0, "joints": {}}
             self.refresh_correction(before)
         if self.owner == camera:
             self.owner = None
@@ -650,6 +689,12 @@ def stage_router(layout: str) -> APIRouter:
                 before = hub.correction_key()
                 hub.auto_rotation = m["enabled"]
                 hub.refresh_correction(before)
+            elif kind == "duo_view_depth" and hub.has_view:
+                if type(m.get("enabled")) is not bool:
+                    raise ValueError("enabled must be true or false")
+                if m["enabled"] != hub.view_depth:
+                    hub.view_depth = m["enabled"]
+                    hub.model.clear_tracking()      # the same joint jumps by the correction: never a swing
             elif kind == "multi3d_model_scene":
                 zone = m.get("scene_id")
                 if not isinstance(zone, str) or stage_set(hub.sections(), hub.spacing, zone) is None:
@@ -741,6 +786,12 @@ def stage_router(layout: str) -> APIRouter:
             hub.raw_view_calib = m
             hub.recorder.view_calib(m, now_ms())
             packet = hub.view_packet()
+            back = hub.view_calib["C"][1] > 0
+            if back != hub.view_back:
+                # Buildings face the camera: V on the other side of the row turns every building half a turn.
+                hub.view_back = back
+                await hub.rebuild()
+                hub.send_model(delivery="snapshot")
         for viewer in hub.viewers:
             viewer.send(packet)
         hub.broadcast_status()
@@ -797,6 +848,15 @@ def stage_router(layout: str) -> APIRouter:
                     kind = m.get("type")
                     if kind == "rtc_signal" and hub.has_view and (role == "viewer" or camera == VIEW_CAMERA):
                         relay_rtc(peer, peer.rtc_id if role == "viewer" else VIEW_CAMERA, m)
+                    elif role == "viewer" and kind == "duo_view_pose" and hub.has_view:
+                        # ~30/s from the PC that decodes V's video: no lock, no model state, only the latest is kept.
+                        pose = parse_view_pose(m)
+                        t_pose = now_ms()
+                        first = hub.view_pose is None or t_pose - hub.view_pose["at"] > 1000
+                        hub.view_pose = {"at": t_pose, "joints": pose} if pose else None
+                        if pose and (first or t_pose - hub.view_status_at >= 1000):
+                            hub.view_status_at = t_pose      # the PC's status line shows the pose age and the last correction
+                            hub.broadcast_status()
                     elif role == "viewer":
                         await viewer_command(peer, m)
                     elif camera == VIEW_CAMERA and kind not in ("wide3d_view_calib", "wide3d_view_layout", "mono3d_jpeg"):
