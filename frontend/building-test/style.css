@@ -93,3 +93,9 @@ body.view-full .combo-retry{left:auto;right:8px}   /* the session buttons sit bo
 
 /* Main screen mirror (2026-11-30): picture, building and hit effect flip together; text and buttons do not. */
 .camera.mirrored>img,.camera.mirrored>canvas{transform:scaleX(-1)}
+
+/* Guard badge (2026-12-02): shown while the building cannot be broken (new building, directed preparation). */
+.guard-badge{flex-basis:100%;align-self:flex-start;padding:6px 12px;border-radius:999px;background:#0c4a6ecc;border:1px solid #7dd3fc;color:#e0f2fe;font-weight:700;font-size:clamp(14px,1.8vw,26px);line-height:1.2;text-shadow:none;animation:guard-pulse 1s ease-in-out infinite}
+.guard-badge[hidden]{display:none}
+@keyframes guard-pulse{50%{box-shadow:0 0 14px #38bdf8}}
+@media (prefers-reduced-motion:reduce){.guard-badge{animation:none}}

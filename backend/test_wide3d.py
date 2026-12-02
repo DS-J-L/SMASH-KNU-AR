@@ -212,6 +212,7 @@ class WideStage:
         self.view_fused: dict = {"at": 0.0, "joints": {}}   # the last correction, for the PC's status line
         self.view_status_at = 0.0               # when the status was last pushed because of V's pose
         self._view_cam: tuple | None = None     # (view_calib it was made from, ViewCamera)
+        self._view_smooth: dict[str, dict] = {}  # judging phone -> {joint: (last applied shift, ms)} (backend/view_fusion.py)
         self.rtc_ids: dict[str, Peer] = {}      # duo: viewer id -> viewer, for WebRTC signalling with V
         self.phones: dict[str, Peer] = {}
         self.viewers: set[Peer] = set()
@@ -372,13 +373,16 @@ class WideStage:
     def fuse_view(self, camera: str, joints: dict) -> tuple[dict, dict]:
         """The judging phone's wrists/ankles with their distance sharpened by V's pose (backend/view_fusion.py)."""
         if not (self.view_depth and self.view_calib and self.view_pose and camera in self.calibs):
+            self._view_smooth.pop(camera, None)
             return joints, {}
         t = now_ms()
         if t - self.view_pose["at"] > MAX_POSE_AGE_MS:
+            self._view_smooth.pop(camera, None)
             return joints, {}
         if self._view_cam is None or self._view_cam[0] is not self.view_calib:
             self._view_cam = (self.view_calib, ViewCamera(self.view_calib))
-        out, info = fuse(self._view_cam[1], self.view_pose["joints"], self.camera_center(camera), joints)
+        out, info = fuse(self._view_cam[1], self.view_pose["joints"], self.camera_center(camera), joints,
+                         self._view_smooth.setdefault(camera, {}), t)
         if info:
             self.view_fused = {"at": t, "joints": {n: i["shift_m"] for n, i in info.items()}}
         return out, info
@@ -574,6 +578,7 @@ class WideStage:
             self.last_outline = None
             self.view_pose = None
             self.view_fused = {"at": 0.0, "joints": {}}
+            self._view_smooth.clear()
             self.refresh_correction(before)
         if self.owner == camera:
             self.owner = None
@@ -694,6 +699,7 @@ def stage_router(layout: str) -> APIRouter:
                     raise ValueError("enabled must be true or false")
                 if m["enabled"] != hub.view_depth:
                     hub.view_depth = m["enabled"]
+                    hub._view_smooth.clear()
                     hub.model.clear_tracking()      # the same joint jumps by the correction: never a swing
             elif kind == "multi3d_model_scene":
                 zone = m.get("scene_id")

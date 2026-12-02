@@ -152,3 +152,32 @@ def test_a_bad_pose_message_is_refused_and_only_a_viewer_may_send_it(client):
         assert receive_until(pc, "error")["code"] == "bad_message"
         v.send_json({"type": "duo_view_pose", "joints": {}})
         assert receive_until(v, "error")["code"] == "unsupported_message"
+
+
+def test_a_resting_hand_does_not_jump_between_frames_and_a_failed_frame_eases_out_instead_of_snapping():
+    """2026-12-03: raw shifts amplified a 1 cm wobble of the judging phone into 8+ cm per-frame jumps (a fast swing to the
+    model: the building broke by itself). The shift is low-passed, and a frame that fails the checks gives it up gradually."""
+    import random
+    from backend.view_fusion import SMOOTH_HOLD_MS
+    rng = random.Random(3)
+    estimate, depth = ray_point(0.0)
+    estimate, _ = ray_point(depth - 0.3)
+    pose = pose_of({**TORSO, "right_wrist": WRIST_TRUE})
+    smooth, previous, jumps = {}, None, []
+    for i in range(300):
+        joints = {**TORSO, "right_wrist": [c + rng.gauss(0, 0.01) for c in estimate]}
+        out, info = fuse(VIEW, pose, JUDGE, joints, smooth, i * 33.0)
+        assert "right_wrist" in info
+        if previous:
+            jumps.append(math.dist(out["right_wrist"], previous))
+        previous = out["right_wrist"]
+    assert max(jumps) < 0.08                                       # the model's "fast" move size (OVERLAP_MIN_MOVE_M)
+    # Next frame V loses the wrist: the shift fades, it does not drop to zero at once.
+    lost = {n: v for n, v in pose.items() if n != "right_wrist"}
+    joints = {**TORSO, "right_wrist": estimate}
+    first, info1 = fuse(VIEW, lost, JUDGE, joints, smooth, 300 * 33.0)
+    assert 0 < abs(info1["right_wrist"]["shift_m"]) < 0.3
+    assert 0 < math.dist(first["right_wrist"], estimate) < 0.3
+    # Long after the last real measurement the joint is the judging phone's own value again.
+    later, info2 = fuse(VIEW, lost, JUDGE, joints, smooth, 300 * 33.0 + SMOOTH_HOLD_MS + 50)
+    assert info2 == {} and later["right_wrist"] == estimate

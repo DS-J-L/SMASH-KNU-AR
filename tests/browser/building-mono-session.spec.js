@@ -173,9 +173,13 @@ test('directed session (2026-11-29): prep 5 s cannot be hit, a broken building e
     await expect(page.locator('#guideRun[data-kind="prep"] #guideTitle')).toContainText(labels[plan.order[i]],{timeout:15000});
     // the preparation: a whole building that cannot be hit
     await expect.poll(async()=>(await snap()).modelState?.spawn_guard_ms).toBeGreaterThan(0);
+    // ... and it says so: the HUD badge names the guard (2026-12-02; the 3D shield is checked in building-duo.spec.js,
+    // this full screen has no visible 3D scene in this synthetic setup)
+    await expect.poll(async()=>(await snap()).guard.badge).toContain('무적');
     await expect.poll(async()=>(await snap()).removed,{timeout:5000}).toEqual([]);   // the broken one is restored during the preparation
     if(i===0)await page.screenshot({path:'test-results/building-fragments/guide-prep.png'});
     await expect(page.locator('#guideRun[data-kind="do"] #guideTitle')).toContainText(labels[plan.order[i]],{timeout:15000});
+    await expect.poll(async()=>(await snap()).guard.badge,{timeout:3000}).toBe('');   // the motion itself: no guard badge
     if(i===0)await page.screenshot({path:'test-results/building-fragments/guide-running.png'});
     if(i<3){                                                                           // the first three buildings break at once
       await page.waitForTimeout(250);
