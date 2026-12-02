@@ -11,6 +11,11 @@ Nothing is triangulated freely: the direction the judging phone sees is kept, on
 when the two rays nearly meet (gap), cross at a usable angle (the closest point is then well determined), V sees the joint
 and V's left/right agrees with the judge's. The shift is shrunk toward the judge's value by how well V pins s down.
 
+The shift is not applied raw (2026-12-03): the two rays meet at a shallow angle, so a 1 cm wobble of the judging phone's own
+estimate becomes a 4-10 cm jump of the corrected joint per frame (offline simulation, resting hand), which the model reads as a
+fast swing: the building broke by itself. The shift is therefore low-passed per joint, and when a frame fails the checks the
+last shift eases out instead of vanishing at once.
+
 Offline check on three saved directed sessions (docs/DUO_STAGE_TEST.md): hands 0.54 -> 0.09 torso lengths once slid along the
 judging ray, median shift 0.21 m; feet already agreed (shift about 0). No ground truth: the reference is V's own pose model.
 """
@@ -34,6 +39,9 @@ JUDGE_PRIOR_M = 0.25          # assumed spread of the judging phone's depth erro
 MAX_SIGMA_M = 0.15            # V's own depth uncertainty above this: skip
 MAX_SWAP_COST_RATIO = 0.6     # mean torso pixel error must be below this fraction of V's torso length
 MIN_FLOOR_Z_M = -0.05
+SMOOTH_ALPHA = 0.25           # each frame the applied shift moves this far toward the new one (2026-12-03, see below)
+SMOOTH_HOLD_MS = 200.0        # a joint not corrected for longer than this starts again from the raw value
+EASE_DONE_M = 0.01            # an easing-out shift this small is dropped
 
 
 def parse_view_pose(m: dict) -> dict:
@@ -131,47 +139,96 @@ def _other(name: str) -> str:
     return name.replace("left", "L#").replace("right", "left").replace("L#", "right")
 
 
-def fuse(view: ViewCamera, pose: dict, camera_center, joints: dict) -> tuple[dict, dict]:
+def fuse(view: ViewCamera, pose: dict, camera_center, joints: dict, smooth: dict | None = None,
+         now_ms: float = 0.0) -> tuple[dict, dict]:
     """Corrected copy of the judging phone's stage-frame `joints`, and {joint: {shift_m, gap_m, angle_deg, sigma_m}}
-    for the ones that moved. Joints that fail any check come back untouched."""
+    for the ones that moved. Joints that fail any check come back untouched, except that a shift applied a moment ago eases
+    out. `smooth` (kept by the caller, one dict per judging phone) holds each joint's last applied shift {name: (shift, ms)}."""
+    if smooth is None:
+        smooth = {}
     swap = choose_swap(view, pose, joints)
-    if swap is None:
-        return joints, {}
     out, info = dict(joints), {}
+    for name in FUSION_JOINTS:
+        last = smooth.get(name)
+        if last is not None and now_ms - last[1] > SMOOTH_HOLD_MS:
+            smooth.pop(name, None)
+    if swap is None:
+        _ease_out(smooth, camera_center, joints, out, info, now_ms, FUSION_JOINTS)
+        return out, info
     Cv = view.C
     for name in FUSION_JOINTS:
         P = joints.get(name)
         ref = pose.get(_other(name) if swap else name)
-        if P is None or ref is None or ref[2] < MIN_VISIBILITY:
+        solved = None
+        if P is not None and ref is not None and ref[2] >= MIN_VISIBILITY:
+            solved = _solve(view, ref, camera_center, P, Cv)
+        if solved is None:
+            _ease_out(smooth, camera_center, joints, out, info, now_ms, (name,))
             continue
-        along = _sub(P, camera_center)
-        depth = _norm(along)
-        if depth < 0.3:
-            continue
-        u = [c / depth for c in along]
-        w = view.ray(ref[0] * view.width, ref[1] * view.height)
-        r = _sub(camera_center, Cv)
-        b = _dot(u, w)
-        den = 1.0 - b * b
-        if den < math.sin(math.radians(MIN_ANGLE_DEG)) ** 2:
-            continue
-        s = (b * _dot(w, r) - _dot(u, r)) / den          # along the judging ray from its camera
-        t = _dot(w, r) + s * b                           # along V's ray from V
-        if s <= 0 or t <= 0:
-            continue
-        Q = [camera_center[i] + s * u[i] for i in range(3)]
-        gap = _norm([Q[i] - (Cv[i] + t * w[i]) for i in range(3)])
-        angle = math.degrees(math.asin(min(1.0, math.sqrt(den))))
-        sigma = PIXEL_NOISE_PX * _norm(_sub(P, Cv)) / view.fx / math.sqrt(den)
-        shift = s - depth
-        if gap > MAX_GAP_M or abs(shift) > MAX_SHIFT_M or sigma > MAX_SIGMA_M:
-            continue
+        u, shift, gap, angle, sigma = solved
         weight = JUDGE_PRIOR_M ** 2 / (JUDGE_PRIOR_M ** 2 + sigma ** 2)
-        applied = weight * shift
+        target = weight * shift
+        last = smooth.get(name)
+        applied = target if last is None else last[0] + SMOOTH_ALPHA * (target - last[0])
         moved = [P[i] + applied * u[i] for i in range(3)]
         if moved[2] < MIN_FLOOR_Z_M:
+            smooth.pop(name, None)
             continue
+        smooth[name] = (applied, now_ms)
         out[name] = [round(moved[0], 4), round(moved[1], 4), moved[2]]
         info[name] = {"shift_m": round(applied, 4), "gap_m": round(gap, 4), "angle_deg": round(angle, 1),
                       "sigma_m": round(sigma, 4)}
     return out, info
+
+
+def _solve(view: ViewCamera, ref, camera_center, P, Cv):
+    """(unit judging ray, shift along it, gap, angle, sigma) for one joint, or None when any check fails."""
+    along = _sub(P, camera_center)
+    depth = _norm(along)
+    if depth < 0.3:
+        return None
+    u = [c / depth for c in along]
+    w = view.ray(ref[0] * view.width, ref[1] * view.height)
+    r = _sub(camera_center, Cv)
+    b = _dot(u, w)
+    den = 1.0 - b * b
+    if den < math.sin(math.radians(MIN_ANGLE_DEG)) ** 2:
+        return None
+    s = (b * _dot(w, r) - _dot(u, r)) / den          # along the judging ray from its camera
+    t = _dot(w, r) + s * b                           # along V's ray from V
+    if s <= 0 or t <= 0:
+        return None
+    Q = [camera_center[i] + s * u[i] for i in range(3)]
+    gap = _norm([Q[i] - (Cv[i] + t * w[i]) for i in range(3)])
+    angle = math.degrees(math.asin(min(1.0, math.sqrt(den))))
+    sigma = PIXEL_NOISE_PX * _norm(_sub(P, Cv)) / view.fx / math.sqrt(den)
+    shift = s - depth
+    if gap > MAX_GAP_M or abs(shift) > MAX_SHIFT_M or sigma > MAX_SIGMA_M:
+        return None
+    return u, shift, gap, angle, sigma
+
+
+def _ease_out(smooth, camera_center, joints, out, info, now_ms, names) -> None:
+    """A joint that just failed the checks keeps most of its last shift and gives it up over a few frames."""
+    for name in names:
+        last = smooth.get(name)
+        P = joints.get(name)
+        if last is None:
+            continue
+        if P is None:
+            smooth.pop(name, None)
+            continue
+        along = _sub(P, camera_center)
+        depth = _norm(along)
+        applied = last[0] * (1.0 - SMOOTH_ALPHA)
+        if depth < 0.3 or abs(applied) < EASE_DONE_M:
+            smooth.pop(name, None)
+            continue
+        u = [c / depth for c in along]
+        moved = [P[i] + applied * u[i] for i in range(3)]
+        if moved[2] < MIN_FLOOR_Z_M:
+            smooth.pop(name, None)
+            continue
+        smooth[name] = (applied, last[1])           # keeps the time it was last really measured
+        out[name] = [round(moved[0], 4), round(moved[1], 4), moved[2]]
+        info[name] = {"shift_m": round(applied, 4), "gap_m": None, "angle_deg": None, "sigma_m": None}
