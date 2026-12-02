@@ -364,6 +364,10 @@ test('duo super smash (2026-11-24): on/off switch, one judged hit breaks the who
   await page.locator('#duoSuper').check();
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().modelState.smash_mode)).toBe('super_smash');
   await expect(page.locator('#mouseMode')).toBeEnabled();   // a click is a demo that breaks the whole set
+  // The new building's 2 s guard is drawn on it as a shield (2026-12-02, user: so the player does not think a hit was missed).
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().guard.shields.some(Boolean)),{timeout:3000}).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().guard.badge)).toContain('무적');
+  await page.screenshot({path:'test-results/building-fragments/duo-guard.png'});
   await page.evaluate(()=>window.scrollTo(0,0));   // the effect is placed on V where it is on screen when it starts
   let s=await page.evaluate(()=>window.buildingFragmentTest.snapshot());
   expect(s.removed).toEqual([]);
@@ -380,6 +384,7 @@ test('duo super smash (2026-11-24): on/off switch, one judged hit breaks the who
       await wait(400);
     }
   },{lo,hi,z,bx});
+  expect(await page.evaluate(()=>window.buildingFragmentTest.snapshot().guard.shields.some(Boolean))).toBe(false);   // the guard is over: no shield
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().removed.length),{timeout:10000}).toBe(s.modelState.fragment_count);
   await expect.poll(()=>page.evaluate(()=>window.buildingFragmentTest.snapshot().physics.dynamic),{timeout:3000}).toBeGreaterThan(10);   // pieces fly
   s=await page.evaluate(()=>window.buildingFragmentTest.snapshot());

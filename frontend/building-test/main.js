@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {createComboHud} from './combo-hud.js';
+import {createGuardShield,shieldBadgeText} from './guard-shield.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createLink } from '/test/multi3d/link.js?v=20261109-6';
 import { placementToThree } from '/shared/model-strike-3d.js';
@@ -87,6 +88,8 @@ let loadedScene=null,loadingScene=null,loadGeneration=0,scenePending=false,owned
 let failedScene=null,sceneBuildings=[];
 let sceneDimensions=[2.810118,1.0844383,.6256438],buildingCount=1,fixedSize=false;
 let ready = false, connected = false, fatal = null, state = null, epoch = null;
+// When the server's body-hit guard ends, on this page's clock (set from each incoming model state; 0 = no guard).
+let guardUntil = 0;
 let viewerId=null,controlPending=null,controlSeq=0,pauseWanted=false,localStopped=false,lastPresentationAt=-Infinity,lastPresentationKey='';
 let comboHud=null,comboNextEpoch=null,comboReadyEpoch=null;
 let duoPreload=null;
@@ -187,7 +190,7 @@ function scene() {
     const m = new THREE.Mesh(new THREE.SphereGeometry(.025,12,8),new THREE.MeshBasicMaterial({color:[0x38bdf8,0xfb923c,0x4ade80,0xc084fc][i]}));
     m.visible=false; s.add(m); return m;
   });
-  const item = { scene:s, outer, wrists, nodes:new Map() }; scenes.push(item); return item;
+  const item = { scene:s, outer, wrists, nodes:new Map(), shield:createGuardShield(s) }; scenes.push(item); return item;
 }
 function renderer(container, alpha=false) {
   const r = new THREE.WebGLRenderer({ antialias:true, alpha }); r.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -242,7 +245,7 @@ for (const id of (mono?['C0']:duo?['V','C0','C1']:['C0','C1','C2'])) {
     // Full screen (2026-11-24, user): only this matched view, with the building's collapse and elapsed time on top.
     const full=Object.assign(document.createElement('button'),{type:'button',id:'viewFullscreen',className:'view-full-button',textContent:'전체화면'});
     const hud=Object.assign(document.createElement('div'),{id:'viewHud',className:'view-hud'});
-    hud.innerHTML='<div class="hud-stats"><div><small>무너짐</small><b id="hudCollapse">0%</b></div><div><small>걸린 시간</small><b id="hudTime">0:00.0</b></div><div><small id="hudSessionLabel">세션 · 대기</small><b id="hudSession">0.0초</b></div></div><div id="comboHud"></div><p id="hudNote"></p>';
+    hud.innerHTML='<div class="hud-stats"><div><small>무너짐</small><b id="hudCollapse">0%</b></div><div><small>걸린 시간</small><b id="hudTime">0:00.0</b></div><div><small id="hudSessionLabel">세션 · 대기</small><b id="hudSession">0.0초</b></div></div><div id="guardBadge" class="guard-badge" role="status" hidden></div><div id="comboHud"></div><p id="hudNote"></p>';
     // Session (2026-11-28, user): start/stop on the full screen, counted in seconds, stops by itself at 60 s.
     // Once it has stopped (button or limit): name it (the server keeps what it recorded), download it, or start a new one.
     const sess=Object.assign(document.createElement('div'),{id:'sessionActions',className:'session-actions'});
@@ -577,6 +580,7 @@ function syncState(m) {
   let superEvent=null;const isIncoming=m!==state;
   if(m!==state&&feedback){const result=feedback.accept(m,{presentable:presentable()&&loadedScene===m.scene_id});if(!result.accepted)return;superEvent=result.event;}
   state=m;
+  if(isIncoming)guardUntil=m.spawn_guard_ms>0?performance.now()+m.spawn_guard_ms:0;   // the shield counts down on this clock
   if(duo&&m.combo&&isIncoming)comboHud?.update(m.combo,m.event);
   if(duo&&!m.combo)discardDuoPreload();
   completeControl();
@@ -977,6 +981,8 @@ function draw(now){
   const personLive=connected&&now-personAt<500;
   trackedPerson.update(personJoints,personLive);$('personStatus').textContent=personLive&&trackedPerson.count?('사람 3D · '+trackedPerson.count+'관절 · '+(mono?'1대 근사':wide?`${stageOwner??'판정 폰 없음'} 폰 근사`:'다중 시점')):'사람 3D 관측 대기';
   const recoil=hitEffect.recoil(now);
+  const guardLeft=Math.max(0,guardUntil-now);
+  const badge=document.getElementById('guardBadge');if(badge){const text=shieldBadgeText(guardLeft);if(badge.textContent!==text)badge.textContent=text;badge.hidden=!text;}
   for(const s of scenes){
     if(outerBase)s.outer.position.set(outerBase[0]+recoil[0],outerBase[1]+recoil[1],outerBase[2]+recoil[2]);
     STRIKE_JOINTS.forEach((n,i)=>{s.wrists[i].visible=live&&Boolean(lastJoints[n])&&(s===orbit||(s.calibrated&&now-s.lastImage<1500));if(s.wrists[i].visible)s.wrists[i].position.fromArray(lastJoints[n].p);});
@@ -987,6 +993,7 @@ function draw(now){
     else {const id=[...cameras].find(([,v])=>v===s)[0];s.label.textContent=id==='V'?`V 메인 화면 · ${s.calibrated?'두 마커 보정됨':'화면 폰 보정 대기'}`:`${id} ${s.calibrated?'보정됨':'대기'}`;}
     if(s.isView)showViewTransport(now);
     s.outer.visible=s===orbit||(connected&&s.calibrated&&now-s.lastImage<1500);
+    s.shield.update(s.outer,s.outer.visible&&ready&&guardLeft>0,guardLeft,now);
     if(s.occlusion){
       // V's outline carries its own depth (judging joints or its own feet), so it does not wait for a judging frame.
       const inputOk=duo&&s.isView?s.visualDepthValid:(s.occlusionInputValid||s.visualDepthValid)&&live;   // 1 camera: a valid joint frame or the PC's own outline
@@ -1027,6 +1034,7 @@ window.buildingFragmentTest=Object.freeze({sendViewPose,renderedBounds:()=>{cons
   sceneId:loadedScene,buildingCount,loadingScene,fixedSize,buildings:sceneBuildings,
   removedBuildings:colliderData?[...new Set(colliderData.fragments.filter(f=>state?.removed_ids.includes(f.fragment_id)).map(f=>f.building_id))]:[],
   physics:physics?.snapshot()??null,fps,frameCpuMs:renderMs,collapse:state?.collapse,
+  guard:{leftMs:Math.max(0,guardUntil-performance.now()),shields:scenes.map(s=>s.shield.group.visible),badge:document.getElementById('guardBadge')?.hidden===false?document.getElementById('guardBadge').textContent:''},
   blastEnabled:state?.blast_enabled,autoNextPending:autoNextTimer!==null,
   viewFull:hasMain?{on:document.body.classList.contains('view-full'),hud:viewHudText(performance.now())}:null,
   rtcMain:hasMain?(c=>({status:rtcReceiver.status,frames:c.rtcFrames,live:performance.now()-c.rtcFrameAt<1000,width:c.frame.width,height:c.frame.height,frameVisible:!c.frame.hidden,outlineMs:c.outlineMs}))(cameras.get(MAINCAM)):null,
@@ -1041,5 +1049,5 @@ window.buildingFragmentTest=Object.freeze({sendViewPose,renderedBounds:()=>{cons
   worldBounds:ready?(()=>{const b=new THREE.Box3().setFromObject(orbit.outer);return {lo:b.min.toArray(),hi:b.max.toArray()};})():null,
   projection:[...cameras].filter(([,c])=>c.calibrated).map(([id,c])=>({id,
     point:new THREE.Vector3(.1,.1,.3).project(c.camera).toArray()}))})});
-window.addEventListener('pagehide',()=>{feedback?.dispose();document.removeEventListener('pointerdown',unlockSuper,{capture:true});rtcReceiver.setWanted(false);link.setEnabled(false);orbit.renderer.setAnimationLoop(null);physics?.dispose();physics=null;trackedPerson.dispose();controls.dispose();for(const s of scenes){s.occlusion?.dispose();s.personProxy?.dispose();s.renderer.dispose();}});
+window.addEventListener('pagehide',()=>{feedback?.dispose();document.removeEventListener('pointerdown',unlockSuper,{capture:true});rtcReceiver.setWanted(false);link.setEnabled(false);orbit.renderer.setAnimationLoop(null);physics?.dispose();physics=null;trackedPerson.dispose();controls.dispose();for(const s of scenes){s.shield?.dispose();s.occlusion?.dispose();s.personProxy?.dispose();s.renderer.dispose();}});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
