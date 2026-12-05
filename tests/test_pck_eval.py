@@ -259,6 +259,19 @@ def test_labeler_follows_motion_markers():
     assert pe.make_labeler([{"server_ms": 0, "label": "other"}], [], 0) is None
 
 
+def test_labeler_lead_takes_the_swing_before_a_motion_marker():
+    markers = [{"server_ms": 1000, "label": "motion:a"}, {"server_ms": 2000, "label": "directed_end"},
+               {"server_ms": 7000, "label": "motion:b"}, {"server_ms": 8000, "label": "directed_end"}]
+    label = pe.make_labeler(markers, [], skip_ms=0, lead_ms=500)
+    assert label(400) is None and label(500) == "a" and label(999) == "a"      # the 500 ms before the marker
+    assert label(2500) is None and label(6400) is None                         # preparation, out of the lead
+    assert label(6500) == "b" and label(7000) == "b" and label(8500) is None
+    assert pe.make_labeler(markers, [], skip_ms=0)(900) is None                # lead off by default (API)
+    # a running motion is never cut short by the next marker's lead (cycling without directed_end)
+    cycling = [{"server_ms": 0, "label": "motion:a"}, {"server_ms": 1000, "label": "motion:b"}]
+    assert pe.make_labeler(cycling, [], skip_ms=0, lead_ms=500)(800) == "a"
+
+
 def test_five_directed_motions_cycled_until_done(tmp_path):
     TRUTH.clear()
     root = tmp_path / "pck"
