@@ -8,7 +8,8 @@ A directed session writes these markers (frontend/building-test/session-guide.js
     motion:<id>   (seq = index)    a motion starts (the building can be hit from now on)
     directed_end  (seq = index)    that motion ends: the building broke (guideSkip) or its time ran out
 In a directed run the stage blasts the whole building on the first hit (main.js prepareDirected), so a hit event
-(events.jsonl, type "hit_3d") inside a motion window is the break of that motion's building.
+(events.jsonl, type "hit_3d") inside a motion window is the break of that motion's building. The window also takes
+the LEAD_S before its marker (hits and photos), see Window.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from pathlib import Path
 MOTIONS = ("left_hand", "right_hand", "left_foot", "right_foot", "both_hands")   # session-guide.js GUIDE_MOTIONS
 MOTION_S = 10.0              # every motion's length (GUIDE_MOTIONS[].sec)
 FULL_LENGTH_SLACK_S = 0.5    # a window this close to the motion length ran out of time
+LEAD_S = 0.5                 # hits and photos this long before the motion marker belong to the motion (see Window)
 MOTION_PREFIX = "motion:"
 SCREEN_NUMBERS = (1, 2, 15, 31, 63)   # issue #40 4.1: these numbers give a Latin square with shuffle on
 _MASK = 0xFFFFFFFF
@@ -71,12 +73,23 @@ def guide_order(participant: int, shuffle: bool = True) -> list[str]:
 
 @dataclass
 class Window:
-    """One directed motion of a session: from its motion:<id> marker to the directed_end that closes it."""
+    """One directed motion of a session: from its motion:<id> marker to the directed_end that closes it.
+
+    The swing starts in the last moment of the preparation countdown (the building cannot be hit yet, but the
+    person is already moving), and the marker reaches the server a little after the motion really starts. A hit
+    can therefore come before the marker (first_hit_s < 0) and a quick motion has few photos. Hits and photos from
+    `lead_start_ms` (LEAD_S before the marker, never earlier than the marker before it) count for this motion;
+    time to break (window_s) is still measured from the marker."""
     seq: int | None
     motion: str
     start_ms: float
     end_ms: float | None                      # None: the session stopped before the motion ended
-    hits: list[float] = field(default_factory=list)   # server_ms of hit events inside the window
+    hits: list[float] = field(default_factory=list)   # server_ms of hit events from lead_start_ms to the end
+    lead_start_ms: float | None = None        # where hits and photos start to count; None: at the marker
+
+    @property
+    def scan_start_ms(self) -> float:
+        return self.start_ms if self.lead_start_ms is None else self.lead_start_ms
 
     @property
     def window_s(self) -> float | None:
@@ -148,8 +161,10 @@ class Session:
                 if later.get("label", "").startswith(MOTION_PREFIX) or later.get("label") == "session_stop":
                     break
             stop = end if end is not None else self.marker_ms("session_stop")
-            inside = [t for t in hits if t >= m["server_ms"] and (stop is None or t <= stop)]
-            out.append(Window(m.get("seq"), label[len(MOTION_PREFIX):], m["server_ms"], end, inside))
+            previous = marks[i - 1]["server_ms"] if i else float("-inf")   # the lead never reaches the marker before
+            lead_start = max(m["server_ms"] - LEAD_S * 1000.0, previous)
+            inside = [t for t in hits if t >= lead_start and (t > previous) and (stop is None or t <= stop)]
+            out.append(Window(m.get("seq"), label[len(MOTION_PREFIX):], m["server_ms"], end, inside, lead_start))
         return out
 
     def frames_by_camera(self, start_ms: float, end_ms: float | None, judging_only: bool = False) -> dict[str, int]:

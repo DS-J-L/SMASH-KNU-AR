@@ -21,10 +21,11 @@ import sys
 from pathlib import Path
 
 try:
-    from tools.session_logs import (MOTION_S, MOTIONS, SCREEN_NUMBERS, Session, guide_order, load_session,
+    from tools.session_logs import (LEAD_S, MOTION_S, MOTIONS, SCREEN_NUMBERS, Session, guide_order, load_session,
                                     session_dirs)
 except ImportError:                      # run as a script: tools/ is on sys.path
-    from session_logs import MOTION_S, MOTIONS, SCREEN_NUMBERS, Session, guide_order, load_session, session_dirs
+    from session_logs import (LEAD_S, MOTION_S, MOTIONS, SCREEN_NUMBERS, Session, guide_order, load_session,
+                              session_dirs)
 
 LABEL = {"left_hand": "왼손", "right_hand": "오른손", "left_foot": "왼발", "right_foot": "오른발", "both_hands": "양손"}
 JUDGING_CAMERAS = ("C0", "C1")
@@ -104,10 +105,11 @@ def check_directed(s: Session, r: Report, screen_number: int | None, min_images:
     else:
         r.ok(f"동작 표시 5개: {order_text(seen)}")
 
+    r.info(f"동작 시작 마커 앞 {LEAD_S:g}초의 타격과 사진도 그 동작으로 셉니다 (첫 타격이 음수면 마커보다 먼저 맞은 것)")
     r.info(f"{'동작':<6} {'길이(초)':>8} {'첫 타격(초)':>10} {'타격':>4}  결과   판정 폰 사진 (C0 / C1)")
     thin = []
     for w in windows:
-        photos = s.frames_by_camera(w.start_ms, w.end_ms, judging_only=True)
+        photos = s.frames_by_camera(w.scan_start_ms, w.end_ms, judging_only=True)   # includes LEAD_S before the marker
         judging = sum(photos.get(c, 0) for c in JUDGING_CAMERAS)
         if w.end_ms is None:
             result = "끝나지 않음"
@@ -123,7 +125,8 @@ def check_directed(s: Session, r: Report, screen_number: int | None, min_images:
             r.warn(f"{LABEL.get(w.motion, w.motion)}: 타격이 있었는데 {MOTION_S:.0f}초를 다 채웠습니다 "
                    "(건물이 부서짐으로 처리되지 않았을 수 있습니다)")
         if w.end_ms is not None and not w.broke and not w.full_length:
-            r.warn(f"{LABEL.get(w.motion, w.motion)}: 타격 이벤트 없이 {w.window_s:.1f}초 만에 끝났습니다")
+            r.warn(f"{LABEL.get(w.motion, w.motion)}: 타격 이벤트 없이 {w.window_s:.1f}초 만에 끝났습니다 "
+                   "(동작 시작 마커가 늦게 찍혔거나 이벤트가 빠졌을 수 있습니다)")
         if len(w.hits) > 1:
             r.info(f"        {LABEL.get(w.motion, w.motion)}: 동작 구간 안 타격 {len(w.hits)}회")
         if judging < min_images:

@@ -167,3 +167,44 @@ def test_process_metrics_anova(tmp_path):
     assert result["n_participants"] == 10 and result["dropped_incomplete"] == []
     assert result["rm_anova"][0]["p_unc"] < 0.05
     assert "friedman" in result and "pairwise_t_holm" in result
+
+
+def test_lead_counts_hit_and_photos_before_the_marker(tmp_path):
+    d = directed_session(tmp_path, "R00", 1, {m: 0.4 for m in sl.MOTIONS})
+    s = sl.load_session(d)
+    w0 = s.windows()[2]
+    # a hit 47 ms before the marker (the marker reached the server late) and photos in the 0.5 s before it
+    events = [json.loads(line) for line in (d / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    events = [e for e in events if abs(e["server_ms"] - (w0.start_ms + 400.0)) > 1.0]
+    events.append({"server_ms": w0.start_ms - 47.0, "event": {"type": "hit_3d"}, "score": 1})
+    write_jsonl(d / "events.jsonl", events)
+    frames = [json.loads(line) for line in (d / "frames.jsonl").read_text(encoding="utf-8").splitlines()]
+    joints = [json.loads(line) for line in (d / "joints.jsonl").read_text(encoding="utf-8").splitlines()]
+    for ts in (w0.start_ms - 400.0, w0.start_ms - 300.0, w0.start_ms - 200.0, w0.start_ms - 600.0):
+        frames.append({"camera": "C0", "file": f"frames/C0/{int(ts)}.jpg", "t_ms": ts, "server_ms": ts})
+    joints.append({"camera": "C0", "server_ms": w0.start_ms - 700.0, "owner": True, "msg": {}})
+    write_jsonl(d / "frames.jsonl", frames)
+    write_jsonl(d / "joints.jsonl", joints)
+
+    s = sl.load_session(d)
+    w = s.windows()[2]
+    assert w.lead_start_ms == pytest.approx(w.start_ms - 500.0)
+    assert w.broke and w.first_hit_s == pytest.approx(-0.047)         # the hit before the marker still breaks it
+    assert w.window_s == pytest.approx(0.45)                          # time to break is still from the marker
+    with_lead = s.frames_by_camera(w.scan_start_ms, w.end_ms, judging_only=True)["C0"]
+    without = s.frames_by_camera(w.start_ms, w.end_ms, judging_only=True)["C0"]
+    assert with_lead == without + 3                                   # -400, -300, -200 ms count, -600 ms does not
+    rows = {r["motion"]: r for r in pm.collect(tmp_path)[0] if r["participant"] == "R00"}
+    assert rows[w.motion]["status"] == "broke" and rows[w.motion]["time_to_break_s"] == pytest.approx(0.45)
+
+
+def test_lead_never_reaches_the_marker_before(tmp_path):
+    d = directed_session(tmp_path, "R00", 1, {m: 1.0 for m in sl.MOTIONS})
+    markers = [json.loads(line) for line in (d / "markers.jsonl").read_text(encoding="utf-8").splitlines()]
+    second = [m for m in markers if m["label"].startswith("motion:")][1]
+    prev_end = next(m for m in markers if m["label"] == "directed_end" and m["seq"] == 0)
+    second["server_ms"] = prev_end["server_ms"] + 200.0               # only 0.2 s of preparation
+    write_jsonl(d / "markers.jsonl", markers)
+    w = sl.load_session(d).windows()[1]
+    assert w.lead_start_ms == pytest.approx(prev_end["server_ms"])
+    assert all(t > prev_end["server_ms"] for t in w.hits)             # the previous motion's hit is not taken

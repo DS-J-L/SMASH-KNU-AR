@@ -104,13 +104,15 @@ MOTION_PREFIX = "motion:"
 END_LABELS = ("directed_end", "free_start", "session_end")
 
 
-def make_labeler(markers: list[dict], schedule: list[tuple[str, float]], skip_ms: float = 0.0):
+def make_labeler(markers: list[dict], schedule: list[tuple[str, float]], skip_ms: float = 0.0, lead_ms: float = 0.0):
     """server_ms -> directed motion label (or None).
 
     Marker mode (preferred): the operator presses a button each time the directed motion changes, which
     writes {"label": "motion:<name>"}. An image gets the latest such label, until a "directed_end" marker.
     The first `skip_ms` after every marker are dropped (default 0: nothing is dropped; 2026-11-29, user: the directed run gives a 5 s preparation, and a motion can end in under a second).
     A motion may come back several times (cycling through the motions until the buildings fall).
+    The last `lead_ms` before a `motion:<name>` marker belong to that motion when no motion is running then (the
+    swing starts in the preparation countdown, and a motion can end in under a second); the CLI uses 500 ms.
 
     Schedule mode (fallback): only a "directed_start" marker, motions follow a fixed timetable."""
     events = sorted((m["server_ms"], m["label"]) for m in markers
@@ -120,9 +122,12 @@ def make_labeler(markers: list[dict], schedule: list[tuple[str, float]], skip_ms
 
         def by_marker(server_ms: float) -> str | None:
             i = bisect_left(times, server_ms + 1e-9) - 1      # last marker at or before the image
-            if i < 0 or not events[i][1].startswith(MOTION_PREFIX) or server_ms - times[i] < skip_ms:
-                return None
-            return events[i][1][len(MOTION_PREFIX):]
+            if i >= 0 and events[i][1].startswith(MOTION_PREFIX):
+                return None if server_ms - times[i] < skip_ms else events[i][1][len(MOTION_PREFIX):]
+            j = i + 1                                         # no motion running: the next marker may be close
+            if lead_ms > 0 and j < len(events) and events[j][1].startswith(MOTION_PREFIX) and times[j] - server_ms <= lead_ms:
+                return events[j][1][len(MOTION_PREFIX):]
+            return None
         return by_marker
     start = next((m["server_ms"] for m in markers if m["label"] == "directed_start"), None)
     return (lambda server_ms: motion_at(server_ms, start, schedule)) if start is not None else None
@@ -174,7 +179,7 @@ def flatten(row: dict) -> dict:
 def evaluate_session(session: Path, reference: Reference, schedule: list[tuple[str, float]],
                      alpha: float = 0.2, cameras: Iterable[str] = ("C0", "C1"),
                      owner_only: bool = True, skip_ms: float = 0.0,
-                     free_interval_s: float = 3.0) -> tuple[list[dict], list[float]]:
+                     free_interval_s: float = 3.0, lead_ms: float = 0.0) -> tuple[list[dict], list[float]]:
     """Rows for pck_frames.csv, and |projected joint - phone 2D landmark| in px (a calibration self-check)."""
     import cv2
 
@@ -188,7 +193,7 @@ def evaluate_session(session: Path, reference: Reference, schedule: list[tuple[s
     if free:
         label_of, free_start = make_free_labeler(markers)
     else:
-        label_of = make_labeler(markers, schedule, skip_ms)
+        label_of = make_labeler(markers, schedule, skip_ms, lead_ms)
     if label_of is None:
         print(f"[warn] {session.name}: no 'motion:<name>' or 'directed_start' marker; nothing can be labelled",
               file=sys.stderr)
@@ -384,14 +389,16 @@ def free_summary(summary: list[dict], min_images: int) -> dict:
 
 def run(root: Path, out: Path, reference: Reference, schedule: list[tuple[str, float]],
         alpha: float = 0.2, cameras: Iterable[str] = ("C0", "C1"), owner_only: bool = True,
-        skip_ms: float = 0.0, min_images: int = 10, free_interval_s: float = 3.0) -> dict:
+        skip_ms: float = 0.0, min_images: int = 10, free_interval_s: float = 3.0,
+        lead_ms: float = 0.0) -> dict:
     sessions = sorted(p for p in root.iterdir() if (p / "meta.json").exists())
     if not sessions:
         raise SystemExit(f"no sessions under {root}")
     rows: list[dict] = []
     check: list[float] = []
     for s in sessions:
-        r, c = evaluate_session(s, reference, schedule, alpha, cameras, owner_only, skip_ms, free_interval_s)
+        r, c = evaluate_session(s, reference, schedule, alpha, cameras, owner_only, skip_ms, free_interval_s,
+                                lead_ms)
         rows += r
         check += c
     out.mkdir(parents=True, exist_ok=True)
@@ -429,6 +436,9 @@ def main(argv: list[str] | None = None) -> None:
                          "'directed_start' marker, label:seconds,...")
     ap.add_argument("--skip-ms", type=float, default=0.0,
                     help="drop images this long after each 'motion:<name>' marker (switching motions)")
+    ap.add_argument("--lead-ms", type=float, default=500.0,
+                    help="count images this long before a 'motion:<name>' marker for that motion (the swing starts "
+                         "in the preparation countdown; 0 = only after the marker)")
     ap.add_argument("--free-interval-s", type=float, default=3.0,
                     help="free sessions: score one image every this many seconds")
     ap.add_argument("--min-images", type=int, default=10,
@@ -441,7 +451,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="also score images from the phone that is not judging (default: judging phone only)")
     a = ap.parse_args(argv)
     result = run(a.root, a.out, rtmpose_reference(a.mode, a.device), parse_schedule(a.schedule),
-                 a.alpha, tuple(a.cameras.split(",")), not a.all_cameras, a.skip_ms, a.min_images, a.free_interval_s)
+                 a.alpha, tuple(a.cameras.split(",")), not a.all_cameras, a.skip_ms, a.min_images, a.free_interval_s,
+                 a.lead_ms)
     print(json.dumps({k: result.get(k) for k in ("free", "n_participants", "means", "dropped_incomplete", "thin_cells",
                                                  "projection_check_px", "row_status_counts", "error")},
                      ensure_ascii=False, indent=2))

@@ -9,7 +9,9 @@ Reads the saved sessions (backend/pck_recorder.py layout) and writes:
 Definitions (#40 2.2):
     time to break   from the motion:<id> marker to the directed_end that closes it (server_ms, seconds)
     timeout         no hit event inside the motion window; its time to break is recorded as the motion length (10 s)
-    hits            hit events inside the window (a directed run blasts the building on the first hit)
+    hits            hit events inside the window (a directed run blasts the building on the first hit). The window
+                    also takes the LEAD_S (0.5 s) before the marker: the swing starts in the preparation countdown
+                    and the marker reaches the server a little late, so a hit can come first (first_hit_s < 0)
     session length  meta.json duration_ms
 The first hit's time after the motion marker is written too (first_hit_s): it skips the PC's reaction to the
 break, so it is a check on the marker-based time, not a second H2 measure.
