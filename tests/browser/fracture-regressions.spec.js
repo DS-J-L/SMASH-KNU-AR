@@ -76,7 +76,10 @@ for (const [variant,reason] of Object.entries(invalidPackages)) {
 
 test('failed campus load can be retried and clears the error', async ({page}) => {
   let requests=0;
-  await page.route('**/knu-campus-v*.glb',async route => {
+  const response = await page.request.get('/public/assets/buildings/catalog.json');
+  expect(response.ok()).toBe(true);
+  const {campus} = await response.json();
+  await page.route(url => url.pathname === campus, async route => {
     requests++;
     if (requests===1) await route.fulfill({status:503,body:'try again'});
     else await route.continue();
@@ -87,4 +90,5 @@ test('failed campus load can be retried and clears the error', async ({page}) =>
   await page.getByRole('button',{name:'캠퍼스 지형',exact:true}).click();
   await expect.poll(async () => (await snapshot(page)).view,{timeout:30000}).toBe('campus');
   expect((await snapshot(page)).errorMessage).toBeNull();
+  expect(requests).toBe(2);
 });

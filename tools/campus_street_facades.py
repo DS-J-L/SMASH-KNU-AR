@@ -212,4 +212,3 @@ def apply_street_facades(root, cores, owned, previous, rows):
         body["street_facade_note"] = row["observation"]
         result[key] = dict(record, body_faces=count, detail_faces=detail_faces)
     return result
-

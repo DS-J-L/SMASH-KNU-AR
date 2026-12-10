@@ -101,12 +101,14 @@
 - 캠퍼스 [Blender 원본](../assets/source/knu-campus-map-geometry.blend)과 [지도 GLB](../web/public/assets/campus/knu-campus-map-geometry.glb)
 - IT5호관 [Blender 원본](../assets/source/campus-v71-123/knu-it5-practice-v1.blend)과 [파편 및 충돌 매니페스트](../web/public/assets/buildings/knu-it5-practice-v1/manifest.json)
 
+편집 원본 재생성에는 Blender 5.2.3과 프로젝트 빌드 도구가 불러오는 `blender-asset-qa`의 `qa_check.py`, `review_shots.py`가 필요하다. 빌드 도구는 사용자 홈의 `.codex/skills/blender-asset-qa/scripts`에서 두 모듈을 읽는다. 단독 모델 재질을 만드는 Python 환경에는 NumPy와 Pillow가 필요하다.
+
 ```powershell
 blender -b assets/source/knu-campus-v71-123-group2-r1.blend --python-exit-code 1 -P tools/build_campus_map_geometry.py
 blender -b assets/source/knu-campus-map-geometry.blend --python-exit-code 1 -P tools/build_practice_packages.py -- --building it5
 python tools/detail_practice_materials.py --building knu-it5-practice-v1 --export-dir data/local/practice-packages/it5
 npm run validate:enhancements
-npx playwright test campus-map-review.spec.js building-practice.spec.js fracture.spec.js
+npx playwright test campus-map-review.spec.js building-practice.spec.js fracture.spec.js fracture-regressions.spec.js
 ```
 
 실제 휴대폰과 AR 무대에서 변경된 외벽의 조명·시인성과 장시간 성능은 미검증이다. IT5호관 외의 파괴 패키지는 각 패키지에 기록된 개별 형상을 사용한다.

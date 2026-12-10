@@ -20,7 +20,7 @@ FastAPI 등록·2D 관절 수신/검증·시계 교환·시간 정렬·3D 손목
 
 3대를 가로 일렬로 두고 폰마다 1대 근사 깊이를 쓰는 [넓은 무대 시험](docs/WIDE_STAGE_TEST.md)(`/test/building/?mode=wide`, 마커 ID0/ID1/ID2)을 추가했습니다. 삼각측량이 아니며 실폰 미검증입니다. 판정 폰 2대(A3 마커 ID0·ID1)와 반대편 화면 폰 1대로 메인 화면을 만드는 [2대 무대 시험](docs/DUO_STAGE_TEST.md)(`/test/building/?mode=duo`)도 있습니다(실폰 미검증).
 
-[키보드 파괴·복원 데모](http://127.0.0.1:8765/monitor/fracture/)는 IT1 96개·본관85개 파편, 모델선택·클릭타격·60초·점수·리셋을 제공합니다. synthetic/keyboard_demo로 실제입력과 구분합니다. 캠퍼스 보기에는 [v71 누적 모델 123개와 지형](docs/CAMPUS_V71_123.md)이 포함됩니다. [에셋 실행](docs/ASSET_PIPELINE.md)·[지도/치수 한계](docs/CAMPUS_MAP_REVIEW.md)·[모델/파편](docs/FRACTURE_REFINEMENT.md)을 참조하세요.
+[키보드 파괴·복원 데모](http://127.0.0.1:8765/monitor/fracture/)는 IT1 96개·본관85개 파편, 모델선택·클릭타격·60초·점수·리셋을 제공합니다. synthetic/keyboard_demo로 실제입력과 구분합니다. 캠퍼스 보기에서는 8개 구역의 [현행 건물 120곳과 외관 대조 기록](docs/CAMPUS_MAP_GEOMETRY.md)을 확인할 수 있습니다. [에셋 실행](docs/ASSET_PIPELINE.md)·[지도/치수 한계](docs/CAMPUS_MAP_REVIEW.md)·[모델/파편](docs/FRACTURE_REFINEMENT.md)을 참조하세요.
 
 외부HTTPS 접속과 영상 정상 동작은 사용자 보고가 있으며 에이전트의 실제폰 검증과 구분합니다. [SETUP.md](docs/SETUP.md)·[개인 진행 기록](AGENTS/정경호_progress.md)에 실행/검증 범위를 정리합니다.
 

@@ -138,4 +138,3 @@ def greenhouse_cap(body, key, roof, mesh, mats, bays, arched):
     faces.extend([tuple(reversed(range(width))),tuple(range(len(vs)-width,len(vs)))])
     indices.extend([0,0])
     return mesh(f"Street facade | {key} | greenhouse roof",vs,faces,mats,indices)
-
