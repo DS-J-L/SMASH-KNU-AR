@@ -18,6 +18,8 @@ from mathutils.geometry import convex_hull_2d
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_campus_assets import ROOT, export, write
 from campus_facade_finishes import apply_finishes
+from campus_street_facades import apply_street_facades
+from campus_street_details import gate_shell, greenhouse_cap, street_overhang
 
 SOURCE = "knu-campus-v71-123-group2-r1.blend"
 OUTPUT = "knu-campus-map-geometry"
@@ -337,12 +339,12 @@ def model_owner(obj, names, keys):
     return next((names[part] for part in obj.name.split(" | ") if part in names), None)
 
 
-def fit_register_height(body, owned, record):
+def rescale_above_grade(body, owned, height):
     ground = body["v10 지반 추정_m"]
     high = max(bounds(obj)[1][2] for obj in (body, *owned))
     if high - ground < 2:
         raise ValueError(f"{body.name}: registered height has no usable baseline")
-    scale = record["height_m"] / (high - ground)
+    scale = height / (high - ground)
     for obj in (body, *owned):
         # Fixed terrain contacts below the existing grade datum. Transform the
         # source vertices in world space so every attached detail tracks its body.
@@ -355,8 +357,6 @@ def fit_register_height(body, owned, record):
                 point.z = ground + (point.z - ground) * scale
                 vertex.co = inverse @ point
         obj.data.update()
-    body["map_register_height_m"] = record["height_m"]
-    body["map_register_above_ground_floors"] = record["floors"]
     return round(high - ground, 3)
 
 
@@ -553,7 +553,9 @@ def main():
         novel_height, facade = None, None
         if key in heights:
             record = heights[key]
-            novel_height = fit_register_height(body, [*owned[key], *parts], record)
+            novel_height = rescale_above_grade(body, [*owned[key], *parts], record["height_m"])
+            body["map_register_height_m"] = record["height_m"]
+            body["map_register_above_ground_floors"] = record["floors"]
             if key in FACADE_REBUILD:
                 facade = coarse_facade(body, key, record["floors"], mats)
                 for obj in owned[key]:
@@ -576,7 +578,28 @@ def main():
             "unplaced_features": skipped,
         })
     finishes = apply_finishes(ROOT, cores, owned)
+    previous = set(finishes) | set(heights) | {r["id"] for r in report if r["part_names"] or r["new_volume"]}
+    street_config = json.loads((REFERENCE / "campus-street-facades.json").read_text(encoding="utf8"))
+    street_meshes = gate_shell(cores, material, mesh)
+    for key, item in street_config["buildings"].items():
+        if height := item.get("estimated_height_m"):
+            rescale_above_grade(cores[key], owned[key], height)
+            cores[key]["street_height_estimate_m"] = height
+        if settings := item.get("greenhouse_roof"):
+            ob = greenhouse_cap(cores[key], key, Roof(cores[key]), mesh, mats["greenhouse"], **settings)
+            street_meshes.append((key, ob))
+        if spec := item.get("overhang"):
+            ob = street_overhang(cores[key], key, spec, facade_edges, prism, mesh, mats["service"][1])
+            street_meshes.append((key, ob))
+    bpy.context.view_layer.update()
+    street = apply_street_facades(ROOT, cores, owned, previous, street_config["buildings"])
+    for key, ob in street_meshes:
+        ob["building_osm"] = key
+        ob["reference"] = street[key]["sources"][0]
+        ob["accuracy"] = "Street-visible form; dimensions estimated."
+        street[key].setdefault("new_meshes", []).append(ob.name)
     for row in report:
+        row["street_facade_review"] = street.get(row["id"])
         row["ground_facade_review"] = finishes.get(row["id"])
     (ROOT / "assets/source").mkdir(exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -588,6 +611,9 @@ def main():
         "building_count": len(report), "osm_count": len(osm),
         "register_height_groups_updated": len(heights),
         "ground_facade_groups_updated": len(finishes),
+        "first_pass_buildings_changed": len(previous),
+        "street_facade_buildings_changed": len(street),
+        "total_buildings_changed": len(previous | set(street)),
         "roof_groups_changed": sum(bool(row["part_names"]) for row in report),
         "buildings": sorted(report, key=lambda row: (row["district"], row["id"])),
     })

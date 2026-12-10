@@ -1387,19 +1387,11 @@
   },
   {
     "file": "web/public/assets/campus/knu-campus-map-geometry.glb",
-    "bytes": 75632728,
-    "triangles": 909018,
+    "bytes": 77166572,
+    "triangles": 876702,
     "errors": 0,
-    "warnings": 3,
+    "warnings": 1,
     "warning_details": [
-      {
-        "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-        "object": "공대 12호관"
-      },
-      {
-        "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-        "object": "약학대학"
-      },
       {
         "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
         "object": "정보화본부"

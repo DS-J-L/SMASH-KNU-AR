@@ -63,9 +63,26 @@ for(const entry of catalog.buildings){
 }
 // The pinned v71 campus inherits three tangent warnings from its source GLB.
 const mapGeometry=catalog.campus==='/public/assets/campus/knu-campus-map-geometry.glb';
-const campusWarnings=(mapGeometry||catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb')
+const campusWarnings=mapGeometry ? ['정보화본부'] : catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb'
   ? ['공대 12호관','약학대학','정보화본부'] : [];
-await glb('web'+catalog.campus,campusWarnings);
+const campusModel=await glb('web'+catalog.campus,campusWarnings);
+if(mapGeometry){
+  const {buildings}=await read('assets/reference/campus-street-facades.json');
+  const cores=new Map(campusModel.nodes.filter(node=>node.extras?.osm_way || String(node.extras?.source_id).startsWith('vw/'))
+    .map(node=>[String(node.extras.osm_way ?? node.extras.source_id),node]));
+  assert.equal(cores.size,123);
+  assert.equal(Object.keys(buildings).length,87);
+  for(const [key,row] of Object.entries(buildings)){
+    const node=cores.get(key);
+    assert.equal(node?.extras.street_facade_evidence,row.evidence,key);
+    const walls=campusModel.meshes[node.mesh].primitives.filter(primitive=>campusModel.materials[primitive.material].name.startsWith('Street_'));
+    assert(walls.length>0,key);
+    for(const primitive of walls){
+      const pbr=campusModel.materials[primitive.material].pbrMetallicRoughness;
+      assert(pbr.baseColorTexture && pbr.metallicRoughnessTexture && Number.isInteger(primitive.attributes.TEXCOORD_0),key);
+    }
+  }
+}
 const campus=await read('docs/asset-validation/enhancement/campus-v12-qa.json');assert.equal(campus.buildings,123);assert.equal(campus.errors.length,0);
 const current=catalog.campus.includes('v13');
 if(current){
