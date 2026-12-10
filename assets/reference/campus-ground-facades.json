@@ -1,0 +1,92 @@
+{
+  "policy": "지상 사진에 보이는 재질 계열과 대비를 수작업으로 해석했다. 원본 사진 픽셀을 텍스처에 넣지 않았다.",
+  "finishes": {
+    "IT1_Ceramic": {"pattern":"ceramic","rgb":[0.72,0.72,0.68],"joint_rgb":[0.57,0.58,0.55]},
+    "IT5_WarmPanel": {"pattern":"cladding","rgb":[0.71,0.68,0.62],"joint_rgb":[0.54,0.52,0.48]},
+    "IT5_OchrePanel": {"pattern":"cladding","rgb":[0.53,0.43,0.28],"joint_rgb":[0.39,0.32,0.23]},
+    "IT5_CharcoalLouver": {"pattern":"louvers","rgb":[0.23,0.25,0.24],"joint_rgb":[0.12,0.15,0.14]},
+    "Main_Stone": {"pattern":"limestone","rgb":[0.61,0.60,0.53],"joint_rgb":[0.43,0.42,0.37]},
+    "Humanities_Ivory": {"pattern":"limestone","rgb":[0.75,0.74,0.68],"joint_rgb":[0.59,0.59,0.54]},
+    "Library_PaleConcrete": {"pattern":"limestone","rgb":[0.81,0.81,0.73],"joint_rgb":[0.66,0.67,0.60]},
+    "Global_BlueGlass": {"pattern":"glazed","rgb":[0.22,0.40,0.58],"joint_rgb":[0.41,0.53,0.63]},
+    "Woodang_RedBrick": {"pattern":"brick_bands","rgb":[0.54,0.30,0.24],"joint_rgb":[0.66,0.56,0.48]},
+    "Education_Cream": {"pattern":"limestone","rgb":[0.76,0.74,0.64],"joint_rgb":[0.61,0.59,0.52]},
+    "Engineering7_Sandstone": {"pattern":"ceramic","rgb":[0.70,0.66,0.56],"joint_rgb":[0.58,0.53,0.45]},
+    "Nursing_WarmCladding": {"pattern":"cladding","rgb":[0.73,0.69,0.60],"joint_rgb":[0.59,0.55,0.49]},
+    "Agriculture_GreyCladding": {"pattern":"cladding","rgb":[0.52,0.54,0.54],"joint_rgb":[0.32,0.34,0.35]},
+    "Nuri_ColourPanel": {"pattern":"mosaic","rgb":[0.73,0.72,0.66],"joint_rgb":[0.60,0.59,0.54],"accent_rgb":[0.47,0.39,0.30]},
+    "Boram_RedBrick": {"pattern":"running_brick","rgb":[0.54,0.34,0.29],"joint_rgb":[0.65,0.54,0.48]}
+  },
+  "buildings": {
+    "468931895": {
+      "observation":"회백색 세라믹 패널에 얕은 줄눈, 외벽의 긴 수평 창과 가는 수직 분할.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=24&photoInfoNo=15791", "https://gemgems.tistory.com/283"],
+      "surfaces":[{"materials":["PhotoDetail pale ceramic"],"finish":"IT1_Ceramic"},{"object_contains":"PhotoDetail pale ceramic","materials":["PhotoDetail pale ceramic"],"finish":"IT1_Ceramic"}]
+    },
+    "468931897": {
+      "observation":"출입부의 밝은 웜그레이 패널과 줄눈, 기존 사이버투어 관찰의 황갈색 패널·차콜 루버를 구분.",
+      "sources":["https://gemgems.tistory.com/283","https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11456","https://www.newsis.com/view/NISX20180828_0000402657?pc_view=1"],
+      "surfaces":[{"materials":["PhotoIT5415 | IT5 pale panel"],"finish":"IT5_WarmPanel"},{"object_contains":"estimated taller south slab","materials":["PhotoIT5415 | IT5 pale panel"],"finish":"IT5_WarmPanel"},{"object_contains":"south ochre panels","materials":["PhotoIT5415 | IT5 ochre accents"],"finish":"IT5_OchrePanel"},{"object_contains":"dark louver","materials":["PhotoIT5415 | IT5 charcoal louvers"],"finish":"IT5_CharcoalLouver"}]
+    },
+    "468931858": {
+      "observation":"원색이 거의 없는 밝은 석재와 큰 줄눈, 포치의 열주와 어두운 유리의 대비.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=14206"],
+      "surfaces":[{"materials":["PhotoDetail pale ceramic"],"finish":"Main_Stone"},{"object_contains":"PhotoDetail pale ceramic","materials":["PhotoDetail pale ceramic"],"finish":"Main_Stone"}]
+    },
+    "468931857": {
+      "observation":"백색 계열 기둥과 수평 띠에 밝은 무광 석재 질감.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9208"],
+      "surfaces":[{"materials":["v3 | ivory"],"finish":"Humanities_Ivory"}]
+    },
+    "468931852": {
+      "observation":"밝은 세로 구조와 층간 슬래브가 어두운 창 띠를 나눔.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=60&photoInfoNo=15157"],
+      "surfaces":[{"materials":["M_v13_Stone"],"finish":"Library_PaleConcrete"},{"object_contains":"cream horizontal bands","materials":["Photo","Cloud"],"finish":"Library_PaleConcrete"}]
+    },
+    "468931850": {
+      "observation":"청색 계열의 반사 유리, 촘촘한 창틀과 짙은 층간 스팬드럴.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=1&key=162&pageUnit=24&photoInfoNo=14199&photoNo=54437"],
+      "surfaces":[{"materials":["M_v13_GlobalPanels"],"finish":"Global_BlueGlass"}]
+    },
+    "468931907": {
+      "observation":"적갈색 조적과 얇은 밝은 수평 줄, 푸른 회색 창.",
+      "sources":["https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=6537&photoNo=30532"],
+      "surfaces":[{"materials":["v3 | brick"],"finish":"Woodang_RedBrick"}]
+    },
+    "vw/147": {
+      "observation":"사진의 밝은 크림색 벽과 규칙적인 창. 사진 시기의 차이가 있는 지붕 구성은 기존 모델을 따름.",
+      "sources":["https://photo.knu.ac.kr/photoImageView/preview/35108.do"],
+      "surfaces":[{"materials":["v7 | 추가 건물 미확인 외벽"],"finish":"Education_Cream"}]
+    },
+    "468931877": {
+      "observation":"연한 바탕과 수평 띠, 사진에 보이는 한쪽 끝의 황갈색 입면 대비.",
+      "sources":["https://photo.knu.ac.kr/photoImageView/preview/50400.do"],
+      "surfaces":[{"materials":["campus stone"],"finish":"Engineering7_Sandstone"}]
+    },
+    "1107268251": {
+      "observation":"산격캠퍼스 신축동의 베이지 패널과 반사 유리. 지상 사진의 전면 색을 기준으로 함.",
+      "sources":["https://www.imaeil.com/page/view/2025090110541051698"],
+      "surfaces":[{"materials":["campus stone","Batch6_nursing-south_Observed"],"finish":"Nursing_WarmCladding"}]
+    },
+    "524172305": {
+      "observation":"4호관의 회색 금속 패널과 어두운 출입부, 유리창 대비.",
+      "sources":["https://m.dhnews.co.kr/news/view/179523208084127","https://ak-d.tripcdn.com/images/1n909224x8u60uzspB9AB_R5.png_.webp"],
+      "surfaces":[{"materials":["campus stone"],"finish":"Agriculture_GreyCladding"}]
+    },
+    "854306251": {
+      "observation":"크림색과 갈색 외장 패널의 교차 배열, 일부 코너의 청록색 외장.",
+      "sources":["https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"],
+      "surfaces":[{"materials":["campus stone"],"finish":"Nuri_ColourPanel"}]
+    },
+    "854306497": {
+      "observation":"크림·갈색 패널 배열을 누리관 두 동에 대응.",
+      "sources":["https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"],
+      "surfaces":[{"materials":["campus stone"],"finish":"Nuri_ColourPanel"}]
+    },
+    "1300033666": {
+      "observation":"안뜰 면에 붉은 조적과 차분한 회색 패널이 번갈아 보임.",
+      "sources":["https://dorm.knu.ac.kr/img/sub/dorm/dorm10_1.jpg"],
+      "surfaces":[{"materials":["campus stone"],"finish":"Boram_RedBrick"}]
+    }
+  }
+}

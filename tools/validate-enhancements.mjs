@@ -62,7 +62,8 @@ for(const entry of catalog.buildings){
   }
 }
 // The pinned v71 campus inherits three tangent warnings from its source GLB.
-const campusWarnings=catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb'
+const mapGeometry=catalog.campus==='/public/assets/campus/knu-campus-map-geometry.glb';
+const campusWarnings=(mapGeometry||catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb')
   ? ['공대 12호관','약학대학','정보화본부'] : [];
 await glb('web'+catalog.campus,campusWarnings);
 const campus=await read('docs/asset-validation/enhancement/campus-v12-qa.json');assert.equal(campus.buildings,123);assert.equal(campus.errors.length,0);
@@ -73,6 +74,6 @@ if(current){
   const audit=await read('docs/asset-validation/map-review/v13-campus-audit.json');assert.equal(audit.building_count,123);assert.equal(audit.errors.length,0);
   const roundtrip=await read('docs/asset-validation/map-review/v13-roundtrip.json');assert.equal(roundtrip.cores,123);assert.equal(roundtrip.errors,0);
 }
-const reportDir=campusWarnings.length?'campus-v71-123':
+const reportDir=mapGeometry?'campus-map-geometry':campusWarnings.length?'campus-v71-123':
   catalog.default==='knu-it1-v3'?'fracture-refinement':current?'map-review':'enhancement';
 await fs.writeFile(`docs/asset-validation/${reportDir}/gltf-validation.json`,JSON.stringify(reports,null,2));console.log(JSON.stringify(reports,null,2));

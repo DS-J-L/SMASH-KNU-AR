@@ -1,0 +1,107 @@
+{
+  "source": "건축HUB 2026-09 표제부, 대구광역시 북구 산격동 1370-1",
+  "url": "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+  "alias_sources": {
+    "468931895": "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=24&photoInfoNo=15791",
+    "468931873": "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=60&photoInfoNo=15795&photoNo=56222"
+  },
+  "notes": "대장 높이를 표시용 모델 상세 포함 상단에 대응한다. 평면은 지도 윤곽이다. 누리관 두 동에는 같은 합산 대장 항목의 높이를 적용한다. 농대3호관의 지상층수는 OSM 4·대장 5로 차이가 있다.",
+  "buildings": {
+    "468931895": {
+      "record_name": "공대10호관",
+      "height_m": 36.05,
+      "floors": 9,
+      "register_footprint_m2": 1393.84
+    },
+    "468931873": {
+      "record_name": "44.공대11호관",
+      "height_m": 31.46,
+      "floors": 6,
+      "register_footprint_m2": 1520.73
+    },
+    "524172305": {
+      "record_name": "127.농업생명과학관",
+      "height_m": 35.2,
+      "floors": 8,
+      "register_footprint_m2": 2229.39
+    },
+    "1107268251": {
+      "record_name": "간호대학",
+      "height_m": 28.0,
+      "floors": 6,
+      "register_footprint_m2": 1795.72
+    },
+    "846905616": {
+      "record_name": "125.인문한국진흥관",
+      "height_m": 24.85,
+      "floors": 5,
+      "register_footprint_m2": 2517.88
+    },
+    "vw/147": {
+      "record_name": "129. 사범대학",
+      "height_m": 29.9,
+      "floors": 8,
+      "register_footprint_m2": 1918.79
+    },
+    "524021468": {
+      "record_name": "23.사회과학대학",
+      "height_m": 19.65,
+      "floors": 5,
+      "register_footprint_m2": 2586.39
+    },
+    "468931918": {
+      "record_name": "49.농대3호관",
+      "height_m": 22.3,
+      "floors": 5,
+      "register_footprint_m2": 1173.45
+    },
+    "854306251": {
+      "record_name": "128.누리관",
+      "height_m": 45.9,
+      "floors": 14,
+      "register_footprint_m2": 3291.91
+    },
+    "854306497": {
+      "record_name": "128.누리관",
+      "height_m": 45.9,
+      "floors": 14,
+      "register_footprint_m2": 3291.91
+    },
+    "1300033666": {
+      "record_name": "보람관(L)",
+      "height_m": 30.39,
+      "floors": 9,
+      "register_footprint_m2": 2375.66
+    },
+    "576254849": {
+      "record_name": "131.동물사육장",
+      "height_m": 4.22,
+      "floors": 1,
+      "register_footprint_m2": 80.41
+    },
+    "524161867": {
+      "record_name": "84.문예관",
+      "height_m": 6.51,
+      "floors": 1,
+      "register_footprint_m2": 258.26
+    },
+    "468931926": {
+      "record_name": "62.제1체육관",
+      "height_m": 13.68,
+      "floors": 3,
+      "register_footprint_m2": 2360.71
+    },
+    "468931916": {
+      "record_name": "116.평생교육원",
+      "height_m": 16.6,
+      "floors": 3,
+      "register_footprint_m2": 881.37
+    },
+    "469843173": {
+      "record_name": "99.교수아파트",
+      "height_m": 23.61,
+      "floors": 8,
+      "register_footprint_m2": 879.2
+    }
+  }
+}

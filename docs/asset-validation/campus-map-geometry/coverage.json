@@ -1,0 +1,2511 @@
+{
+  "baseline": "knu-campus-v71-123-group2-r1.blend",
+  "campus_map": "https://en.knu.ac.kr/intro/map04.htm",
+  "aerial_source": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "building_count": 123,
+  "osm_count": 94,
+  "register_height_groups_updated": 16,
+  "ground_facade_groups_updated": 14,
+  "roof_groups_changed": 16,
+  "buildings": [
+    {
+      "id": "468931917",
+      "building": "농대1호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.17,
+      "existing_structure_range_m": [
+        -5.584,
+        18.084
+      ],
+      "documented_height_m": 22.35,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931918",
+      "building": "농대 3호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.95,
+      "existing_structure_range_m": [
+        -6.138,
+        9.054
+      ],
+      "documented_height_m": 22.3,
+      "previous_top_above_grade_m": 14.079,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931919",
+      "building": "농대2호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.25,
+      "existing_structure_range_m": [
+        -5.674,
+        11.184
+      ],
+      "documented_height_m": 16.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931920",
+      "building": "제1과학관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.01,
+      "existing_structure_range_m": [
+        -8.59,
+        14.333
+      ],
+      "documented_height_m": 20.34,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 제1과학관 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931921",
+      "building": "복현회관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.05,
+      "existing_structure_range_m": [
+        -7.234,
+        8.397
+      ],
+      "documented_height_m": 14.55,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931922",
+      "building": "자연과학대학",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.95,
+      "existing_structure_range_m": [
+        -9.305,
+        14.533
+      ],
+      "documented_height_m": 21.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 자연과학대학 | penthouse 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931923",
+      "building": "제2과학관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.59,
+      "existing_structure_range_m": [
+        -10.163,
+        6.633
+      ],
+      "documented_height_m": 18.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "473684404",
+      "building": "경북대 출판부",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.39,
+      "existing_structure_range_m": [
+        -5.894,
+        8.613
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "473684409",
+      "building": "어린이집",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.28,
+      "existing_structure_range_m": [
+        -6.076,
+        6.722
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "473687810",
+      "building": "사과센터",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.37,
+      "existing_structure_range_m": [
+        -5.402,
+        7.633
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "penthouse: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/10",
+      "building": "v7 | 추가 건물 | 암석창고 [vw/10]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.21,
+      "existing_structure_range_m": [
+        -8.264,
+        -2.213
+      ],
+      "documented_height_m": 5.0,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/111",
+      "building": "v7 | 추가 건물 | 사과포장개발실 [vw/111]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.15,
+      "existing_structure_range_m": [
+        -5.426,
+        -1.15
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/113",
+      "building": "v7 | 추가 건물 | 농대사과센터 [vw/113]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.73,
+      "existing_structure_range_m": [
+        -4.897,
+        -0.73
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/165",
+      "building": "v7 | 추가 건물 | 동위원소저장고 [vw/165]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -6.19,
+      "existing_structure_range_m": [
+        -7.136,
+        -2.19
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/22",
+      "building": "v7 | 추가 건물 | 농산물가공동 [vw/22]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.12,
+      "existing_structure_range_m": [
+        -5.774,
+        -1.123
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/33",
+      "building": "v7 | 추가 건물 | 옥수수저장창고 [vw/33]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.01,
+      "existing_structure_range_m": [
+        -5.279,
+        -1.015
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/95",
+      "building": "v7 | 추가 건물 | 교양과정동 [vw/95]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.84,
+      "existing_structure_range_m": [
+        -6.666,
+        8.161
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "1300033666",
+      "building": "보람관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.8,
+      "existing_structure_range_m": [
+        -6.663,
+        26.695
+      ],
+      "documented_height_m": 30.39,
+      "previous_top_above_grade_m": 31.57,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "service: occupied or unsupported roof"
+      ],
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm10_1.jpg"
+        ],
+        "observation": "안뜰 면에 붉은 조적과 차분한 회색 패널이 번갈아 보임.",
+        "faces": 45
+      }
+    },
+    {
+      "id": "1470108675",
+      "building": "봉사관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -4.972,
+        13.354
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931880",
+      "building": "진리관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.9,
+      "existing_structure_range_m": [
+        -5.357,
+        12.597
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931890",
+      "building": "화목관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.5,
+      "existing_structure_range_m": [
+        -4.302,
+        14.0
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "469843173",
+      "building": "교수아파트",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.34,
+      "existing_structure_range_m": [
+        -8.77,
+        20.664
+      ],
+      "documented_height_m": 23.61,
+      "previous_top_above_grade_m": 28.75,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 교수아파트 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021464",
+      "building": "면학관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.35,
+      "existing_structure_range_m": [
+        -4.077,
+        3.649
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/145",
+      "building": "v7 | 추가 건물 | 기숙사A동 [vw/145]",
+      "district": "dormitories",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.72,
+      "existing_structure_range_m": [
+        -7.767,
+        7.278
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/162",
+      "building": "v7 | 추가 건물 | 기숙사C동 [vw/162]",
+      "district": "dormitories",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.65,
+      "existing_structure_range_m": [
+        -4.578,
+        10.348
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/73",
+      "building": "v7 | 추가 건물 | 기숙사B동 [vw/73]",
+      "district": "dormitories",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.46,
+      "existing_structure_range_m": [
+        -5.503,
+        9.543
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "1408182451",
+      "building": "미래창직관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.42,
+      "existing_structure_range_m": [
+        -4.182,
+        23.68
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931867",
+      "building": "공대 12호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.15,
+      "existing_structure_range_m": [
+        -8.957,
+        15.658
+      ],
+      "documented_height_m": 21.9,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931869",
+      "building": "공대 2호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.0,
+      "existing_structure_range_m": [
+        -10.182,
+        8.616
+      ],
+      "documented_height_m": 15.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931871",
+      "building": "공대 1호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.21,
+      "existing_structure_range_m": [
+        -8.671,
+        11.346
+      ],
+      "documented_height_m": 17.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931872",
+      "building": "공대 3호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.31,
+      "existing_structure_range_m": [
+        -5.06,
+        15.406
+      ],
+      "documented_height_m": 19.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931877",
+      "building": "공대 7호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.58,
+      "existing_structure_range_m": [
+        -3.846,
+        13.628
+      ],
+      "documented_height_m": 17.3,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 공대 7호관 | vent_bank 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/photoImageView/preview/50400.do"
+        ],
+        "observation": "연한 바탕과 수평 띠, 사진에 보이는 한쪽 끝의 황갈색 입면 대비.",
+        "faces": 10
+      }
+    },
+    {
+      "id": "468931878",
+      "building": "공대 6호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -5.077,
+        18.925
+      ],
+      "documented_height_m": 23.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931879",
+      "building": "공대 9호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.3,
+      "existing_structure_range_m": [
+        -7.88,
+        14.375
+      ],
+      "documented_height_m": 19.76,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931882",
+      "building": "화학관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.48,
+      "existing_structure_range_m": [
+        -7.934,
+        11.376
+      ],
+      "documented_height_m": 16.95,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931886",
+      "building": "한국기초과학지원연구원",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.97,
+      "existing_structure_range_m": [
+        -11.241,
+        4.032
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931888",
+      "building": "PP구조실습실",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.34,
+      "existing_structure_range_m": [
+        -12.227,
+        5.664
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931889",
+      "building": "연구실 안전관리센터",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.24,
+      "existing_structure_range_m": [
+        -9.018,
+        3.761
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931892",
+      "building": "공대 8호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.65,
+      "existing_structure_range_m": [
+        -3.858,
+        14.407
+      ],
+      "documented_height_m": 18.15,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "service: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021470",
+      "building": "공대2A호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.69,
+      "existing_structure_range_m": [
+        -13.489,
+        -9.031
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "skylight: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "577759119",
+      "building": "이름 미등록 건물.006",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.31,
+      "existing_structure_range_m": [
+        -11.738,
+        0.694
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/1",
+      "building": "v7 | 추가 건물 | 환경과학연구소창고 [vw/1]",
+      "district": "engineering-chemistry",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.41,
+      "existing_structure_range_m": [
+        -9.284,
+        -4.414
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/105",
+      "building": "v7 | 추가 건물 | 테니스장대기실 [vw/105]",
+      "district": "engineering-chemistry",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.24,
+      "existing_structure_range_m": [
+        -10.676,
+        -6.239
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931873",
+      "building": "IT 3호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.34,
+      "existing_structure_range_m": [
+        -8.706,
+        16.659
+      ],
+      "documented_height_m": 31.46,
+      "previous_top_above_grade_m": 21.559,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931874",
+      "building": "IT 4호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.95,
+      "existing_structure_range_m": [
+        -6.984,
+        13.549
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931876",
+      "building": "IT 2호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.37,
+      "existing_structure_range_m": [
+        -4.215,
+        8.701
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931893",
+      "building": "이름 미등록 건물.001",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.28,
+      "existing_structure_range_m": [
+        -4.092,
+        8.722
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931894",
+      "building": "수의과대학부속병원",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.72,
+      "existing_structure_range_m": [
+        -4.428,
+        9.283
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931895",
+      "building": "IT 1호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -4.919,
+        27.35
+      ],
+      "documented_height_m": 36.05,
+      "previous_top_above_grade_m": 33.5,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=24&photoInfoNo=15791",
+          "https://gemgems.tistory.com/283"
+        ],
+        "observation": "회백색 세라믹 패널에 얕은 줄눈, 외벽의 긴 수평 창과 가는 수직 분할.",
+        "faces": 5288
+      }
+    },
+    {
+      "id": "468931896",
+      "building": "이름 미등록 건물.002",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.14,
+      "existing_structure_range_m": [
+        -4.82,
+        7.857
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 이름 미등록 건물.002 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931897",
+      "building": "IT융복합관 (IT5호관)",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.55,
+      "existing_structure_range_m": [
+        -6.949,
+        8.45
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": "IT5 upper courtyard",
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://gemgems.tistory.com/283",
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11456",
+          "https://www.newsis.com/view/NISX20180828_0000402657?pc_view=1"
+        ],
+        "observation": "출입부의 밝은 웜그레이 패널과 줄눈, 기존 사이버투어 관찰의 황갈색 패널·차콜 루버를 구분.",
+        "faces": 319
+      }
+    },
+    {
+      "id": "524021463",
+      "building": "창업보육센터",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -4.036,
+        10.965
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021465",
+      "building": "수의과대학",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -3.784,
+        8.956
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021469",
+      "building": "반도체융합연구동",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.13,
+      "existing_structure_range_m": [
+        -4.817,
+        7.872
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "584385630",
+      "building": "이름 미등록 건물.007",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.1,
+      "existing_structure_range_m": [
+        -0.163,
+        11.904
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "584386432",
+      "building": "이름 미등록 건물.008",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.09,
+      "existing_structure_range_m": [
+        -0.143,
+        11.915
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "1026072764",
+      "building": "융합교육정보관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.54,
+      "existing_structure_range_m": [
+        -2.197,
+        26.458
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 융합교육정보관 | solar 1",
+        "Map roof | 융합교육정보관 | solar 1 | cells",
+        "Map roof | 융합교육정보관 | solar 2",
+        "Map roof | 융합교육정보관 | solar 2 | cells"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "1107268251",
+      "building": "간호대학",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.61,
+      "existing_structure_range_m": [
+        -12.657,
+        1.386
+      ],
+      "documented_height_m": 28.0,
+      "previous_top_above_grade_m": 11.996,
+      "registered_storey_facade": "Map facade | 간호대학 | 6 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "service: occupied or unsupported roof"
+      ],
+      "ground_facade_review": {
+        "sources": [
+          "https://www.imaeil.com/page/view/2025090110541051698"
+        ],
+        "observation": "산격캠퍼스 신축동의 베이지 패널과 반사 유리. 지상 사진의 전면 색을 기준으로 함.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "468931850",
+      "building": "글로벌플라자",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.61,
+      "existing_structure_range_m": [
+        -4.086,
+        77.989
+      ],
+      "documented_height_m": 78.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=1&key=162&pageUnit=24&photoInfoNo=14199&photoNo=54437"
+        ],
+        "observation": "청색 계열의 반사 유리, 촘촘한 창틀과 짙은 층간 스팬드럴.",
+        "faces": 64
+      }
+    },
+    {
+      "id": "468931852",
+      "building": "중앙도서관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.38,
+      "existing_structure_range_m": [
+        -2.618,
+        24.222
+      ],
+      "documented_height_m": 24.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=60&photoInfoNo=15157"
+        ],
+        "observation": "밝은 세로 구조와 층간 슬래브가 어두운 창 띠를 나눔.",
+        "faces": 32
+      }
+    },
+    {
+      "id": "468931854",
+      "building": "이름 미등록 건물",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.5,
+      "existing_structure_range_m": [
+        -1.109,
+        11.5
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 이름 미등록 건물 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931857",
+      "building": "인문대학",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.22,
+      "existing_structure_range_m": [
+        -2.109,
+        19.516
+      ],
+      "documented_height_m": 19.3,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 인문대학 | penthouse 1",
+        "Map roof | 인문대학 | vent_bank 2",
+        "Map roof | 인문대학 | vent_bank 3"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9208"
+        ],
+        "observation": "백색 계열 기둥과 수평 띠에 밝은 무광 석재 질감.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "468931858",
+      "building": "본관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.27,
+      "existing_structure_range_m": [
+        -4.379,
+        18.475
+      ],
+      "documented_height_m": 24.1,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=14206"
+        ],
+        "observation": "원색이 거의 없는 밝은 석재와 큰 줄눈, 포치의 열주와 어두운 유리의 대비.",
+        "faces": 523
+      }
+    },
+    {
+      "id": "468931865",
+      "building": "대학원동",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.24,
+      "existing_structure_range_m": [
+        -7.059,
+        22.1
+      ],
+      "documented_height_m": 23.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931909",
+      "building": "정보화본부",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.67,
+      "existing_structure_range_m": [
+        -4.388,
+        10.327
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931910",
+      "building": "어학교육원",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.34,
+      "existing_structure_range_m": [
+        -3.959,
+        16.165
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931911",
+      "building": "첨성관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.45,
+      "existing_structure_range_m": [
+        -9.172,
+        7.554
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931912",
+      "building": "테크노빌딩",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.99,
+      "existing_structure_range_m": [
+        -9.473,
+        7.011
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931913",
+      "building": "IT융합산업빌딩",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.24,
+      "existing_structure_range_m": [
+        -10.924,
+        34.759
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | IT융합산업빌딩 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931914",
+      "building": "정보센터",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.49,
+      "existing_structure_range_m": [
+        -4.975,
+        13.1
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931915",
+      "building": "이름 미등록 건물.003",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.18,
+      "existing_structure_range_m": [
+        -4.464,
+        9.823
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524025612",
+      "building": "영선관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.35,
+      "existing_structure_range_m": [
+        0.052,
+        12.347
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161871",
+      "building": "금란정",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.46,
+      "existing_structure_range_m": [
+        -0.81,
+        3.98
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "846905616",
+      "building": "인문한국진흥관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.24,
+      "existing_structure_range_m": [
+        -3.024,
+        12.244
+      ],
+      "documented_height_m": 24.85,
+      "previous_top_above_grade_m": 21.141,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/127",
+      "building": "v7 | 추가 건물 | 취업정보센터 [vw/127]",
+      "district": "main-library",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.61,
+      "existing_structure_range_m": [
+        -0.98,
+        3.386
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/147",
+      "building": "v7 | 추가 건물 | 사범대학 [vw/147]",
+      "district": "main-library",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.45,
+      "existing_structure_range_m": [
+        -2.112,
+        16.049
+      ],
+      "documented_height_m": 29.9,
+      "previous_top_above_grade_m": 17.499,
+      "registered_storey_facade": "Map facade | v7 | 추가 건물 | 사범대학 [vw/147] | 8 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/photoImageView/preview/35108.do"
+        ],
+        "observation": "사진의 밝은 크림색 벽과 규칙적인 창. 사진 시기의 차이가 있는 지붕 구성은 기존 모델을 따름.",
+        "faces": 36
+      }
+    },
+    {
+      "id": "468931898",
+      "building": "박물관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.76,
+      "existing_structure_range_m": [
+        -6.78,
+        15.043
+      ],
+      "documented_height_m": 17.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931899",
+      "building": "법과대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.51,
+      "existing_structure_range_m": [
+        -1.463,
+        19.511
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931900",
+      "building": "법학전문대학원",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.94,
+      "existing_structure_range_m": [
+        0.404,
+        18.25
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931902",
+      "building": "복지관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.11,
+      "existing_structure_range_m": [
+        -3.398,
+        16.501
+      ],
+      "documented_height_m": 17.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931903",
+      "building": "제4합동강의동",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.01,
+      "existing_structure_range_m": [
+        -1.552,
+        19.555
+      ],
+      "documented_height_m": 20.65,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931904",
+      "building": "경상대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 1.89,
+      "existing_structure_range_m": [
+        -1.103,
+        19.392
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931905",
+      "building": "생활과학대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.66,
+      "existing_structure_range_m": [
+        -2.296,
+        17.741
+      ],
+      "documented_height_m": 18.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931907",
+      "building": "우당교육관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.55,
+      "existing_structure_range_m": [
+        -3.082,
+        15.141
+      ],
+      "documented_height_m": 16.69,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=6537&photoNo=30532"
+        ],
+        "observation": "적갈색 조적과 얇은 밝은 수평 줄, 푸른 회색 창.",
+        "faces": 18
+      }
+    },
+    {
+      "id": "468931908",
+      "building": "향토관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -4.649,
+        29.963
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "469617252",
+      "building": "교육대학원",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.58,
+      "existing_structure_range_m": [
+        -3.03,
+        10.38
+      ],
+      "documented_height_m": 9.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021468",
+      "building": "사회과학대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 1.93,
+      "existing_structure_range_m": [
+        -0.543,
+        19.426
+      ],
+      "documented_height_m": 19.65,
+      "previous_top_above_grade_m": 17.571,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/16",
+      "building": "v7 | 추가 건물 | 법과대학 [vw/16]",
+      "district": "museum-social",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.56,
+      "existing_structure_range_m": [
+        -1.807,
+        19.561
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "440331569",
+      "building": "약학대학",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.34,
+      "existing_structure_range_m": [
+        -5.947,
+        15.162
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931841",
+      "building": "대강당",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.94,
+      "existing_structure_range_m": [
+        -8.9,
+        7.656
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931844",
+      "building": "예술대학",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.57,
+      "existing_structure_range_m": [
+        -10.384,
+        7.194
+      ],
+      "documented_height_m": 15.85,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931846",
+      "building": "조소동",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.17,
+      "existing_structure_range_m": [
+        -12.045,
+        8.988
+      ],
+      "documented_height_m": 18.25,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931848",
+      "building": "제3합동강의동",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.36,
+      "existing_structure_range_m": [
+        -8.864,
+        12.44
+      ],
+      "documented_height_m": 18.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931916",
+      "building": "평생교육원",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.6,
+      "existing_structure_range_m": [
+        -8.872,
+        4.95
+      ],
+      "documented_height_m": 16.6,
+      "previous_top_above_grade_m": 13.55,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "solar: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161867",
+      "building": "문예관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -14.29,
+      "existing_structure_range_m": [
+        -14.782,
+        -10.79
+      ],
+      "documented_height_m": 6.51,
+      "previous_top_above_grade_m": 3.5,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161868",
+      "building": "이름 미등록 건물.004",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.71,
+      "existing_structure_range_m": [
+        -15.216,
+        -0.715
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vault: insufficient roof support"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "524172305",
+      "building": "농업생명과학관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.1,
+      "existing_structure_range_m": [
+        -15.487,
+        2.902
+      ],
+      "documented_height_m": 35.2,
+      "previous_top_above_grade_m": 12.002,
+      "registered_storey_facade": "Map facade | 농업생명과학관 | 8 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "ground_facade_review": {
+        "sources": [
+          "https://m.dhnews.co.kr/news/view/179523208084127",
+          "https://ak-d.tripcdn.com/images/1n909224x8u60uzspB9AB_R5.png_.webp"
+        ],
+        "observation": "4호관의 회색 금속 패널과 어두운 출입부, 유리창 대비.",
+        "faces": 24
+      }
+    },
+    {
+      "id": "854306251",
+      "building": "누리관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.3,
+      "existing_structure_range_m": [
+        -14.607,
+        40.701
+      ],
+      "documented_height_m": 45.9,
+      "previous_top_above_grade_m": 49.001,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"
+        ],
+        "observation": "크림색과 갈색 외장 패널의 교차 배열, 일부 코너의 청록색 외장.",
+        "faces": 14
+      }
+    },
+    {
+      "id": "854306497",
+      "building": "누리관.001",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.74,
+      "existing_structure_range_m": [
+        -14.866,
+        37.263
+      ],
+      "documented_height_m": 45.9,
+      "previous_top_above_grade_m": 49.003,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"
+        ],
+        "observation": "크림·갈색 패널 배열을 누리관 두 동에 대응.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "vw/110",
+      "building": "v7 | 추가 건물 | 온실 5-3 [vw/110]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.53,
+      "existing_structure_range_m": [
+        -15.609,
+        -11.532
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/130",
+      "building": "v7 | 추가 건물 | 온실 3-1 [vw/130]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.68,
+      "existing_structure_range_m": [
+        -15.734,
+        -11.374
+      ],
+      "documented_height_m": 4.31,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 3-1 [vw/130] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/143",
+      "building": "v7 | 추가 건물 | 온실1 [vw/143]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.6,
+      "existing_structure_range_m": [
+        -15.785,
+        -11.601
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/163",
+      "building": "v7 | 추가 건물 | 온실 3-2 [vw/163]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.55,
+      "existing_structure_range_m": [
+        -15.728,
+        -11.237
+      ],
+      "documented_height_m": 4.31,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 3-2 [vw/163] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/166",
+      "building": "v7 | 추가 건물 | 온실 4-3 [vw/166]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.64,
+      "existing_structure_range_m": [
+        -15.691,
+        -11.727
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-3 [vw/166] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/18",
+      "building": "v7 | 추가 건물 | 온실 4-1 [vw/18]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.61,
+      "existing_structure_range_m": [
+        -15.674,
+        -11.702
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-1 [vw/18] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/20",
+      "building": "v7 | 추가 건물 | 온실 5-4 [vw/20]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.55,
+      "existing_structure_range_m": [
+        -15.614,
+        -11.392
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/21",
+      "building": "v7 | 추가 건물 | 온실 5-1 [vw/21]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.59,
+      "existing_structure_range_m": [
+        -15.654,
+        -11.426
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 5-1 [vw/21] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/50",
+      "building": "v7 | 추가 건물 | 온실2 [vw/50]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.48,
+      "existing_structure_range_m": [
+        -15.639,
+        -11.483
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/52",
+      "building": "v7 | 추가 건물 | 온실 5-2 [vw/52]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.6,
+      "existing_structure_range_m": [
+        -15.662,
+        -11.439
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 5-2 [vw/52] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/62",
+      "building": "v7 | 추가 건물 | 온실관리사 [vw/62]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.73,
+      "existing_structure_range_m": [
+        -15.807,
+        -11.729
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/79",
+      "building": "v7 | 추가 건물 | 온실 4-2 [vw/79]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.63,
+      "existing_structure_range_m": [
+        -15.683,
+        -11.717
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-2 [vw/79] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/8",
+      "building": "v7 | 추가 건물 | 북문수위실 [vw/8]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -8.31,
+      "existing_structure_range_m": [
+        -8.537,
+        -4.456
+      ],
+      "documented_height_m": 3.85,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931887",
+      "building": "생물학관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.44,
+      "existing_structure_range_m": [
+        -12.385,
+        3.561
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931924",
+      "building": "국민체육센터",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.18,
+      "existing_structure_range_m": [
+        -10.868,
+        2.817
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931925",
+      "building": "제2체육관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.31,
+      "existing_structure_range_m": [
+        -11.714,
+        -3.308
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931926",
+      "building": "제1체육관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.31,
+      "existing_structure_range_m": [
+        -12.558,
+        -4.311
+      ],
+      "documented_height_m": 13.68,
+      "previous_top_above_grade_m": 10.724,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931928",
+      "building": "백호관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.95,
+      "existing_structure_range_m": [
+        -14.921,
+        8.049
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931930",
+      "building": "학군단",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.5,
+      "existing_structure_range_m": [
+        -14.253,
+        0.307
+      ],
+      "documented_height_m": 12.9,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "522514118",
+      "building": "청룡관 (Cheonglyong-Gwan)",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -13.34,
+      "existing_structure_range_m": [
+        -14.877,
+        -1.341
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    },
+    {
+      "id": "576254849",
+      "building": "동물사육장",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.87,
+      "existing_structure_range_m": [
+        -11.162,
+        1.125
+      ],
+      "documented_height_m": 4.22,
+      "previous_top_above_grade_m": 11.995,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "576358734",
+      "building": "이름 미등록 건물.005",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.08,
+      "existing_structure_range_m": [
+        -12.66,
+        -0.078
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "972016220",
+      "building": "이름 미등록 건물.009",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.71,
+      "existing_structure_range_m": [
+        -12.039,
+        2.287
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/114",
+      "building": "v7 | 추가 건물 | 학군단창고 [vw/114]",
+      "district": "sports",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.49,
+      "existing_structure_range_m": [
+        -11.586,
+        -7.491
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "ground_facade_review": null
+    }
+  ]
+}

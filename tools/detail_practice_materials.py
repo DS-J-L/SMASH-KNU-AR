@@ -30,13 +30,11 @@ PROFILES = {
     "knu-library-practice-v1": {"M_v13_LibraryWindows": "library",
                                "M_v13_Photovoltaic": "solar", "v8 |": "roof",
                                "M_v13_LowerRoof": "roof"},
-    "knu-it5-practice-v1": {"PhotoIT5415": "it5", "v7 |": "roof"},
+    "knu-it5-practice-v1": {"PhotoIT5415": "it5", "M_IT5_WarmPanel": "it5", "v7 |": "roof"},
 }
 
 # sRGB base colors. Roughness is stored in the green channel of the data map.
-PALE_PANEL = (180, 183, 179)
 FRAME = (146, 155, 155)
-GLASS = (57, 82, 99)
 
 
 def offset(color, amount):
@@ -77,19 +75,27 @@ class Tile:
 
 def facade(style):
     if style == "it5":
-        # Five storeys in one vertical tile, with a glazed ground level and
-        # different spandrel widths. The tile repeats only along each elevation.
-        tile = Tile(PALE_PANEL, 512)
+        # Five storeys across the elevation. Bright slightly warm panels, a
+        # glazed ground level, ochre inserts and charcoal louver panels reflect
+        # the observed material contrasts in the campus source and entry photo.
+        tile = Tile((184, 175, 158), 512)
         for floor in range(5):
             y = 20 + floor * 94
-            tile.rect((0, y - 4, 512, y), (143, 149, 147), 200, 146)
-            for x in range(0, 512, 128):
-                tile.rect((x, y, x + 2, y + 88), (153, 158, 156), 200, 147)
-            for bay, (left, right) in enumerate(((20, 244), (270, 494))):
+            tile.rect((0, y - 4, 512, y), (143, 140, 130), 200, 146)
+            for bay in range(8):
+                x = bay * 64
+                tile.rect((x, y, x + 2, y + 88), (154, 148, 135), 202, 147)
                 base = floor == 4
-                tint = offset(GLASS, (floor * 13 + bay * 13) % 23 - 13)
-                tile.window((left, y + (10 if base else 14), right, y + (101 if base else 64)),
-                            tint, (127, 139, 144), mullions=4, transom=base)
+                tint = offset((43, 66, 75), (floor * 13 + bay * 11) % 21 - 10)
+                if bay in (1, 2) and floor in (2, 3):
+                    tile.rect((x + 7, y + 13, x + 56, y + 67), (142, 109, 68), 181, 169)
+                elif bay in (4, 7) and not base:
+                    tile.rect((x + 6, y + 14, x + 58, y + 66), (68, 73, 70), 160, 160)
+                    for louver in range(y + 17, y + 66, 6):
+                        tile.rect((x + 8, louver, x + 56, louver + 2), (39, 44, 42), 159, 152)
+                else:
+                    tile.window((x + 7, y + (9 if base else 15), x + 57, y + (101 if base else 67)),
+                                tint, (130, 134, 129), mullions=2, transom=base)
         return tile
 
     tile = Tile({"it1": (195, 194, 186), "main": (159, 157, 144),
@@ -270,7 +276,7 @@ def project(doc, data, styles, height):
                     # Horizontal undersides sample the blank strip below the windows.
                     vertical = np.where(dominant == 1, .986 + position[:, 2] * .012,
                                         1 - position[:, 1] / height)
-                    uv = np.column_stack((along / .36, vertical))
+                    uv = np.column_stack((along / 2.84 + .5, vertical))
                 else:
                     across = np.where(dominant == 1, position[:, 2], position[:, 1])
                     uv = np.column_stack((along, across)) / .48
@@ -317,19 +323,26 @@ def update(raw, profile, height, maps):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-rev", required=True, help="Git revision containing the base meshes")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--source-rev", help="Git revision containing the base meshes")
+    source.add_argument("--export-dir", type=Path, help="Folder containing one newly exported GLB pair")
+    parser.add_argument("--building", choices=PROFILES, help="Process a single building")
     parser.add_argument("--check", action="store_true", help="Check existing GLBs without writing")
     args = parser.parse_args()
-    styles = {style for profile in PROFILES.values() for style in profile.values()}
+    if args.export_dir is not None and args.building is None:
+        parser.error("--export-dir requires --building")
+    profiles = {args.building: PROFILES[args.building]} if args.building else PROFILES
+    styles = {style for profile in profiles.values() for style in profile.values()}
     maps = {style: make_maps(style) for style in styles}
 
-    for package, profile in PROFILES.items():
+    for package, profile in profiles.items():
         folder = BUILDINGS / package
         meta = json.loads((ROOT / folder / "manifest.json").read_text(encoding="utf-8"))
         for asset in ("intact", "fragments"):
             path = folder / meta["assets"][asset]
-            raw = subprocess.check_output(["git", "show", f"{args.source_rev}:{path.as_posix()}"],
-                                          cwd=ROOT)
+            raw = ((args.export_dir / path.name).read_bytes() if args.export_dir else
+                   subprocess.check_output(["git", "show", f"{args.source_rev}:{path.as_posix()}"],
+                                           cwd=ROOT))
             output = update(raw, profile, meta["dimensions_m"][1], maps)
             if args.check:
                 if (ROOT / path).read_bytes() != output:

@@ -32,4 +32,4 @@ Blender 5.2.3에서 장면 및 표본 메시를 확인했다. 40개 높이 보�
 
 ## 게임의 v71 누적 합본
 
-현재 기본 게임 지도는 [v71 누적 합본](knu-campus-v71-123-group2-r1.glb)이다. 123개 모델 ID, 편집 원본과 파편 패키지, 확인한 항목은 [누적 모델 문서](../../../../docs/CAMPUS_V71_123.md)에 기록했다. 위 v13 기록은 해당 버전의 검증 이력이다.
+현재 기본 게임 지도는 [대구캠퍼스 지도 대조판](knu-campus-map-geometry.glb)이다. [편집 원본](../../../../assets/source/knu-campus-map-geometry.blend)과 [대조·제작·검증 기록](../../../../docs/CAMPUS_MAP_GEOMETRY.md)을 함께 관리한다. 123개 모델 ID와 파편 패키지의 기반은 [v71 누적 합본](knu-campus-v71-123-group2-r1.glb)과 [누적 모델 문서](../../../../docs/CAMPUS_V71_123.md)에서 확인할 수 있다.

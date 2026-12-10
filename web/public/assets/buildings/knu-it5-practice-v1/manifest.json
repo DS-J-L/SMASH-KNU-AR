@@ -3,8 +3,8 @@
   "building_id": "knu-it5-practice-v1",
   "display_name": "IT5호관",
   "source_model_id": "osm/468931897",
-  "source_campus": "knu-campus-v71-123-group2-r1.blend",
-  "source_sha256": "b41d54fb72c98dd9a2f6e1b0c3d1173d298cb0892b21fdb273d32864aa0868fb",
+  "source_campus": "knu-campus-map-geometry.blend",
+  "source_sha256": "c59f0606c0f776d169458bcf4abbbce891c4c365b4d6a438183cc68e4f690f81",
   "source_object": "IT융복합관 (IT5호관)",
   "source_origin_campus_z_up_m": [
     103.91000366210938,
@@ -15,7 +15,7 @@
   "source_dimensions_campus_z_up_m": [
     73.7800064086914,
     46.410003662109375,
-    15.399011611938477
+    21.399011611938477
   ],
   "units": "m",
   "coordinate_frame": "three_y_up",
@@ -24,7 +24,7 @@
   "origin": "bottom_center",
   "dimensions_m": [
     2.8000001907348633,
-    0.5844026803970337,
+    0.8121066093444824,
     1.7612905502319336
   ],
   "fragment_count": 64,
@@ -39,7 +39,7 @@
     "fixed_timestep_s": 0.016666666666666666,
     "impact_radius_m": 0.65
   },
-  "accuracy": "Scaled campus building body and its materials; separate facade/roof details omitted. Not surveyed.",
+  "accuracy": "Scaled IT5 building with a lower rear wing, taller south wing and recessed open courtyard. The court depth and component dimensions are estimated.",
   "fragment_method": "Deterministic bounded plane cuts, capped and closed; convex support hulls.",
   "source": "synthetic",
   "input_mode": "keyboard_demo",

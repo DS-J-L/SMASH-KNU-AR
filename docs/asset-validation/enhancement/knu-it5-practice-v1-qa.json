@@ -1,10 +1,10 @@
 {
   "building_id": "knu-it5-practice-v1",
   "blender": "5.2.3 LTS",
-  "source": "knu-campus-v71-123-group2-r1.blend",
+  "source": "knu-campus-map-geometry.blend",
   "fragment_count": 64,
-  "intact_volume_m3": 1.6183829166998982,
-  "volume_relative_error": 1.775741005743432e-08,
+  "intact_volume_m3": 1.9138222221947683,
+  "volume_relative_error": 1.3247958964216105e-08,
   "errors": [],
   "objects": {
     "Practice_Intact": {
@@ -19,9 +19,9 @@
       "enclosed": [],
       "objects": {
         "Practice_Intact": {
-          "verts": 36,
-          "faces": 68,
-          "tris": 68,
+          "verts": 66,
+          "faces": 128,
+          "tris": 128,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -38,7 +38,7 @@
             1.0,
             1.0
           ],
-          "materials": 2
+          "materials": 5
         }
       }
     },
@@ -47,607 +47,15 @@
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0875 (not resting on ground plane z=0)"
+        "asset lowest point z=0.092 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0875,
+      "ground_z": 0.092,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
         "Practice_Fragment_000": {
-          "verts": 19,
-          "faces": 34,
-          "tris": 34,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_001": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0879 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0879,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_001": {
-          "verts": 31,
-          "faces": 58,
-          "tris": 58,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_002": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2882 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2882,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_002": {
-          "verts": 38,
-          "faces": 72,
-          "tris": 72,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_003": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2795 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2795,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_003": {
-          "verts": 50,
-          "faces": 95,
-          "tris": 96,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_004": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0751 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0751,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_004": {
-          "verts": 24,
-          "faces": 44,
-          "tris": 44,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_005": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.076 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.076,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_005": {
-          "verts": 27,
-          "faces": 50,
-          "tris": 50,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_006": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3539 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3539,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_006": {
-          "verts": 31,
-          "faces": 58,
-          "tris": 58,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_007": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0921 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0921,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_007": {
-          "verts": 29,
-          "faces": 54,
-          "tris": 54,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_008": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2774 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2774,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_008": {
-          "verts": 53,
-          "faces": 102,
-          "tris": 102,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_009": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0915 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0915,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_009": {
-          "verts": 30,
-          "faces": 56,
-          "tris": 56,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_010": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3509 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3509,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_010": {
-          "verts": 48,
-          "faces": 92,
-          "tris": 92,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_011": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0768 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0768,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_011": {
-          "verts": 24,
-          "faces": 44,
-          "tris": 44,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_012": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0776 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0776,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_012": {
-          "verts": 23,
-          "faces": 42,
-          "tris": 42,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_013": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3339 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3339,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_013": {
-          "verts": 27,
-          "faces": 50,
-          "tris": 50,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_014": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0642 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0642,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_014": {
-          "verts": 36,
-          "faces": 68,
-          "tris": 68,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_015": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0535 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0535,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_015": {
-          "verts": 62,
-          "faces": 120,
-          "tris": 120,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_016": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0649 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0649,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_016": {
           "verts": 32,
           "faces": 60,
           "tris": 60,
@@ -667,209 +75,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_017": {
+    "Practice_Fragment_001": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.055 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0928 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.055,
+      "ground_z": 0.0928,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_017": {
-          "verts": 45,
-          "faces": 86,
-          "tris": 86,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_018": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3623 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3623,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_018": {
-          "verts": 34,
-          "faces": 64,
-          "tris": 64,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_019": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0655 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0655,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_019": {
-          "verts": 42,
-          "faces": 80,
-          "tris": 80,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_020": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2784 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2784,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_020": {
-          "verts": 39,
-          "faces": 74,
-          "tris": 74,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_021": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0623 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0623,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_021": {
-          "verts": 42,
-          "faces": 80,
-          "tris": 80,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_022": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3115 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3115,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_022": {
+        "Practice_Fragment_001": {
           "verts": 37,
           "faces": 70,
           "tris": 70,
@@ -889,318 +112,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_023": {
+    "Practice_Fragment_002": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0272 (not resting on ground plane z=0)"
+        "asset lowest point z=0.5023 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0272,
+      "ground_z": 0.5023,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_023": {
-          "verts": 37,
-          "faces": 70,
-          "tris": 70,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_024": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [],
-      "ground_z": 0.0,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_024": {
-          "verts": 19,
-          "faces": 34,
-          "tris": 34,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_025": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2539 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2539,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_025": {
-          "verts": 57,
-          "faces": 108,
-          "tris": 110,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_026": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2399 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2399,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_026": {
-          "verts": 41,
-          "faces": 76,
-          "tris": 78,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_027": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.018 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.018,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_027": {
-          "verts": 41,
-          "faces": 78,
-          "tris": 78,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_028": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2929 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2929,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_028": {
-          "verts": 53,
-          "faces": 102,
-          "tris": 102,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_029": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0577 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0577,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_029": {
-          "verts": 34,
-          "faces": 64,
-          "tris": 64,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_030": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0318 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0318,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_030": {
-          "verts": 28,
-          "faces": 52,
-          "tris": 52,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_031": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3241 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3241,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_031": {
+        "Practice_Fragment_002": {
           "verts": 54,
           "faces": 104,
           "tris": 104,
@@ -1220,27 +149,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_032": {
+    "Practice_Fragment_003": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.3015 (not resting on ground plane z=0)"
+        "asset lowest point z=0.5244 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.3015,
+      "ground_z": 0.5244,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_032": {
-          "verts": 44,
-          "faces": 84,
-          "tris": 84,
+        "Practice_Fragment_003": {
+          "verts": 68,
+          "faces": 132,
+          "tris": 132,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1257,320 +186,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_033": {
+    "Practice_Fragment_004": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0881 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0936 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0881,
+      "ground_z": 0.0936,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_033": {
-          "verts": 24,
-          "faces": 44,
-          "tris": 44,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_034": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3066 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3066,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_034": {
-          "verts": 39,
-          "faces": 74,
-          "tris": 74,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_035": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0894 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0894,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_035": {
-          "verts": 24,
-          "faces": 44,
-          "tris": 44,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_036": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3137 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3137,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_036": {
-          "verts": 55,
-          "faces": 106,
-          "tris": 106,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_037": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2981 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2981,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_037": {
-          "verts": 42,
-          "faces": 80,
-          "tris": 80,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_038": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0807 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0807,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_038": {
-          "verts": 29,
-          "faces": 54,
-          "tris": 54,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_039": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0721 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0721,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_039": {
-          "verts": 28,
-          "faces": 52,
-          "tris": 52,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_040": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.303 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.303,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_040": {
-          "verts": 27,
-          "faces": 50,
-          "tris": 50,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_041": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2994 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2994,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_041": {
+        "Practice_Fragment_004": {
           "verts": 30,
           "faces": 56,
           "tris": 56,
@@ -1590,27 +223,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_042": {
+    "Practice_Fragment_005": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0818 (not resting on ground plane z=0)"
+        "asset lowest point z=0.3525 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0818,
+      "ground_z": 0.3525,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_042": {
-          "verts": 36,
-          "faces": 68,
-          "tris": 68,
+        "Practice_Fragment_005": {
+          "verts": 80,
+          "faces": 155,
+          "tris": 156,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1627,27 +260,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_043": {
+    "Practice_Fragment_006": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.3146 (not resting on ground plane z=0)"
+        "asset lowest point z=0.3489 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.3146,
+      "ground_z": 0.3489,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_043": {
-          "verts": 48,
-          "faces": 92,
-          "tris": 92,
+        "Practice_Fragment_006": {
+          "verts": 72,
+          "faces": 139,
+          "tris": 140,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1664,98 +297,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_044": {
+    "Practice_Fragment_007": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0852 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0824 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0852,
+      "ground_z": 0.0824,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_044": {
-          "verts": 33,
-          "faces": 62,
-          "tris": 62,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_045": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.2886 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.2886,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_045": {
-          "verts": 35,
-          "faces": 66,
-          "tris": 66,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_046": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0932 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0932,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_046": {
+        "Practice_Fragment_007": {
           "verts": 26,
           "faces": 48,
           "tris": 48,
@@ -1775,27 +334,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_047": {
+    "Practice_Fragment_008": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.318 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0799 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.318,
+      "ground_z": 0.0799,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_047": {
-          "verts": 36,
-          "faces": 68,
-          "tris": 68,
+        "Practice_Fragment_008": {
+          "verts": 55,
+          "faces": 106,
+          "tris": 106,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1812,27 +371,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_048": {
+    "Practice_Fragment_009": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0574 (not resting on ground plane z=0)"
+        "asset lowest point z=0.3967 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0574,
+      "ground_z": 0.3967,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_048": {
-          "verts": 27,
-          "faces": 50,
-          "tris": 50,
+        "Practice_Fragment_009": {
+          "verts": 75,
+          "faces": 146,
+          "tris": 146,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1849,27 +408,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_049": {
+    "Practice_Fragment_010": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.339 (not resting on ground plane z=0)"
+        "asset lowest point z=0.5543 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.339,
+      "ground_z": 0.5543,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_049": {
-          "verts": 35,
-          "faces": 66,
-          "tris": 66,
+        "Practice_Fragment_010": {
+          "verts": 52,
+          "faces": 99,
+          "tris": 100,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1886,27 +445,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_050": {
+    "Practice_Fragment_011": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0792 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0881 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0792,
+      "ground_z": 0.0881,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_050": {
-          "verts": 31,
-          "faces": 58,
-          "tris": 58,
+        "Practice_Fragment_011": {
+          "verts": 28,
+          "faces": 52,
+          "tris": 52,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -1923,283 +482,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_051": {
+    "Practice_Fragment_012": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.0935 (not resting on ground plane z=0)"
+        "asset lowest point z=0.3719 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.0935,
+      "ground_z": 0.3719,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_051": {
-          "verts": 21,
-          "faces": 38,
-          "tris": 38,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_052": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3188 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3188,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_052": {
-          "verts": 39,
-          "faces": 74,
-          "tris": 74,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_053": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0867 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0867,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_053": {
-          "verts": 33,
-          "faces": 62,
-          "tris": 62,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_054": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3028 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3028,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_054": {
-          "verts": 51,
-          "faces": 98,
-          "tris": 98,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_055": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0931 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0931,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_055": {
-          "verts": 31,
-          "faces": 58,
-          "tris": 58,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_056": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.28 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.28,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_056": {
-          "verts": 47,
-          "faces": 90,
-          "tris": 90,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_057": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.0928 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.0928,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_057": {
-          "verts": 33,
-          "faces": 62,
-          "tris": 62,
-          "ngons": 0,
-          "boundary_edges": 0,
-          "nonmanifold_edges": 0,
-          "wire_edges": 0,
-          "loose_verts": 0,
-          "degenerate_faces": 0,
-          "zero_length_edges": 0,
-          "inconsistent_normals_edges": 0,
-          "duplicate_verts": 0,
-          "islands": 1,
-          "inside_out_islands": 0,
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "materials": 3
-        }
-      }
-    },
-    "Practice_Fragment_058": {
-      "ok": true,
-      "pass": true,
-      "errors": [],
-      "warnings": [
-        "asset lowest point z=0.3723 (not resting on ground plane z=0)"
-      ],
-      "ground_z": 0.3723,
-      "zfighting": [],
-      "floating": [],
-      "back_to_back": [],
-      "enclosed": [],
-      "objects": {
-        "Practice_Fragment_058": {
+        "Practice_Fragment_012": {
           "verts": 45,
           "faces": 86,
           "tris": 86,
@@ -2219,27 +519,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_059": {
+    "Practice_Fragment_013": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.1022 (not resting on ground plane z=0)"
+        "asset lowest point z=0.5565 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.1022,
+      "ground_z": 0.5565,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_059": {
-          "verts": 22,
-          "faces": 40,
-          "tris": 40,
+        "Practice_Fragment_013": {
+          "verts": 54,
+          "faces": 104,
+          "tris": 104,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -2256,27 +556,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_060": {
+    "Practice_Fragment_014": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.2858 (not resting on ground plane z=0)"
+        "asset lowest point z=0.0981 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.2858,
+      "ground_z": 0.0981,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_060": {
-          "verts": 35,
-          "faces": 66,
-          "tris": 66,
+        "Practice_Fragment_014": {
+          "verts": 30,
+          "faces": 56,
+          "tris": 56,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -2293,27 +593,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_061": {
+    "Practice_Fragment_015": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.1069 (not resting on ground plane z=0)"
+        "asset lowest point z=0.3011 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.1069,
+      "ground_z": 0.3011,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_061": {
-          "verts": 26,
-          "faces": 48,
-          "tris": 48,
+        "Practice_Fragment_015": {
+          "verts": 24,
+          "faces": 44,
+          "tris": 44,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -2330,24 +630,24 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_062": {
+    "Practice_Fragment_016": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.1023 (not resting on ground plane z=0)"
+        "asset lowest point z=0.1046 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.1023,
+      "ground_z": 0.1046,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_062": {
+        "Practice_Fragment_016": {
           "verts": 21,
           "faces": 38,
           "tris": 38,
@@ -2367,27 +667,27 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
         }
       }
     },
-    "Practice_Fragment_063": {
+    "Practice_Fragment_017": {
       "ok": true,
       "pass": true,
       "errors": [],
       "warnings": [
-        "asset lowest point z=0.3516 (not resting on ground plane z=0)"
+        "asset lowest point z=0.2877 (not resting on ground plane z=0)"
       ],
-      "ground_z": 0.3516,
+      "ground_z": 0.2877,
       "zfighting": [],
       "floating": [],
       "back_to_back": [],
       "enclosed": [],
       "objects": {
-        "Practice_Fragment_063": {
-          "verts": 32,
-          "faces": 60,
-          "tris": 60,
+        "Practice_Fragment_017": {
+          "verts": 25,
+          "faces": 46,
+          "tris": 46,
           "ngons": 0,
           "boundary_edges": 0,
           "nonmanifold_edges": 0,
@@ -2404,7 +704,1707 @@
             1.0,
             1.0
           ],
-          "materials": 3
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_018": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.1089 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.1089,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_018": {
+          "verts": 29,
+          "faces": 54,
+          "tris": 54,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_019": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.1023 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.1023,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_019": {
+          "verts": 23,
+          "faces": 42,
+          "tris": 42,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_020": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.5384 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.5384,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_020": {
+          "verts": 42,
+          "faces": 80,
+          "tris": 80,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_021": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.5276 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.5276,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_021": {
+          "verts": 46,
+          "faces": 88,
+          "tris": 88,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_022": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.5319 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.5319,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_022": {
+          "verts": 46,
+          "faces": 88,
+          "tris": 88,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_023": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.5243 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.5243,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_023": {
+          "verts": 46,
+          "faces": 88,
+          "tris": 88,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_024": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.094 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.094,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_024": {
+          "verts": 46,
+          "faces": 88,
+          "tris": 88,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_025": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0719 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0719,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_025": {
+          "verts": 35,
+          "faces": 66,
+          "tris": 66,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_026": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4787 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4787,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_026": {
+          "verts": 53,
+          "faces": 102,
+          "tris": 102,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_027": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0931 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0931,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_027": {
+          "verts": 39,
+          "faces": 74,
+          "tris": 74,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_028": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.094 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.094,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_028": {
+          "verts": 41,
+          "faces": 78,
+          "tris": 78,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_029": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0864 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0864,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_029": {
+          "verts": 27,
+          "faces": 50,
+          "tris": 50,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_030": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0976 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0976,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_030": {
+          "verts": 34,
+          "faces": 64,
+          "tris": 64,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_031": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0879 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0879,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_031": {
+          "verts": 30,
+          "faces": 56,
+          "tris": 56,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_032": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4881 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4881,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_032": {
+          "verts": 61,
+          "faces": 117,
+          "tris": 118,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_033": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.6545 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.6545,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_033": {
+          "verts": 35,
+          "faces": 66,
+          "tris": 66,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_034": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4832 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4832,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_034": {
+          "verts": 34,
+          "faces": 64,
+          "tris": 64,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_035": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0721 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0721,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_035": {
+          "verts": 28,
+          "faces": 51,
+          "tris": 52,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_036": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.2995 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.2995,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_036": {
+          "verts": 41,
+          "faces": 75,
+          "tris": 78,
+          "ngons": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_037": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0726 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0726,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_037": {
+          "verts": 37,
+          "faces": 69,
+          "tris": 70,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_038": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.2493 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.2493,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_038": {
+          "verts": 47,
+          "faces": 88,
+          "tris": 90,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_039": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4844 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4844,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_039": {
+          "verts": 51,
+          "faces": 98,
+          "tris": 98,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_040": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4772 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4772,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_040": {
+          "verts": 60,
+          "faces": 116,
+          "tris": 116,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_041": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0897 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0897,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_041": {
+          "verts": 34,
+          "faces": 64,
+          "tris": 64,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_042": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0904 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0904,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_042": {
+          "verts": 29,
+          "faces": 54,
+          "tris": 54,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_043": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4576 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4576,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_043": {
+          "verts": 62,
+          "faces": 115,
+          "tris": 120,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_044": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4379 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4379,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_044": {
+          "verts": 52,
+          "faces": 96,
+          "tris": 100,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_045": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.073 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.073,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_045": {
+          "verts": 38,
+          "faces": 72,
+          "tris": 72,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_046": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0748 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0748,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_046": {
+          "verts": 49,
+          "faces": 94,
+          "tris": 94,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_047": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4117 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4117,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_047": {
+          "verts": 50,
+          "faces": 96,
+          "tris": 96,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_048": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.4317 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.4317,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_048": {
+          "verts": 52,
+          "faces": 100,
+          "tris": 100,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_049": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0836 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0836,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_049": {
+          "verts": 36,
+          "faces": 68,
+          "tris": 68,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_050": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0988 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0988,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_050": {
+          "verts": 39,
+          "faces": 74,
+          "tris": 74,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_051": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_051": {
+          "verts": 34,
+          "faces": 64,
+          "tris": 64,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_052": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.3078 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.3078,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_052": {
+          "verts": 64,
+          "faces": 124,
+          "tris": 124,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_053": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0138 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0138,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_053": {
+          "verts": 97,
+          "faces": 184,
+          "tris": 190,
+          "ngons": 2,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_054": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0328 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0328,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_054": {
+          "verts": 51,
+          "faces": 94,
+          "tris": 98,
+          "ngons": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_055": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.2398 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.2398,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_055": {
+          "verts": 92,
+          "faces": 175,
+          "tris": 180,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_056": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0537 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0537,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_056": {
+          "verts": 31,
+          "faces": 57,
+          "tris": 58,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_057": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.2705 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.2705,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_057": {
+          "verts": 44,
+          "faces": 84,
+          "tris": 84,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_058": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.2545 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.2545,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_058": {
+          "verts": 40,
+          "faces": 74,
+          "tris": 76,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_059": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0518 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0518,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_059": {
+          "verts": 47,
+          "faces": 89,
+          "tris": 90,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_060": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0553 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0553,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_060": {
+          "verts": 47,
+          "faces": 90,
+          "tris": 90,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_061": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0611 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0611,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_061": {
+          "verts": 52,
+          "faces": 100,
+          "tris": 100,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_062": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0667 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0667,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_062": {
+          "verts": 47,
+          "faces": 89,
+          "tris": 90,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
+        }
+      }
+    },
+    "Practice_Fragment_063": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.0728 (not resting on ground plane z=0)"
+      ],
+      "ground_z": 0.0728,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+        "Practice_Fragment_063": {
+          "verts": 39,
+          "faces": 74,
+          "tris": 74,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 6
         }
       }
     }
@@ -2414,7 +2414,7 @@
       "objects": 1,
       "dimensions_m": [
         2.8000002,
-        0.5844027,
+        0.8121066,
         1.7612906
       ]
     },
@@ -2422,7 +2422,7 @@
       "objects": 64,
       "dimensions_m": [
         2.8000002,
-        0.5844027,
+        0.8121066,
         1.7612906
       ]
     }
