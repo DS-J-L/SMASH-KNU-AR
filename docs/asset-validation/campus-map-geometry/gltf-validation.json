@@ -1387,8 +1387,8 @@
   },
   {
     "file": "web/public/assets/campus/knu-campus-map-geometry.glb",
-    "bytes": 77166572,
-    "triangles": 876702,
+    "bytes": 77872292,
+    "triangles": 875202,
     "errors": 0,
     "warnings": 1,
     "warning_details": [

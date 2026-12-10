@@ -1,0 +1,79 @@
+{
+  "blender": "5.2.3 LTS",
+  "roundtrip_core_count": 120,
+  "max_bound_error_m": 0.0,
+  "new_geometry": {
+    "나래관": {
+      "triangles": 276,
+      "errors": [],
+      "warnings": [
+        "나래관: 2 n-gons",
+        "asset lowest point z=-7.8421 (not resting on ground plane z=0)"
+      ],
+      "bounds": [
+        [
+          -177.07000732421875,
+          -508.30999755859375,
+          -7.842103481292725
+        ],
+        [
+          -124.0,
+          -459.239990234375,
+          24.649999618530273
+        ]
+      ],
+      "min_terrain_above_base_m": 0.03
+    },
+    "청룡관 (Cheonglyong-Gwan)": {
+      "triangles": 204,
+      "errors": [],
+      "warnings": [
+        "청룡관 (Cheonglyong-Gwan): 2 n-gons",
+        "asset lowest point z=-15.0665 (not resting on ground plane z=0)"
+      ],
+      "bounds": [
+        [
+          -441.0491943359375,
+          -333.4813232421875,
+          -15.066536903381348
+        ],
+        [
+          -378.2083435058594,
+          -195.2998046875,
+          -6.139999866485596
+        ]
+      ],
+      "min_terrain_above_base_m": 0.2193
+    },
+    "Street facade | court-side hipped roof": {
+      "triangles": 16,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-8.3 (not resting on ground plane z=0)"
+      ],
+      "bounds": [
+        [
+          -159.81446838378906,
+          -173.23269653320312,
+          -8.300000190734863
+        ],
+        [
+          -146.51553344726562,
+          -146.83726501464844,
+          -7.010000228881836
+        ]
+      ]
+    }
+  },
+  "roof_to_body_intersection_count": 8,
+  "packed_facade_images": 130,
+  "new_core_heights_m": {
+    "vw/145": 31.37,
+    "522514118": 7.2,
+    "468931888": 20.3,
+    "524021464": 8.43,
+    "vw/111": 7.15,
+    "473687810": 8.646,
+    "468931848": 18.8
+  }
+}

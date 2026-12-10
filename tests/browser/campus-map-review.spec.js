@@ -16,8 +16,10 @@ test('each district shows only its buildings and restores the full campus',async
   test.setTimeout(120000);
   const errors=[],observations=[];page.on('pageerror',e=>errors.push(e.message));await campus(page);
   const allBuildings=catalog.campus_focus.flatMap(focus=>focus.building_ids).sort();
-  expect(allBuildings).toHaveLength(123);
-  expect(new Set(allBuildings).size).toBe(123);
+  const former = catalog.campus_focus.flatMap(focus => focus.former_building_ids ?? []);
+  expect(former.sort()).toEqual(['vw/162','vw/73','vw/95']);
+  expect(allBuildings).toHaveLength(120);
+  expect(new Set([...allBuildings, ...former]).size).toBe(123);
   const initial=await snap(page);
   expect(initial.campusDistrict.buildingIds.sort()).toEqual(allBuildings);
   expect(initial.campusDistrict.groundClipPlanes).toBe(0);

@@ -1,0 +1,42 @@
+{
+  "before_commit": "a870c952f1f9dcac6397cca31adfba515a09fda8",
+  "before_count": 123,
+  "display_count": 120,
+  "reviewed": 28,
+  "modified": [
+    "468931848",
+    "468931888",
+    "468931893",
+    "468931912",
+    "473687810",
+    "522514118",
+    "524021464",
+    "524161868",
+    "577759119",
+    "vw/1",
+    "vw/10",
+    "vw/105",
+    "vw/110",
+    "vw/111",
+    "vw/113",
+    "vw/143",
+    "vw/145",
+    "vw/16",
+    "vw/20",
+    "vw/50"
+  ],
+  "omitted": [
+    "vw/162",
+    "vw/73",
+    "vw/95"
+  ],
+  "retained_without_new_exterior_evidence": [
+    "576358734",
+    "vw/114",
+    "vw/165",
+    "vw/33",
+    "vw/62"
+  ],
+  "unchanged_other_buildings": 95,
+  "comparison": "GLB base mesh primitive material names, vertex attributes (including UVs) and index stream hashes"
+}

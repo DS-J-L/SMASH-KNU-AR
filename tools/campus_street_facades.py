@@ -4,6 +4,8 @@ Texture one bay and one storey in facade-local metres. Only opaque wall fields
 listed in the observation table are eligible. Roof plans and observed window
 art are on other material slots and keep their original UVs.
 """
+import math
+
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -24,7 +26,10 @@ GLASS = {"cool": "#577384", "green": "#617e76", "dark": "#4e5c60",
          "pale": "#81959b", "blue": "#506e8a"}
 WINDOWS = {
     # left, right, sill, head, number of panes
+    "lab_bays": (.23, .77, .18, .65, 2),
     "pairs": (.16, .84, .23, .78, 2),
+    "pale_pairs": (.24, .76, .19, .78, 2),
+    "banded_pairs": (.18, .82, .22, .77, 2),
     "ribbon": (.035, .965, .27, .77, 4),
     "narrow": (.34, .66, .18, .83, 1),
     "service": (.32, .68, .53, .81, 2),
@@ -73,6 +78,14 @@ def swatch(finish, colour, layout, glazing, output):
     elif finish == "timber":
         wave = np.sin(2 * np.pi * (x * 13 + .12 * np.sin(2 * np.pi * y)))
         albedo += (.023 * wave)[:, :, None]
+    if layout == "lab_bays":
+        beam = (x < .065) | (x > .935) | (y > .85)
+        albedo[beam] = rgb("#d9d7cd")
+        pitch = .64 + .15 * (1 - np.abs(x-.5)/.30)
+        lintel = (np.abs(x-.5) < .30) & (np.abs(y-pitch) < .036)
+        albedo[lintel] = rgb("#847d76")
+    if layout == "banded_pairs":
+        albedo[(y > .025) & (y < .18)] = rgb("#c39285")
     if layout in WINDOWS:
         left, right, sill, head, panes = WINDOWS[layout]
         frame = (x > left) & (x < right) & (y > sill) & (y < head)
@@ -81,14 +94,20 @@ def swatch(finish, colour, layout, glazing, output):
         t = np.clip((x - left) / (right - left), 0, .999)
         divided = (t * panes % 1 < .034) | (abs(y - (sill + .69 * (head - sill))) < .007)
         glass &= ~divided
-        albedo[frame] = base * .42 + .07
+        albedo[frame] = rgb("#d0cbc0") if layout == "pale_pairs" else base * .42 + .07
         microsurface[frame] = .55
         pane = np.floor(t * panes)
         tint = (y - .5) * .085 + np.cos(np.pi * pane) * .031
         albedo[glass] = rgb(GLASS[glazing]) + tint[glass, None]
         microsurface[glass] = .25
         sill_edge = (x > left - .01) & (x < right + .01) & (y < sill) & (y > sill - .023)
-        albedo[sill_edge] = base * .84
+        albedo[sill_edge] = rgb("#c9c1ae") if layout == "pale_pairs" else base * .84
+    elif layout == "garage":
+        # The street-side bays are shaded rolling doors, set between light piers.
+        inset = (x > .055) & (x < .945) & (y < .82)
+        slat = (.036 * (np.cos(2*np.pi*y*24) + 1))[:, :, None]
+        albedo[inset] = (rgb("#555e60") + slat)[inset]
+        microsurface[inset] = .59
     elif layout == "kiosk":
         lower = (y > .32) & (y < .62)
         upper = (y >= .62) & (y < .91)
@@ -137,7 +156,11 @@ def finish_fields(obj, rules, cache, config, ground, storey, origin, output):
     uv = obj.data.uv_layers.active or obj.data.uv_layers.new(name="Facade")
     indices = {}
     for face_id, normal, rule in fields:
-        finish, colour, layout = rule["surface"]
+        bearing = math.degrees(math.atan2(normal.x, normal.y)) % 360
+        surface = next((side["surface"] for side in rule.get("aspects", [])
+                        if abs((bearing-side["outward_degrees"]+180) % 360-180)
+                        <= side["half_angle"]), rule["surface"])
+        finish, colour, layout = surface
         glass = config["glass"] if layout in WINDOWS else "dark"
         spec = (finish, colour, layout, glass)
         if spec not in cache:
@@ -161,6 +184,12 @@ def apply_street_facades(root, cores, owned, previous, rows):
     output.mkdir(exist_ok=True, parents=True)
     cache, result = {}, {}
     for key, row in rows.items():
+        record = dict(evidence=row["evidence"], observation=row["observation"], sources=row["sources"])
+        if status := row.get("site_status"):
+            record["site_status"] = status
+        if status in ("demolished", "not_visible_on_site"):
+            result[key] = dict(record, body_faces=0, detail_faces=0)
+            continue
         body = cores[key]
         corners = [body.matrix_world @ Vector(v) for v in body.bound_box]
         ground = body.get("v10 지반 추정_m", min(p.z for p in corners))
@@ -181,7 +210,6 @@ def apply_street_facades(root, cores, owned, previous, rows):
                     bpy.data.objects.remove(obj, do_unlink=True)
         body["street_facade_evidence"] = row["evidence"]
         body["street_facade_note"] = row["observation"]
-        result[key] = dict(body_faces=count, detail_faces=detail_faces, evidence=row["evidence"],
-                           observation=row["observation"], sources=row["sources"])
+        result[key] = dict(record, body_faces=count, detail_faces=detail_faces)
     return result
 

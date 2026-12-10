@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_campus_assets import ROOT, export, write
 from campus_facade_finishes import apply_finishes
 from campus_street_facades import apply_street_facades
+from campus_rechecked_geometry import hip_roof, narae_hall, stadium_stand
 from campus_street_details import gate_shell, greenhouse_cap, street_overhang
 
 SOURCE = "knu-campus-v71-123-group2-r1.blend"
@@ -339,6 +340,28 @@ def model_owner(obj, names, keys):
     return next((names[part] for part in obj.name.split(" | ") if part in names), None)
 
 
+def seat_replacement(body, terrain, grade):
+    """Keep the replacement foundation below the rendered ground along each wall."""
+    base = [v for v in body.data.vertices if v.co.z < grade]
+    base_ids = {v.index for v in base}
+    bottom = grade - .15
+    for edge in body.data.edges:
+        i, j = edge.vertices
+        if i not in base_ids or j not in base_ids:
+            continue
+        a, b = (body.data.vertices[k].co for k in (i, j))
+        count = max(1, math.ceil((a - b).length / 2))
+        for step in range(count + 1):
+            xy = a.lerp(b, step / count)
+            hit, *_ = terrain.ray_cast((xy.x, xy.y, 100), (0, 0, -1))
+            if hit is None:
+                raise ValueError(f"Terrain missing beneath {body.name}")
+            bottom = min(bottom, hit.z - .03)
+    for vertex in base:
+        vertex.co.z = bottom
+    body.data.update()
+
+
 def rescale_above_grade(body, owned, height):
     ground = body["v10 지반 추정_m"]
     high = max(bounds(obj)[1][2] for obj in (body, *owned))
@@ -497,7 +520,7 @@ def main():
     if Path(bpy.data.filepath).name != SOURCE:
         raise ValueError(f"Open {SOURCE} before running this script")
     catalog = json.loads((ROOT / "web/public/assets/buildings/catalog.json").read_text(encoding="utf-8"))
-    district = {key: zone["id"] for zone in catalog["campus_focus"] for key in zone["building_ids"]}
+    district = {key: zone["id"] for zone in catalog["campus_focus"] for key in [*zone["building_ids"], *zone.get("former_building_ids", [])]}
     osm = {row["id"]: row for row in json.loads(
         (REFERENCE / "map-review-2026-11-02/osm-buildings.json").read_text(encoding="utf-8"))}
     height_review = json.loads(
@@ -581,12 +604,65 @@ def main():
     previous = set(finishes) | set(heights) | {r["id"] for r in report if r["part_names"] or r["new_volume"]}
     street_config = json.loads((REFERENCE / "campus-street-facades.json").read_text(encoding="utf8"))
     street_meshes = gate_shell(cores, material, mesh)
+    ground_mesh = bpy.data.objects["SM_CampusTerrain_v11"]
+    terrain = BVHTree.FromPolygons([ground_mesh.matrix_world @ v.co for v in ground_mesh.data.vertices],
+                                   [list(p.vertices) for p in ground_mesh.data.polygons])
+    greenhouse_glass = [material("glasshouse glazing", (.43,.55,.55), .35),
+                        material("glasshouse light frame", (.70,.72,.70), .50)]
+    greenhouse_film = [material("glasshouse diffuse cover", (.66,.73,.71), .56), greenhouse_glass[1]]
     for key, item in street_config["buildings"].items():
-        if height := item.get("estimated_height_m"):
+        if item.get("site_status") in ("demolished", "not_visible_on_site"):
+            continue
+        if item.get("replacement"):
+            for obj in owned[key]:
+                bpy.data.objects.remove(obj, do_unlink=True)
+            owned[key].clear()
+            body = cores[key]
+            grade = body["v10 지반 추정_m"]
+            if item["replacement"] == "narae":
+                mats_new = [material(label, tone, .75) for label, tone in (
+                    ("Narae brick", (.35,.16,.13)), ("Narae buff infill", (.70,.62,.46)),
+                    ("Narae stair glass", (.20,.35,.39)), ("Narae roof", (.62,.63,.61)),
+                    ("Narae plinth", (.52,.51,.47)))]
+                replacement = narae_hall(item, grade, mesh, mats_new)
+                body.name = item["display_name"]
+            elif item["replacement"] == "grandstand":
+                ring = osm[key]["polygon"]
+                if ring[0] == ring[-1]:
+                    ring = ring[:-1]
+                mats_new = [material("Stand concrete", (.44,.45,.43), .92),
+                            material("Stand treads", (.59,.61,.59), .88)]
+                replacement = stadium_stand(ring, item["registered_height_m"], grade, mesh, mats_new)
+            else:
+                raise ValueError(f"Unknown replacement for {key}")
+            seat_replacement(replacement, terrain, grade)
+            for field in ("v8 층수 근거", "v8 높이 한계", "roof_source", "wall_accuracy"):
+                if field in body:
+                    del body[field]
+            body["accuracy"] = item["observation"]
+            body["v11_contact"] = "Flat foundation seated below the lowest sampled terrain along the footprint."
+            replacement.data.transform(body.matrix_world.inverted())
+            body.data = replacement.data
+            bpy.data.objects.remove(replacement, do_unlink=True)
+            body["map_register_height_m"] = item["registered_height_m"]
+            body["map_register_above_ground_floors"] = item["storeys"]
+            body["map_check_footprint"] = item["outline_reference"]
+        elif height := item.get("registered_height_m"):
+            rescale_above_grade(cores[key], owned[key], height)
+            cores[key]["map_register_height_m"] = height
+            cores[key]["map_register_above_ground_floors"] = item["storeys"]
+        elif height := item.get("estimated_height_m"):
             rescale_above_grade(cores[key], owned[key], height)
             cores[key]["street_height_estimate_m"] = height
         if settings := item.get("greenhouse_roof"):
-            ob = greenhouse_cap(cores[key], key, Roof(cores[key]), mesh, mats["greenhouse"], **settings)
+            roof_parts = {"glass": greenhouse_glass, "film": greenhouse_film}
+            roof_mats = roof_parts.get(item.get("roof_finish"), mats["greenhouse"])
+            ob = greenhouse_cap(cores[key], key, Roof(cores[key]), mesh, roof_mats, **settings)
+            if ridge := item.get("registered_ridge_m"):
+                rescale_above_grade(cores[key], [*owned[key], ob], ridge)
+            street_meshes.append((key, ob))
+        if item.get("hip_roof"):
+            ob = hip_roof(Roof(cores[key]), mesh, material("muted red roof", (.30,.13,.10), .85))
             street_meshes.append((key, ob))
         if spec := item.get("overhang"):
             ob = street_overhang(cores[key], key, spec, facade_edges, prism, mesh, mats["service"][1])
@@ -598,7 +674,25 @@ def main():
         ob["reference"] = street[key]["sources"][0]
         ob["accuracy"] = "Street-visible form; dimensions estimated."
         street[key].setdefault("new_meshes", []).append(ob.name)
+    inactive = {key for zone in catalog["campus_focus"] for key in zone.get("former_building_ids", [])}
+    if inactive != {key for key, row in street.items() if row.get("site_status") in
+                    ("demolished", "not_visible_on_site")}:
+        raise ValueError("The display inventory must match the reviewed site records")
+    for key in inactive:
+        for obj in [cores[key], *owned[key]]:
+            bpy.data.objects.remove(obj, do_unlink=True)
     for row in report:
+        key = row["id"]
+        item = street_config["buildings"].get(key, {})
+        if key not in inactive:
+            row["building"] = cores[key].name
+        if review := item.get("recheck"):
+            row["current_display"] = key not in inactive
+            row["review_action"] = review["action"]
+            if "registered_height_m" in item:
+                row["documented_height_m"] = item["registered_height_m"]
+            if "outline_reference" in item:
+                row["footprint_source"] = item["outline_reference"]
         row["street_facade_review"] = street.get(row["id"])
         row["ground_facade_review"] = finishes.get(row["id"])
     (ROOT / "assets/source").mkdir(exist_ok=True)
@@ -608,7 +702,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     write(OUT / "coverage.json", {
         "baseline": SOURCE, "campus_map": KNU_MAP, "aerial_source": AERIAL,
-        "building_count": len(report), "osm_count": len(osm),
+        "building_count": len(report), "current_display_count": len(report) - len(inactive), "osm_count": len(osm),
         "register_height_groups_updated": len(heights),
         "ground_facade_groups_updated": len(finishes),
         "first_pass_buildings_changed": len(previous),

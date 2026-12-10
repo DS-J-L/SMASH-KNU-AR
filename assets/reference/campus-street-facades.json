@@ -248,17 +248,26 @@
     },
     "473687810": {
       "name": "사과센터",
-      "evidence": "partial_view",
-      "observation": "과거 측면의 밝은 층간 벽과 어두운 가로창을 따랐다. 최근 시점에서 옆 건물이 겹친다.",
+      "evidence": "ground_photo",
+      "observation": "안뜰의 사과연구센터 화성홀 표지로 본동을 식별했다. 붉은 벽돌, 밝은 창틀과 인방, 어두운 쌍창을 반영했다. 인접한 흰 벽은 농업생명과학대학 1호관 표지가 있는 별개 건물이다. 본동 높이는 3층 대장값을 따르고 가려진 면의 창 간격은 근사했다.",
       "sources": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201484187&pan=302.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863405.0&urlY=667764.0",
+        "https://map.kakao.com/?panoid=1027737491&pan=77.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863166.0&urlY=667816.0",
+        "https://map.kakao.com/?panoid=1027737508&pan=134.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
         "https://map.kakao.com/?panoid=1201484209&pan=279.5&tilt=2.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863425.0&urlY=667837.0",
         "https://map.kakao.com/?panoid=1027737495&pan=91.9&tilt=3.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0"
       ],
       "view_dates": {
         "1201484209": "2025-09-30",
-        "1027737495": "2013-01-30"
+        "1027737495": "2013-01-30",
+        "1201484187": "2025-09-30",
+        "1027737491": "2013-01-30",
+        "1027737508": "2013-01-30"
       },
-      "bay_m": 4.5,
+      "bay_m": 4.25,
       "glass": "dark",
       "walls": [
         {
@@ -266,27 +275,72 @@
             "campus stone"
           ],
           "surface": [
-            "panel",
-            "chalk",
-            "ribbon"
+            "brick",
+            "clay",
+            "pale_pairs"
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+            "pano": "CIHM0ogKEICAgIDqxfKR6gE",
+            "provider": "Google Maps",
+            "subject": "사과연구센터 화성홀 정면과 연결된 낮은 벽"
+          },
+          {
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+            "pano": "CIHM0ogKEICAgIDqxaq4vwE",
+            "provider": "Google Maps",
+            "subject": "옆 흰 건물의 농업생명과학대학 1호관 표지"
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201484187&pan=302.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863405.0&urlY=667764.0",
+            "pano": "1201484187",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1027737491&pan=77.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863166.0&urlY=667816.0",
+            "pano": "1027737491",
+            "date": "2013-01-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1027737508&pan=134.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
+            "pano": "1027737508",
+            "date": "2013-01-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.890925,128.609382"
+      },
+      "registered_height_m": 8.7,
+      "storeys": 3,
+      "register_record": "50.농대사과센터, 1049122269"
     },
     "vw/10": {
       "name": "v7 | 추가 건물 | 암석창고 [vw/10]",
-      "evidence": "partial_view",
-      "observation": "주차장 쪽에서 보이는 낮은 회색 판넬과 소형 창을 참고했다. 후면과 부속동 경계는 추정이다.",
+      "evidence": "roadview",
+      "observation": "주차장 양방향에서 짧은 단층동의 밝은 회백색 샌드위치패널, 세로 이음과 길게 묶인 어두운 창을 확인했다. 대장 115.암석창고의 패널 구조와도 일치한다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201483748&pan=27.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862551.0&urlY=667643.0",
+        "https://map.kakao.com/?panoid=1201483788&pan=84.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862515.0&urlY=667713.0",
         "https://map.kakao.com/?panoid=1201483754&pan=39.3&tilt=2.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862548.0&urlY=667668.0",
         "https://map.kakao.com/?panoid=1201250993&pan=174.1&tilt=1.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862579.0&urlY=667821.0"
       ],
       "view_dates": {
         "1201250993": "2025-09-23",
-        "1201483754": "2025-09-30"
+        "1201483754": "2025-09-30",
+        "1201483748": "2025-09-30",
+        "1201483788": "2025-09-30"
       },
-      "bay_m": 4.8,
+      "bay_m": 3.65,
       "glass": "dark",
       "walls": [
         {
@@ -295,25 +349,51 @@
           ],
           "surface": [
             "ribbed",
-            "silver",
-            "service"
+            "white",
+            "pairs"
           ]
         }
       ],
       "replace_generic_windows": false,
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201483748&pan=27.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862551.0&urlY=667643.0",
+            "pano": "1201483748",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483788&pan=84.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862515.0&urlY=667713.0",
+            "pano": "1201483788",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.890546,128.606333"
+      }
     },
     "vw/111": {
       "name": "v7 | 추가 건물 | 사과포장개발실 [vw/111]",
-      "evidence": "inferred",
-      "observation": "가로수와 담이 벽을 가린다. 포장개발실 용도에 맞춰 낮은 채도의 패널과 소창으로 근사했다.",
+      "evidence": "register",
+      "observation": "농대2·3호관 사이 여름·겨울 사진에서 개발실 단독 외벽은 가려진다. 대장 55번의 342.3㎡와 모델 326㎡를 대조해 단층 7.15m를 반영했다. 패널 색과 개구부는 추정으로 남긴다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201251113&pan=118.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862914.0&urlY=668021.0",
+        "https://map.kakao.com/?panoid=1027737498&pan=303.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863177.0&urlY=667864.0",
+        "https://map.kakao.com/?panoid=1027737508&pan=280.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
         "https://map.kakao.com/?panoid=1201251134&pan=161.1&tilt=2.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862982.0&urlY=668075.0",
         "https://map.kakao.com/?panoid=1201251106&pan=114.7&tilt=1.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862897.0&urlY=668021.0"
       ],
       "view_dates": {
         "1201251134": "2025-09-23",
-        "1201251106": "2025-09-23"
+        "1201251106": "2025-09-23",
+        "1072194184": "2017-03-10",
+        "1027737498": "2013-01-30",
+        "1027737508": "2013-01-30"
       },
       "bay_m": 4.6,
       "glass": "dark",
@@ -330,19 +410,55 @@
         }
       ],
       "replace_generic_windows": false,
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "height_only",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201251113&pan=118.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862914.0&urlY=668021.0",
+            "pano": "1072194184",
+            "date": "2017-03-10",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1027737498&pan=303.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863177.0&urlY=667864.0",
+            "pano": "1027737498",
+            "date": "2013-01-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1027737508&pan=280.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
+            "pano": "1027737508",
+            "date": "2013-01-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.891319,128.608317"
+      },
+      "registered_height_m": 7.15,
+      "register_record": "55.사과포장개발실, 1049122204"
     },
     "vw/113": {
       "name": "v7 | 추가 건물 | 농대사과센터 [vw/113]",
-      "evidence": "inferred",
-      "observation": "통행로와 앞동이 겹쳐 작은 별동의 외장은 분리하기 어렵다. 밝은 작업동 외장을 추정 적용했다.",
+      "evidence": "partial_view",
+      "observation": "안뜰 지상사진에는 본동과 이어진 낮은 붉은 벽돌 면이 보인다. 지도상 남서쪽의 작은 윤곽과 맞닿는 방향에만 벽돌을 적용했다. 별동의 경계와 독립 출입구는 사진에서 분명하지 않다. 63㎡ 별동의 높이와 반대쪽 외장은 기존 근사값이다.",
       "sources": [
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1027737495&pan=108.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0",
+        "https://map.kakao.com/?panoid=1201484081&pan=7.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863233.0&urlY=667678.0",
+        "https://map.kakao.com/?panoid=1201484096&pan=347.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863282.0&urlY=667666.0",
         "https://map.kakao.com/?panoid=1201484195&pan=281.4&tilt=0.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863412.0&urlY=667788.0",
         "https://map.kakao.com/?panoid=1027737491&pan=97.0&tilt=1.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863166.0&urlY=667816.0"
       ],
       "view_dates": {
         "1201484195": "2025-09-30",
-        "1027737491": "2013-01-30"
+        "1027737491": "2013-01-30",
+        "1027737495": "2013-01-30",
+        "1201484081": "2025-09-30",
+        "1201484096": "2025-09-30"
       },
       "bay_m": 3.8,
       "glass": "dark",
@@ -355,17 +471,67 @@
             "render",
             "chalk",
             "service"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 125,
+              "half_angle": 50,
+              "surface": [
+                "brick",
+                "clay",
+                "plain"
+              ]
+            }
           ]
         }
       ],
       "replace_generic_windows": false,
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+            "pano": "CIHM0ogKEICAgIDqxfKR6gE",
+            "provider": "Google Maps",
+            "subject": "사과연구센터 화성홀 정면과 연결된 낮은 벽"
+          },
+          {
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+            "pano": "CIHM0ogKEICAgIDqxaq4vwE",
+            "provider": "Google Maps",
+            "subject": "옆 흰 건물의 농업생명과학대학 1호관 표지"
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1027737495&pan=108.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0",
+            "pano": "1027737495",
+            "date": "2013-01-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201484081&pan=7.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863233.0&urlY=667678.0",
+            "pano": "1201484081",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201484096&pan=347.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863282.0&urlY=667666.0",
+            "pano": "1201484096",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.890808,128.609200"
+      }
     },
     "vw/165": {
       "name": "v7 | 추가 건물 | 동위원소저장고 [vw/165]",
       "evidence": "inferred",
-      "observation": "수목이 저장고 벽체를 가린다. 창 구획을 단정하기 어려워 무광 콘크리트와 시공 이음을 사용했다.",
+      "observation": "대학 시설 기록 및 건축물대장의 철근콘크리트 구조와 슬래브를 확인했다. 이 기록은 외장 도료를 특정하지 않아 기존 무광 외벽의 색은 추정으로 남긴다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
         "https://map.kakao.com/?panoid=1201483945&pan=156.5&tilt=1.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862799.0&urlY=667696.0",
         "https://map.kakao.com/?panoid=1201483926&pan=92.4&tilt=1.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862763.0&urlY=667630.0"
       ],
@@ -387,7 +553,12 @@
           ]
         }
       ],
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "retain",
+        "photos": []
+      }
     },
     "vw/22": {
       "name": "v7 | 추가 건물 | 농산물가공동 [vw/22]",
@@ -421,14 +592,20 @@
     "vw/33": {
       "name": "v7 | 추가 건물 | 옥수수저장창고 [vw/33]",
       "evidence": "inferred",
-      "observation": "가로수와 다른 동이 면을 가린다. 창고 용도에 맞춰 옅은 회갈색 골판으로 근사했다.",
+      "observation": "도로 양방향·교내 통로에서 어린이집 외벽과 조경이 겹친다. 현재 일반지도에서도 작은 창고를 따로 식별할 수 없어 인접 건물의 벽돌과 원색 장식을 적용하지 않았다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201251113&pan=209.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862918.0&urlY=668034.0",
+        "https://map.kakao.com/?panoid=1201251091&pan=156.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862855.0&urlY=667994.0",
+        "https://map.kakao.com/?panoid=1201483970&pan=6.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862854.0&urlY=667778.0",
         "https://map.kakao.com/?panoid=1201251106&pan=198.4&tilt=2.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862897.0&urlY=668021.0",
         "https://map.kakao.com/?panoid=1201251070&pan=100.9&tilt=2.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862791.0&urlY=667954.0"
       ],
       "view_dates": {
         "1201251106": "2025-09-23",
-        "1201251070": "2025-09-23"
+        "1201251070": "2025-09-23",
+        "1201251113": "2025-09-23",
+        "1201251091": "2025-09-23",
+        "1201483970": "2025-09-30"
       },
       "bay_m": 3.7,
       "glass": "dark",
@@ -444,19 +621,54 @@
           ]
         }
       ],
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "retain",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201251113&pan=209.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862918.0&urlY=668034.0",
+            "pano": "1201251113",
+            "date": "2025-09-23",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201251091&pan=156.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862855.0&urlY=667994.0",
+            "pano": "1201251091",
+            "date": "2025-09-23",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483970&pan=6.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862854.0&urlY=667778.0",
+            "pano": "1201483970",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.891313,128.607557"
+      }
     },
     "vw/95": {
       "name": "v7 | 추가 건물 | 교양과정동 [vw/95]",
-      "evidence": "inferred",
-      "observation": "2025년 가까운 시점에 공터가 보여 등록 건물의 현존 여부를 확정하기 어렵다. 기존 지도 윤곽에 교육동 외관을 근사했다.",
+      "evidence": "site_change",
+      "observation": "같은 부지의 2010·2013년 영상에는 흰색 다층동이 보인다. 2025년 9·10월 서로 다른 세 방향에서 수목·잔디·노출된 흙이 보이고 다층 건물은 사라졌다. 현행 화면에서는 제외하고 지도에 남은 역사 윤곽과 ID를 기록했다. 철거일은 확인되지 않았다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1027737442&pan=50.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863081.0&urlY=667460.0",
+        "https://map.kakao.com/?panoid=19608620&pan=325.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863265.0&urlY=667491.0",
+        "https://map.kakao.com/?panoid=1201445561&pan=242.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863353.0&urlY=667593.0",
+        "https://map.kakao.com/?panoid=1201484067&pan=176.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863185.0&urlY=667690.0",
+        "https://map.kakao.com/?panoid=1201445564&pan=278.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863340.0&urlY=667519.0",
         "https://map.kakao.com/?panoid=1201445562&pan=256.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863350.0&urlY=667568.0",
         "https://map.kakao.com/?panoid=1201484074&pan=181.3&tilt=3.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863209.0&urlY=667684.0"
       ],
       "view_dates": {
         "1201445562": "2025-10-01",
-        "1201484074": "2025-09-30"
+        "1201484074": "2025-09-30",
+        "1027737442": "2013-01-30",
+        "19608620": "2010-04-20",
+        "1201445561": "2025-10-01",
+        "1201484067": "2025-09-30",
+        "1201445564": "2025-10-01"
       },
       "bay_m": 3.4,
       "glass": "pale",
@@ -472,7 +684,45 @@
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "omit_site",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1027737442&pan=50.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863081.0&urlY=667460.0",
+            "pano": "1027737442",
+            "date": "2013-01-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=19608620&pan=325.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863265.0&urlY=667491.0",
+            "pano": "19608620",
+            "date": "2010-04-20",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445561&pan=242.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863353.0&urlY=667593.0",
+            "pano": "1201445561",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201484067&pan=176.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863185.0&urlY=667690.0",
+            "pano": "1201484067",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445564&pan=278.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863340.0&urlY=667519.0",
+            "pano": "1201445564",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.889814,128.609053"
+      },
+      "site_status": "not_visible_on_site"
     },
     "1470108675": {
       "name": "봉사관",
@@ -560,71 +810,247 @@
     },
     "524021464": {
       "name": "면학관",
-      "evidence": "inferred",
-      "observation": "주차장 안쪽 건물이 일부 가려져 있다. 인근 생활관의 따뜻한 벽돌과 독립창을 참고한 추정이다.",
+      "evidence": "roadview",
+      "observation": "생활관 연혁의 G동과 지도의 면학관을 맞췄다. 주차장 쪽 지상 사진에서 크림색 벽·분홍빛 층간 띠·짙은 분할창이 보인다. 대장 15번의 2층 8.43m를 적용했다. 남쪽 울타리의 원색 칠은 건물에서 제외했다.",
       "sources": [
+        "https://dorm.knu.ac.kr/about/history.php",
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1027734006&pan=212.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863810.0&urlY=666629.0",
+        "https://map.kakao.com/?panoid=1201482000&pan=294.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863859.0&urlY=666543.0",
         "https://map.kakao.com/?panoid=1201481950&pan=74.2&tilt=3.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863659.0&urlY=666551.0",
         "https://map.kakao.com/?panoid=1027733995&pan=242.3&tilt=3.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863859.0&urlY=666629.0"
       ],
       "view_dates": {
         "1201481950": "2025-09-30",
-        "1027733995": "2013-01-30"
+        "1027733995": "2013-01-30",
+        "1027734006": "2013-01-30",
+        "1201482000": "2025-09-30"
       },
-      "bay_m": 3.1,
-      "glass": "pale",
+      "bay_m": 3.55,
+      "glass": "dark",
       "walls": [
         {
           "materials": [
             "campus stone"
           ],
           "surface": [
-            "brick",
-            "salmon",
-            "pairs"
+            "render",
+            "ivory",
+            "banded_pairs"
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1027734006&pan=212.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863810.0&urlY=666629.0",
+            "pano": "1027734006",
+            "date": "2013-01-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201482000&pan=294.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863859.0&urlY=666543.0",
+            "pano": "1201482000",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.886344,128.611413"
+      },
+      "registered_height_m": 8.43,
+      "storeys": 2,
+      "register_record": "15.기숙사G동, 1049122239"
     },
     "vw/145": {
       "name": "v7 | 추가 건물 | 기숙사A동 [vw/145]",
-      "evidence": "partial_view",
-      "observation": "생활관 블록의 적갈색 끝벽과 옅은 창틀을 참고했다. 수목과 신축 외장이 개별 동을 가린다.",
+      "evidence": "ground_photo",
+      "observation": "옛 성실관 부지의 공사 가림막과 공식 개관 후 전경, 일반지도의 나래관 외곽을 대조했다. 직교하는 두 날개, 적갈색 벽돌·크림색 벽판·유리 계단대, 밝은 저층부를 반영했다. 9층 31.37m는 대장값이고 외벽 띠의 폭은 사진 비례다.",
       "sources": [
+        "https://dorm.knu.ac.kr/dorm/dorm_12.php",
+        "https://dorm.knu.ac.kr/about/history.php",
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201480913&pan=4.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863126.0&urlY=666346.0",
+        "https://map.kakao.com/?panoid=1201445605&pan=222.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666508.0",
         "https://map.kakao.com/?panoid=1201480945&pan=70.4&tilt=6.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863024.0&urlY=666410.0",
         "https://map.kakao.com/?panoid=1201480906&pan=360.0&tilt=5.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863145.0&urlY=666330.0"
       ],
       "view_dates": {
         "1201480945": "2025-09-30",
-        "1201480906": "2025-09-30"
+        "1201480906": "2025-09-30",
+        "1201480913": "2025-09-30",
+        "1201445605": "2025-10-01"
       },
-      "bay_m": 3.2,
-      "glass": "green",
+      "bay_m": 3.35,
+      "glass": "cool",
       "walls": [
         {
           "materials": [
-            "v7 | 추가 건물 미확인 외벽"
+            "Campus map geometry | Narae brick"
           ],
           "surface": [
             "brick",
             "clay",
             "pairs"
           ]
+        },
+        {
+          "materials": [
+            "Campus map geometry | Narae buff infill"
+          ],
+          "surface": [
+            "panel",
+            "ivory",
+            "narrow"
+          ]
+        },
+        {
+          "materials": [
+            "Campus map geometry | Narae stair glass"
+          ],
+          "surface": [
+            "glazing",
+            "blueglass",
+            "plain"
+          ]
+        },
+        {
+          "materials": [
+            "Campus map geometry | Narae plinth"
+          ],
+          "surface": [
+            "stone",
+            "chalk",
+            "grid"
+          ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "replace",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201480913&pan=4.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863126.0&urlY=666346.0",
+            "pano": "1201480913",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445605&pan=222.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666508.0",
+            "pano": "1201445605",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.885919,128.608620"
+      },
+      "replacement": "narae",
+      "storeys": 9,
+      "registered_height_m": 31.37,
+      "register_record": "나래관, 1000000000000007700033",
+      "outline_xy_m": [
+        [
+          -176.38,
+          -465.92
+        ],
+        [
+          -175.13,
+          -465.94
+        ],
+        [
+          -175.06,
+          -461.68
+        ],
+        [
+          -170.77,
+          -459.24
+        ],
+        [
+          -159.79,
+          -459.42
+        ],
+        [
+          -160.26,
+          -488
+        ],
+        [
+          -157.31,
+          -491.06
+        ],
+        [
+          -126.87,
+          -491.82
+        ],
+        [
+          -126.99,
+          -499.59
+        ],
+        [
+          -124,
+          -499.64
+        ],
+        [
+          -124.09,
+          -505.4
+        ],
+        [
+          -130.33,
+          -505.3
+        ],
+        [
+          -130.38,
+          -508.31
+        ],
+        [
+          -164.07,
+          -507.25
+        ],
+        [
+          -164.03,
+          -504.99
+        ],
+        [
+          -168.81,
+          -506.92
+        ],
+        [
+          -175.94,
+          -500.03
+        ],
+        [
+          -173.08,
+          -493.31
+        ],
+        [
+          -177.07,
+          -493.24
+        ]
+      ],
+      "outline_reference": "카카오 일반지도 나래관 외곽선, 도식에서 근사",
+      "display_name": "나래관"
     },
     "vw/162": {
       "name": "v7 | 추가 건물 | 기숙사C동 [vw/162]",
-      "evidence": "partial_view",
-      "observation": "2013년 주차장 시점의 기숙사 단부 벽돌과 밝은 세로 창대를 적용했다.",
+      "evidence": "site_change",
+      "observation": "연혁상 협동관(C동)은 2021년 철거되었다. 2010년 벽돌 단부 사진은 옛 건물이다. 2025년 남쪽에서는 녹지 울타리가 보인다. 일반지도에는 이름 없는 윤곽이 남아 현행 건물로 표시할 근거가 부족하다.",
       "sources": [
+        "https://dorm.knu.ac.kr/about/history.php",
+        "https://dorm.knu.ac.kr/dorm/dorm_10.php",
+        "https://map.kakao.com/?panoid=1201481932&pan=6.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863582.0&urlY=666555.0",
+        "https://map.kakao.com/?panoid=19608643&pan=136.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863484.0&urlY=666714.0",
+        "https://map.kakao.com/?panoid=19608647&pan=76.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863482.0&urlY=666613.0",
         "https://map.kakao.com/?panoid=1027734019&pan=274.2&tilt=7.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863738.0&urlY=666628.0",
         "https://map.kakao.com/?panoid=1201481937&pan=358.0&tilt=6.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863608.0&urlY=666554.0"
       ],
       "view_dates": {
         "1201481937": "2025-09-30",
-        "1027734019": "2013-01-30"
+        "1027734019": "2013-01-30",
+        "1201481932": "2025-09-30",
+        "19608643": "2010-04-20",
+        "19608647": "2010-04-20"
       },
       "bay_m": 3.5,
       "glass": "pale",
@@ -640,19 +1066,53 @@
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "omit_site",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201481932&pan=6.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863582.0&urlY=666555.0",
+            "pano": "1201481932",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=19608643&pan=136.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863484.0&urlY=666714.0",
+            "pano": "19608643",
+            "date": "2010-04-20",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=19608647&pan=76.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863482.0&urlY=666613.0",
+            "pano": "19608647",
+            "date": "2010-04-20",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.886559,128.610683"
+      },
+      "site_status": "demolished"
     },
     "vw/73": {
       "name": "v7 | 추가 건물 | 기숙사B동 [vw/73]",
-      "evidence": "partial_view",
-      "observation": "기숙사군의 따뜻한 벽돌 위 반복되는 생활실 창을 반영하고 기존 북면의 창 패턴은 보존했다.",
+      "evidence": "site_change",
+      "observation": "대학 연혁과 신축 기록상 긍지관(B동)은 2021년 철거되었다. 2010년 주차장과 2025년 포장 광장·신축 생활관을 비교했다. 같은 블록의 보람관은 이미 별도 ID로 표시된다.",
       "sources": [
+        "https://dorm.knu.ac.kr/about/history.php",
+        "https://dorm.knu.ac.kr/dorm/dorm_10.php",
+        "https://map.kakao.com/?panoid=1201445603&pan=53.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666558.0",
+        "https://map.kakao.com/?panoid=1201481902&pan=323.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863457.0&urlY=666557.0",
+        "https://map.kakao.com/?panoid=19608645&pan=246.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863483.0&urlY=666664.0",
         "https://map.kakao.com/?panoid=1201481897&pan=340.8&tilt=6.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863441.0&urlY=666540.0",
         "https://map.kakao.com/?panoid=1201445600&pan=89.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863228.0&urlY=666633.0"
       ],
       "view_dates": {
         "1201481897": "2025-09-30",
-        "1201445600": "2025-10-01"
+        "1201445600": "2025-10-01",
+        "1201445603": "2025-10-01",
+        "1201481902": "2025-09-30",
+        "19608645": "2010-04-20"
       },
       "bay_m": 3.6,
       "glass": "green",
@@ -668,7 +1128,33 @@
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "omit_site",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445603&pan=53.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666558.0",
+            "pano": "1201445603",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201481902&pan=323.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863457.0&urlY=666557.0",
+            "pano": "1201481902",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=19608645&pan=246.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863483.0&urlY=666664.0",
+            "pano": "19608645",
+            "date": "2010-04-20",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.886542,128.609627"
+      },
+      "site_status": "demolished"
     },
     "1408182451": {
       "name": "미래창직관",
@@ -982,31 +1468,66 @@
     },
     "468931888": {
       "name": "PP구조실습실",
-      "evidence": "partial_view",
-      "observation": "안쪽 실습동의 밝은 가로 구조와 넓은 채광부를 참고했다. 건너편 강의동이 일부 겹친다.",
+      "evidence": "roadview",
+      "observation": "공대 안쪽 2013·2025년 같은 자리에서 403 표기의 실습동을 확인했다. 흰 가로보와 기둥 사이 적갈색 벽돌, 상층 쌍창 위의 박공형 테두리와 저층 작업동의 밝은 외장, 건축물대장에 기재된 P/P·공대구조실습실의 4층 20.3m를 반영했다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201483290&pan=116.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862836.0&urlY=667016.0",
+        "https://map.kakao.com/?panoid=1201483249&pan=24.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862870.0&urlY=666842.0",
+        "https://map.kakao.com/?panoid=1201482912&pan=332.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
         "https://map.kakao.com/?panoid=1201483273&pan=85.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862854.0&urlY=666941.0",
         "https://map.kakao.com/?panoid=1017859934&pan=267.4&tilt=3.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863079.0&urlY=666977.0"
       ],
       "view_dates": {
         "1201483273": "2025-09-30",
-        "1017859934": "2011-06-02"
+        "1017859934": "2011-06-02",
+        "1027734317": "2013-01-30",
+        "1201483249": "2025-09-30",
+        "1201482912": "2025-09-30"
       },
-      "bay_m": 5.4,
-      "glass": "pale",
+      "bay_m": 4.4,
+      "glass": "dark",
       "walls": [
         {
           "materials": [
             "campus stone"
           ],
           "surface": [
-            "render",
-            "chalk",
-            "ribbon"
+            "brick",
+            "clay",
+            "lab_bays"
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201483290&pan=116.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862836.0&urlY=667016.0",
+            "pano": "1027734317",
+            "date": "2013-01-30",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483249&pan=24.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862870.0&urlY=666842.0",
+            "pano": "1201483249",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201482912&pan=332.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
+            "pano": "1201482912",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.887729,128.607739"
+      },
+      "registered_height_m": 20.3,
+      "storeys": 4,
+      "register_record": "86.P/P,공대구조실습실, 1049122291"
     },
     "468931889": {
       "name": "연구실 안전관리센터",
@@ -1107,17 +1628,24 @@
     },
     "577759119": {
       "name": "이름 미등록 건물.006",
-      "evidence": "inferred",
-      "observation": "코트 펜스와 수목이 벽체를 가려 낮은 채도의 시설동 패널과 작은 개구부로 근사했다.",
+      "evidence": "roadview",
+      "observation": "두 대각선에서 코트 사이 독립동의 황갈색 조적, 짧고 어두운 창, 네 방향으로 낮아지는 갈색 지붕을 확인했다. OSM 화장실 태그와 지도 외곽을 맞췄다. 처마·용마루 높이는 사진 비례다.",
       "sources": [
+        "https://www.openstreetmap.org/way/577759119",
+        "https://map.kakao.com/?panoid=1201445647&pan=11.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863115.0&urlY=667188.0",
+        "https://map.kakao.com/?panoid=1201445649&pan=335.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863163.0&urlY=667201.0",
+        "https://map.kakao.com/?panoid=1201445648&pan=350.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863139.0&urlY=667195.0",
         "https://map.kakao.com/?panoid=1201445646&pan=29.4&tilt=2.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863090.0&urlY=667182.0",
         "https://map.kakao.com/?panoid=1201445651&pan=299.9&tilt=2.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863212.0&urlY=667213.0"
       ],
       "view_dates": {
         "1201445646": "2025-10-01",
-        "1201445651": "2025-10-01"
+        "1201445651": "2025-10-01",
+        "1201445647": "2025-10-01",
+        "1201445649": "2025-10-01",
+        "1201445648": "2025-10-01"
       },
-      "bay_m": 4.0,
+      "bay_m": 3.9,
       "glass": "dark",
       "walls": [
         {
@@ -1125,25 +1653,59 @@
             "campus stone"
           ],
           "surface": [
-            "panel",
-            "concrete",
+            "brick",
+            "ochre",
             "service"
           ]
         }
       ],
-      "replace_generic_windows": false
+      "replace_generic_windows": false,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445647&pan=11.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863115.0&urlY=667188.0",
+            "pano": "1201445647",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445649&pan=335.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863163.0&urlY=667201.0",
+            "pano": "1201445649",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445648&pan=350.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863139.0&urlY=667195.0",
+            "pano": "1201445648",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.888862,128.608652"
+      },
+      "estimated_height_m": 3.05,
+      "storeys": 1,
+      "hip_roof": true
     },
     "vw/1": {
       "name": "v7 | 추가 건물 | 환경과학연구소창고 [vw/1]",
-      "evidence": "inferred",
-      "observation": "도로변 적색 부속물과 울타리 뒤 창고를 분리하기 어렵다. 창고 자체는 무채색 골판으로 추정했다.",
+      "evidence": "partial_view",
+      "observation": "도로와 주차장에서 연구실안전관리센터 옆 낮은 부속 외벽의 적갈색 벽돌과 붉은 상부 띠가 반복된다. 두 동의 접합 경계가 불분명해 이 방향의 재질만 교체했다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201483255&pan=95.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862860.0&urlY=666872.0",
+        "https://map.kakao.com/?panoid=1201482912&pan=312.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
+        "https://map.kakao.com/?panoid=1201483243&pan=58.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862875.0&urlY=666818.0",
         "https://map.kakao.com/?panoid=1201483267&pan=125.0&tilt=1.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862857.0&urlY=666916.0",
         "https://map.kakao.com/?panoid=1201483249&pan=80.7&tilt=2.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862870.0&urlY=666842.0"
       ],
       "view_dates": {
         "1201483267": "2025-09-30",
-        "1201483249": "2025-09-30"
+        "1201483249": "2025-09-30",
+        "1027734292": "2013-01-30",
+        "1201482912": "2025-09-30",
+        "1201483243": "2025-09-30"
       },
       "bay_m": 3.0,
       "glass": "dark",
@@ -1156,39 +1718,98 @@
             "ribbed",
             "concrete",
             "seams"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 238,
+              "half_angle": 48,
+              "surface": [
+                "brick",
+                "brick",
+                "belt"
+              ]
+            }
           ]
         }
       ],
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201483255&pan=95.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862860.0&urlY=666872.0",
+            "pano": "1027734292",
+            "date": "2013-01-30",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201482912&pan=312.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
+            "pano": "1201482912",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483243&pan=58.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862875.0&urlY=666818.0",
+            "pano": "1201483243",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.887389,128.607784"
+      }
     },
     "vw/105": {
       "name": "v7 | 추가 건물 | 테니스장대기실 [vw/105]",
-      "evidence": "inferred",
-      "observation": "테니스장 수목과 펜스로 대기실 면이 가려져 밝은 조립식 패널·상부 창으로 근사했다.",
+      "evidence": "roadview",
+      "observation": "코트 모서리에서 동별 윤곽과 두 방향을 맞췄다. 등록 윤곽 쪽은 황갈색 가로 벽돌과 밝은 테두리의 낮고 긴 창이다. 바로 옆 붉은 지붕은 다른 동이다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201445572&pan=51.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863289.0&urlY=667326.0",
+        "https://map.kakao.com/?panoid=1201445569&pan=120.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863302.0&urlY=667400.0",
         "https://map.kakao.com/?panoid=1201445573&pan=39.4&tilt=1.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863285.0&urlY=667302.0",
         "https://map.kakao.com/?panoid=1201445567&pan=164.6&tilt=1.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863316.0&urlY=667448.0"
       ],
       "view_dates": {
         "1201445573": "2025-10-01",
-        "1201445567": "2025-10-01"
+        "1201445567": "2025-10-01",
+        "1201445572": "2025-10-01",
+        "1201445569": "2025-10-01"
       },
-      "bay_m": 3.2,
-      "glass": "green",
+      "bay_m": 4.3,
+      "glass": "dark",
       "walls": [
         {
           "materials": [
             "v7 | 추가 건물 미확인 외벽"
           ],
           "surface": [
-            "panel",
-            "ivory",
-            "service"
+            "brick",
+            "ochre",
+            "clerestory"
           ]
         }
       ],
       "replace_generic_windows": false,
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445572&pan=51.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863289.0&urlY=667326.0",
+            "pano": "1201445572",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445569&pan=120.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863302.0&urlY=667400.0",
+            "pano": "1201445569",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.889210,128.609580"
+      }
     },
     "468931874": {
       "name": "IT 4호관",
@@ -1246,18 +1867,25 @@
     },
     "468931893": {
       "name": "이름 미등록 건물.001",
-      "evidence": "partial_view",
-      "observation": "이면도로 쪽 밝은 회색 부속동 외벽과 소형 창에 맞췄다. 건물 명칭은 미확정이다.",
+      "evidence": "roadview",
+      "observation": "생활관 동편 산업동은 주차장과 골목에서 흰색 상단과 붉은 벽면, 밝은 기둥 사이 가로창이 보인다. 길 건너 담장의 노랑·초록색과 구분했다.",
       "sources": [
+        "https://www.openstreetmap.org/way/468931893",
+        "https://map.kakao.com/?panoid=1201482640&pan=244.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864042.0&urlY=666656.0",
+        "https://map.kakao.com/?panoid=1201482030&pan=326.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863984.0&urlY=666540.0",
+        "https://map.kakao.com/?panoid=1201482653&pan=201.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863992.0&urlY=666688.0",
         "https://map.kakao.com/?panoid=1201482634&pan=258.2&tilt=4.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864063.0&urlY=666642.0",
         "https://map.kakao.com/?panoid=1201482018&pan=2.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863934.0&urlY=666539.0"
       ],
       "view_dates": {
         "1201482634": "2025-09-30",
-        "1201482018": "2025-09-30"
+        "1201482018": "2025-09-30",
+        "1201482640": "2025-09-30",
+        "1201482030": "2025-09-30",
+        "1023108681": "2012-02-20"
       },
-      "bay_m": 3.4,
-      "glass": "pale",
+      "bay_m": 4.4,
+      "glass": "green",
       "walls": [
         {
           "materials": [
@@ -1265,12 +1893,48 @@
           ],
           "surface": [
             "panel",
-            "silver",
-            "pairs"
+            "chalk",
+            "ribbon"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 65,
+              "half_angle": 55,
+              "surface": [
+                "brick",
+                "brick",
+                "clerestory"
+              ]
+            }
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201482640&pan=244.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864042.0&urlY=666656.0",
+            "pano": "1201482640",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201482030&pan=326.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863984.0&urlY=666540.0",
+            "pano": "1201482030",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201482653&pan=201.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863992.0&urlY=666688.0",
+            "pano": "1023108681",
+            "date": "2012-02-20",
+            "timeline": true
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.886411,128.612190"
+      }
     },
     "468931894": {
       "name": "수의과대학부속병원",
@@ -1586,14 +2250,21 @@
     "468931912": {
       "name": "테크노빌딩",
       "evidence": "partial_view",
-      "observation": "수목 사이 회색 외장과 어두운 수평 창을 참고했다. 가린 면의 창 간격은 추정이다.",
+      "observation": "단지 안쪽의 흰 벽과 작은 독립창을 확인했다. 115번 IT융합산업빌딩의 높은 유리면은 현재 지도에서 테크노빌딩(117)과 다른 윤곽이다. 수목에 가린 장변은 기존 근사를 유지한다.",
       "sources": [
+        "https://ipsi1.knu.ac.kr/upload_data/mojib/20260904091056_32.pdf#page=106",
+        "https://map.kakao.com/?panoid=1201445350&pan=75.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864092.0&urlY=668301.0",
+        "https://map.kakao.com/?panoid=1201445349&pan=84.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864087.0&urlY=668319.0",
+        "https://map.kakao.com/?panoid=1201445351&pan=62.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864084.0&urlY=668269.0",
         "https://map.kakao.com/?panoid=1201445348&pan=93.7&tilt=6.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864088.0&urlY=668343.0",
         "https://map.kakao.com/?panoid=1201446087&pan=176.5&tilt=6.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864254.0&urlY=668450.0"
       ],
       "view_dates": {
         "1201446087": "2025-10-01",
-        "1201445348": "2025-10-01"
+        "1201445348": "2025-10-01",
+        "1027736201": "2013-01-30",
+        "1201445349": "2025-10-01",
+        "1201445351": "2025-10-01"
       },
       "bay_m": 4.2,
       "glass": "cool",
@@ -1606,10 +2277,46 @@
             "panel",
             "silver",
             "ribbon"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 242.4,
+              "half_angle": 55,
+              "surface": [
+                "render",
+                "white",
+                "service"
+              ]
+            }
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445350&pan=75.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864092.0&urlY=668301.0",
+            "pano": "1027736201",
+            "date": "2013-01-30",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445349&pan=84.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864087.0&urlY=668319.0",
+            "pano": "1201445349",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445351&pan=62.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864084.0&urlY=668269.0",
+            "pano": "1201445351",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.892601,128.613740"
+      }
     },
     "468931914": {
       "name": "정보센터",
@@ -2119,32 +2826,74 @@
     },
     "vw/16": {
       "name": "v7 | 추가 건물 | 법과대학 [vw/16]",
-      "evidence": "inferred",
-      "observation": "법과대학과 같은 이름의 별도 윤곽이다. 사진 속 날개의 정확한 경계를 특정하기 어려워 같은 계열의 밝은 판재를 근사했다.",
+      "evidence": "partial_view",
+      "observation": "일반지도에 구관·법학전문대학원이 연결동으로 표기된다. 주차장에서 본 누르스름한 벽과 층별 푸른 창을 반영하고, 측면 사진에서 확인한 적갈색 판면·밝은 단부를 분리했다. 날개 사이 정확한 경계는 근사다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201445932&pan=71.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864392.0&urlY=667045.0",
+        "https://map.kakao.com/?panoid=1201445855&pan=311.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=666936.0",
+        "https://map.kakao.com/?panoid=1201445844&pan=233.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=667116.0",
         "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9382&pageUnit=60",
         "https://map.kakao.com/?panoid=1201445869&pan=101.0&tilt=7.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864385.0&urlY=667099.0",
         "https://map.kakao.com/?panoid=1201445939&pan=172.9&tilt=7.05&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864482.0&urlY=667195.0"
       ],
       "view_dates": {
         "1201445869": "2025-10-01",
-        "1201445939": "2025-10-01"
+        "1201445939": "2025-10-01",
+        "1201445932": "2025-10-01",
+        "1201445855": "2025-10-01",
+        "1201445844": "2025-10-01"
       },
-      "bay_m": 4.9,
-      "glass": "pale",
+      "bay_m": 3.4,
+      "glass": "blue",
       "walls": [
         {
           "materials": [
             "v7 | 추가 건물 미확인 외벽"
           ],
           "surface": [
-            "panel",
+            "render",
             "ivory",
             "ribbon"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 132,
+              "half_angle": 42,
+              "surface": [
+                "brick",
+                "clay",
+                "pairs"
+              ]
+            }
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445932&pan=71.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864392.0&urlY=667045.0",
+            "pano": "1201445932",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445855&pan=311.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=666936.0",
+            "pano": "1201445855",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445844&pan=233.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=667116.0",
+            "pano": "1201445844",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.888006,128.614919"
+      }
     },
     "440331569": {
       "name": "약학대학",
@@ -2296,18 +3045,25 @@
     },
     "468931848": {
       "name": "제3합동강의동",
-      "evidence": "partial_view",
-      "observation": "나무 사이로 보이는 따뜻한 벽돌과 옅은 수평 창턱을 기존 관찰의 구조대에 맞췄다.",
+      "evidence": "ground_photo",
+      "observation": "대학 사진 DB의 조형관(구 제3합동강의동) 두 시점과 2025년 길가 사진에서 밝은 격자 기둥, 붉은 벽돌 채움과 넓은 분할창을 대조했다. 대장 31번의 4층과 18.8m에 맞췄다.",
       "sources": [
+        "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6665&pageUnit=60",
+        "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16117&pageUnit=60",
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1201446079&pan=316.5&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864056.0&urlY=668417.0",
+        "https://map.kakao.com/?panoid=1201446074&pan=7.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863931.0&urlY=668418.0",
         "https://map.kakao.com/?panoid=1201446115&pan=76.3&tilt=6.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863809.0&urlY=668467.0",
         "https://map.kakao.com/?panoid=1201446075&pan=357.7&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863956.0&urlY=668418.0"
       ],
       "view_dates": {
         "1201446115": "2025-10-01",
-        "1201446075": "2025-10-01"
+        "1201446075": "2025-10-01",
+        "1201446079": "2025-10-01",
+        "1201446074": "2025-10-01"
       },
-      "bay_m": 4.0,
-      "glass": "dark",
+      "bay_m": 3.65,
+      "glass": "pale",
       "walls": [
         {
           "materials": [
@@ -2315,25 +3071,52 @@
           ],
           "surface": [
             "brick",
-            "sand",
+            "clay",
             "plain"
           ]
         }
-      ]
+      ],
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201446079&pan=316.5&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864056.0&urlY=668417.0",
+            "pano": "1201446079",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201446074&pan=7.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863931.0&urlY=668418.0",
+            "pano": "1201446074",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.893229,128.612361"
+      },
+      "registered_height_m": 18.8,
+      "storeys": 4,
+      "register_record": "31.제3합동강의동, 1049122215"
     },
     "524161868": {
       "name": "이름 미등록 건물.004",
-      "evidence": "partial_view",
-      "observation": "차고 접근로의 밝은 벽과 상부 채광을 참고했다. 출입문의 정확한 수와 위치는 미확인이다.",
+      "evidence": "roadview",
+      "observation": "일반지도의 차고와 OSM 차고 윤곽을 대조했다. 앞마당에서는 밝은 처마 밑의 넓고 어두운 차량 칸, 도로에서는 옅은 벽에 작은 개별 창이 보인다. 칸의 폭은 사진 비례다.",
       "sources": [
+        "https://www.openstreetmap.org/way/524161868",
+        "https://map.kakao.com/?panoid=1201251438&pan=63.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863709.0&urlY=668786.0",
+        "https://map.kakao.com/?panoid=1201446164&pan=303.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863907.0&urlY=668855.0",
         "https://map.kakao.com/?panoid=1201251524&pan=190.6&tilt=7.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863908.0&urlY=669011.0",
         "https://map.kakao.com/?panoid=1201251445&pan=72.5&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863726.0&urlY=668805.0"
       ],
       "view_dates": {
         "1201251524": "2025-09-23",
-        "1201251445": "2025-09-23"
+        "1201251445": "2025-09-23",
+        "1201251438": "2025-09-23",
+        "1201446164": "2025-10-01"
       },
-      "bay_m": 4.5,
+      "bay_m": 5.3,
       "glass": "dark",
       "walls": [
         {
@@ -2342,27 +3125,64 @@
           ],
           "surface": [
             "panel",
-            "white",
-            "clerestory"
+            "ivory",
+            "service"
+          ],
+          "aspects": [
+            {
+              "outward_degrees": 123,
+              "half_angle": 48,
+              "surface": [
+                "panel",
+                "chalk",
+                "garage"
+              ]
+            }
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201251438&pan=63.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863709.0&urlY=668786.0",
+            "pano": "1201251438",
+            "date": "2025-09-23",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201446164&pan=303.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863907.0&urlY=668855.0",
+            "pano": "1201446164",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.894607,128.612005"
+      },
+      "storeys": 1
     },
     "vw/110": {
       "name": "v7 | 추가 건물 | 온실 5-3 [vw/110]",
       "evidence": "partial_view",
-      "observation": "2023년 담 너머 온실군의 밝은 반투명 피복과 반복 골조를 따랐다. 개별 동의 정확한 골조 간격은 추정했다.",
+      "observation": "남쪽 도로와 동쪽 담 너머에서 연속 아치의 흐린 유백색 피복과 가는 밝은 골조를 대조했다. 인접한 5-4동과 끝면이 겹쳐 개별 피복의 색차는 근사다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201445329&pan=71.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864013.0&urlY=668810.0",
+        "https://map.kakao.com/?panoid=1172523698&pan=246.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864250.0&urlY=668916.0",
+        "https://map.kakao.com/?panoid=1201445326&pan=99.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
         "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
         "https://map.kakao.com/?panoid=1172523701&pan=235.8&tilt=0.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864246.0&urlY=668940.0",
         "https://map.kakao.com/?panoid=1201445328&pan=79.2&tilt=0.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864006.0&urlY=668838.0"
       ],
       "view_dates": {
         "1201445328": "2025-10-01",
-        "1172523701": "2023-10-27"
+        "1172523701": "2023-10-27",
+        "1201445329": "2025-10-01",
+        "1072237793": "2017-03-12",
+        "1201445326": "2025-10-01"
       },
-      "bay_m": 3.6,
+      "bay_m": 3.1,
       "glass": "green",
       "walls": [
         {
@@ -2371,7 +3191,7 @@
           ],
           "surface": [
             "glazing",
-            "oliveglass",
+            "white",
             "plain"
           ]
         }
@@ -2380,22 +3200,53 @@
       "greenhouse_roof": {
         "bays": 1,
         "arched": true
-      }
+      },
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445329&pan=71.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864013.0&urlY=668810.0",
+            "pano": "1201445329",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1172523698&pan=246.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864250.0&urlY=668916.0",
+            "pano": "1072237793",
+            "date": "2017-03-12",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445326&pan=99.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
+            "pano": "1201445326",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.894520,128.613258"
+      },
+      "roof_finish": "film"
     },
     "vw/143": {
       "name": "v7 | 추가 건물 | 온실1 [vw/143]",
-      "evidence": "inferred",
-      "observation": "단지 지상 사진의 여러 줄로 이어지는 박공 유리온실을 참고했다. 1호의 연동 수와 단면은 추정했다.",
+      "evidence": "partial_view",
+      "observation": "농장 북쪽과 남쪽의 지상 시점, 대학 온실 사진의 여러 박공과 흰 세로 골조를 비교했다. 박공 유리동에 밝은 반사와 가는 은회색 창대를 적용했다. 사진만으로 1호의 정확한 연동 수는 구분되지 않는다.",
       "sources": [
+        "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16153&pageUnit=60",
+        "https://map.kakao.com/?panoid=1201251539&pan=103.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863924.0&urlY=669054.0",
+        "https://map.kakao.com/?panoid=1172523707&pan=289.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864259.0&urlY=668983.0",
         "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
         "https://map.kakao.com/?panoid=1201251531&pan=87.7&tilt=3.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863924.0&urlY=669030.0",
         "https://map.kakao.com/?panoid=1201445324&pan=24.1&tilt=2.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863966.0&urlY=668929.0"
       ],
       "view_dates": {
         "1201251531": "2025-09-23",
-        "1201445324": "2025-10-01"
+        "1201445324": "2025-10-01",
+        "16242159": "2009-12-16",
+        "1172523707": "2023-10-27"
       },
-      "bay_m": 3.3,
+      "bay_m": 3.0,
       "glass": "pale",
       "walls": [
         {
@@ -2404,7 +3255,7 @@
           ],
           "surface": [
             "glazing",
-            "blueglass",
+            "silver",
             "plain"
           ]
         }
@@ -2413,22 +3264,49 @@
       "greenhouse_roof": {
         "bays": 3,
         "arched": false
-      }
+      },
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201251539&pan=103.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863924.0&urlY=669054.0",
+            "pano": "16242159",
+            "date": "2009-12-16",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1172523707&pan=289.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864259.0&urlY=668983.0",
+            "pano": "1172523707",
+            "date": "2023-10-27",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.895185,128.612820"
+      },
+      "roof_finish": "glass"
     },
     "vw/20": {
       "name": "v7 | 추가 건물 | 온실 5-4 [vw/20]",
       "evidence": "partial_view",
-      "observation": "담 너머 육안으로 확인되는 연속 피복과 밝은 측면 골조를 근사했다. 두 온실의 경계는 일부 겹친다.",
+      "observation": "동쪽 담의 2023년 시점과 남쪽 2025년 시점에 유백색 연속 아치가 보인다. 108번 온실5-4와 지도 면적이 근접해 전체 용마루 높이를 대장 4.16m에 맞췄다. 인접 5-3동과의 피복 경계는 추정이다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://map.kakao.com/?panoid=1172523698&pan=245.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864257.0&urlY=668917.0",
+        "https://map.kakao.com/?panoid=1201405629&pan=289.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864288.0&urlY=668822.0",
+        "https://map.kakao.com/?panoid=1201445327&pan=87.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=668862.0",
         "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
         "https://map.kakao.com/?panoid=1172523701&pan=231.8&tilt=0.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864246.0&urlY=668940.0",
         "https://map.kakao.com/?panoid=1201405629&pan=289.2&tilt=0.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864290.0&urlY=668822.0"
       ],
       "view_dates": {
         "1172523701": "2023-10-27",
-        "1201405629": "2025-09-29"
+        "1201405629": "2025-09-29",
+        "1172523698": "2023-10-27",
+        "1072237763": "2017-03-12",
+        "1201445327": "2025-10-01"
       },
-      "bay_m": 2.9,
+      "bay_m": 3.05,
       "glass": "pale",
       "walls": [
         {
@@ -2437,7 +3315,7 @@
           ],
           "surface": [
             "glazing",
-            "oliveglass",
+            "chalk",
             "plain"
           ]
         }
@@ -2446,22 +3324,57 @@
       "greenhouse_roof": {
         "bays": 1,
         "arched": true
-      }
+      },
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1172523698&pan=245.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864257.0&urlY=668917.0",
+            "pano": "1172523698",
+            "date": "2023-10-27",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201405629&pan=289.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864288.0&urlY=668822.0",
+            "pano": "1072237763",
+            "date": "2017-03-12",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445327&pan=87.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=668862.0",
+            "pano": "1201445327",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.894549,128.613360"
+      },
+      "roof_finish": "film",
+      "registered_ridge_m": 4.16,
+      "register_record": "108.온실5-4, 1049122270"
     },
     "vw/50": {
       "name": "v7 | 추가 건물 | 온실2 [vw/50]",
-      "evidence": "inferred",
-      "observation": "경북대 온실군 사진 속 반투명 패널과 아연색 골조·박공을 참고했다. 2호 자체 정면의 치수는 미확인이다.",
+      "evidence": "partial_view",
+      "observation": "농장 출입로 쪽 유리 박공 가장자리와 분할창을 두 방향·대학 기록사진에서 대조했다. 도로 쪽 반사를 밝게 맞췄으며 온실2 윤곽 일부와 전체 동의 규모 차이가 있어 대장 높이를 전용하지 않았다.",
       "sources": [
+        "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16153&pageUnit=60",
+        "https://map.kakao.com/?panoid=1201445328&pan=14.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864006.0&urlY=668846.0",
+        "https://map.kakao.com/?panoid=1201446166&pan=73.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863942.0&urlY=668891.0",
+        "https://map.kakao.com/?panoid=1201445326&pan=50.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
         "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
         "https://map.kakao.com/?panoid=1201446167&pan=82.7&tilt=1.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863957.0&urlY=668910.0",
         "https://map.kakao.com/?panoid=1201445327&pan=24.2&tilt=2.15&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=668862.0"
       ],
       "view_dates": {
         "1201446167": "2025-10-01",
-        "1201445327": "2025-10-01"
+        "1201445327": "2025-10-01",
+        "1023108047": "2012-02-20",
+        "1201446166": "2025-10-01",
+        "1201445326": "2025-10-01"
       },
-      "bay_m": 3.4,
+      "bay_m": 2.7,
       "glass": "pale",
       "walls": [
         {
@@ -2470,7 +3383,7 @@
           ],
           "surface": [
             "glazing",
-            "oliveglass",
+            "silver",
             "plain"
           ]
         }
@@ -2479,19 +3392,51 @@
       "greenhouse_roof": {
         "bays": 2,
         "arched": false
-      }
+      },
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "facade",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201445328&pan=14.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864006.0&urlY=668846.0",
+            "pano": "1023108047",
+            "date": "2012-02-20",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201446166&pan=73.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863942.0&urlY=668891.0",
+            "pano": "1201446166",
+            "date": "2025-10-01",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201445326&pan=50.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
+            "pano": "1201445326",
+            "date": "2025-10-01",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.894751,128.612786"
+      },
+      "roof_finish": "glass"
     },
     "vw/62": {
       "name": "v7 | 추가 건물 | 온실관리사 [vw/62]",
       "evidence": "inferred",
-      "observation": "온실 부속 관리사로 등록된 낮은 윤곽에 주변 시설의 밝은 조립식 외장을 근사했다.",
+      "observation": "남·북쪽 보도, 버스정류장 건너편과 2016년 겨울 영상에서 농장 끝의 낮은 부속동 윤곽은 보이나 관리사의 외장·창을 분리하기 어렵다. 버스정류장 시설과 흰 온실 피복은 관리사 외벽에 적용하지 않았다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201249656&pan=141.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864015.0&urlY=669176.0",
+        "https://map.kakao.com/?panoid=1201251605&pan=200.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864090.0&urlY=669218.0",
+        "https://map.kakao.com/?panoid=1201249663&pan=129.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=669153.0",
         "https://map.kakao.com/?panoid=1201251589&pan=180.3&tilt=3.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864057.0&urlY=669180.0",
         "https://map.kakao.com/?panoid=1201251562&pan=86.6&tilt=3.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863991.0&urlY=669105.0"
       ],
       "view_dates": {
         "1201251589": "2025-09-23",
-        "1201251562": "2025-09-23"
+        "1201251562": "2025-09-23",
+        "1053888041": "2016-01-22",
+        "1201251605": "2025-09-23",
+        "1201249663": "2025-09-23"
       },
       "bay_m": 3.2,
       "glass": "dark",
@@ -2508,7 +3453,32 @@
         }
       ],
       "replace_generic_windows": false,
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "retain",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201249656&pan=141.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864015.0&urlY=669176.0",
+            "pano": "1053888041",
+            "date": "2016-01-22",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201251605&pan=200.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864090.0&urlY=669218.0",
+            "pano": "1201251605",
+            "date": "2025-09-23",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201249663&pan=129.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=669153.0",
+            "pano": "1201249663",
+            "date": "2025-09-23",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.895450,128.612884"
+      }
     },
     "vw/8": {
       "name": "v7 | 추가 건물 | 북문수위실 [vw/8]",
@@ -2695,43 +3665,88 @@
     },
     "522514118": {
       "name": "청룡관 (Cheonglyong-Gwan)",
-      "evidence": "inferred",
-      "observation": "도로에서 수목과 코트 펜스가 청룡관 벽을 가린다. 높은 채광창과 무광 패널은 체육시설 용도에 맞춘 추정이다.",
+      "evidence": "ground_and_register",
+      "observation": "대운동장 쪽에서 내려가는 관람석과 대학의 대운동장 스탠드 전면 도색 기록, 대장 110번 운동장스탠드(청룡관)를 대조했다. 꺾이는 운동장 윤곽에 경기장을 향한 단차를 만들고 7.2m 높이를 반영했다. 단 수와 폭·도료 색은 근사다.",
       "sources": [
+        "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+        "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
+        "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=1&btin.appl_no=000000&btin.bbs_cde=1&btin.doc_no=1317811&menu_idx=67",
+        "https://map.kakao.com/?panoid=1201483020&pan=334.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862579.0&urlY=666795.0",
+        "https://map.kakao.com/?panoid=1201483473&pan=175.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862484.0&urlY=667276.0",
+        "https://map.kakao.com/?panoid=1201483040&pan=2.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862507.0&urlY=666810.0",
         "https://map.kakao.com/?panoid=1201483020&pan=330.7&tilt=7.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862581.0&urlY=666797.0",
         "https://map.kakao.com/?panoid=1201483465&pan=178.0&tilt=4.05&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862509.0&urlY=667278.0"
       ],
       "view_dates": {
         "1201483020": "2025-09-30",
-        "1201483465": "2025-09-30"
+        "1201483465": "2025-09-30",
+        "1027733594": "2013-01-30",
+        "1201483473": "2025-09-30",
+        "1201483040": "2025-09-30"
       },
       "bay_m": 4.7,
       "glass": "pale",
       "walls": [
         {
           "materials": [
-            "campus stone"
+            "Campus map geometry | Stand concrete"
           ],
           "surface": [
-            "panel",
+            "render",
             "concrete",
-            "clerestory"
+            "plain"
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "replace",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201483020&pan=334.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862579.0&urlY=666795.0",
+            "pano": "1027733594",
+            "date": "2013-01-30",
+            "timeline": true
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483473&pan=175.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862484.0&urlY=667276.0",
+            "pano": "1201483473",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483040&pan=2.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862507.0&urlY=666810.0",
+            "pano": "1201483040",
+            "date": "2025-09-30",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.887783,128.605911"
+      },
+      "replacement": "grandstand",
+      "registered_height_m": 7.2,
+      "storeys": 2,
+      "outline_reference": "OSM 522514118 대운동장 서쪽 관람석 윤곽",
+      "register_record": "110.운동장스탠드(청룡관), 1049122267"
     },
     "576358734": {
       "name": "이름 미등록 건물.005",
       "evidence": "inferred",
-      "observation": "체육관 옆 등록 윤곽에서 독립된 외벽을 판독하기 어려워 소형 시설동의 줄눈과 채광창을 근사했다.",
+      "observation": "제1체육관 서쪽 작은 윤곽을 교내 길과 대학로에서 비교했다. 가로수·높은 담과 상가가 겹쳐 별동 자체의 외벽을 식별할 수 없다. 길가 상점의 간판·색은 옮기지 않았다.",
       "sources": [
+        "https://map.kakao.com/?panoid=1201483612&pan=2.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862111.0&urlY=667243.0",
+        "https://map.kakao.com/?panoid=1201483604&pan=4.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862101.0&urlY=667235.0",
+        "https://map.kakao.com/?panoid=1201250809&pan=159.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862061.0&urlY=667472.0",
         "https://map.kakao.com/?panoid=1201250780&pan=109.1&tilt=1.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=861988.0&urlY=667404.0",
         "https://map.kakao.com/?panoid=1017860571&pan=347.1&tilt=2.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862157.0&urlY=667278.0"
       ],
       "view_dates": {
         "1201250780": "2025-09-23",
-        "1017860571": "2011-06-02"
+        "1017860571": "2011-06-02",
+        "1201483612": "2025-09-30",
+        "1201483604": "2025-09-30",
+        "1201250809": "2025-09-23"
       },
       "bay_m": 4.0,
       "glass": "dark",
@@ -2747,7 +3762,32 @@
           ]
         }
       ],
-      "replace_generic_windows": true
+      "replace_generic_windows": true,
+      "recheck": {
+        "previous_evidence": "inferred",
+        "action": "retain",
+        "photos": [
+          {
+            "url": "https://map.kakao.com/?panoid=1201483612&pan=2.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862111.0&urlY=667243.0",
+            "pano": "1201483612",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201483604&pan=4.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862101.0&urlY=667235.0",
+            "pano": "1201483604",
+            "date": "2025-09-30",
+            "timeline": false
+          },
+          {
+            "url": "https://map.kakao.com/?panoid=1201250809&pan=159.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862061.0&urlY=667472.0",
+            "pano": "1201250809",
+            "date": "2025-09-23",
+            "timeline": false
+          }
+        ],
+        "map": "https://map.kakao.com/link/map/35.889235,128.604194"
+      }
     },
     "972016220": {
       "name": "이름 미등록 건물.009",
@@ -2781,8 +3821,9 @@
     "vw/114": {
       "name": "v7 | 추가 건물 | 학군단창고 [vw/114]",
       "evidence": "partial_view",
-      "observation": "주차장 끝의 낮은 회색 창고 벽과 어두운 이음을 참고했다. 가린 끝면은 근사했다.",
+      "observation": "기존 지상 기록에 보이는 낮은 무채색 부분 이외에 별동 외장을 구별할 새 사진 근거를 확인하지 못했다. 주변 본관 자료로 별동의 외장을 변경하지 않았다.",
       "sources": [
+        "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
         "https://map.kakao.com/?panoid=1201483077&pan=156.0&tilt=1.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862384.0&urlY=666772.0",
         "https://map.kakao.com/?panoid=1201483121&pan=314.5&tilt=1.55&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862466.0&urlY=666663.0"
       ],
@@ -2804,7 +3845,12 @@
           ]
         }
       ],
-      "storeys": 1
+      "storeys": 1,
+      "recheck": {
+        "previous_evidence": "partial_view",
+        "action": "retain",
+        "photos": []
+      }
     }
   }
 }

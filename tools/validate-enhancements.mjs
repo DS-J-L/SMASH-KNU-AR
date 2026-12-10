@@ -70,9 +70,16 @@ if(mapGeometry){
   const {buildings}=await read('assets/reference/campus-street-facades.json');
   const cores=new Map(campusModel.nodes.filter(node=>node.extras?.osm_way || String(node.extras?.source_id).startsWith('vw/'))
     .map(node=>[String(node.extras.osm_way ?? node.extras.source_id),node]));
-  assert.equal(cores.size,123);
+  const shown = catalog.campus_focus.flatMap(zone => zone.building_ids);
+  const former = new Set(catalog.campus_focus.flatMap(zone => zone.former_building_ids ?? []));
+  assert.deepEqual(new Set(cores.keys()), new Set(shown));
+  assert.equal(new Set([...shown, ...former]).size, 123);
+  assert.deepEqual(former, new Set(Object.keys(buildings).filter(key =>
+    ['demolished','not_visible_on_site'].includes(buildings[key].site_status))));
+  for (const key of former) assert(!cores.has(key), key);
   assert.equal(Object.keys(buildings).length,87);
   for(const [key,row] of Object.entries(buildings)){
+    if (former.has(key)) continue;
     const node=cores.get(key);
     assert.equal(node?.extras.street_facade_evidence,row.evidence,key);
     const walls=campusModel.meshes[node.mesh].primitives.filter(primitive=>campusModel.materials[primitive.material].name.startsWith('Street_'));
