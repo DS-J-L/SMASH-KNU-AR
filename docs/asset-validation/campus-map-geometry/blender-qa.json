@@ -1,0 +1,190 @@
+{
+  "verified_cores": 123,
+  "new_geometry_profile": "print",
+  "new_geometry_checks": {
+    "vw/18": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 4-1 [vw/18] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.6744 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/21": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 5-1 [vw/21] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.6535 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/52": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 5-2 [vw/52] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.6618 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/79": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 4-2 [vw/79] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.6831 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/130": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 3-1 [vw/130] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.7335 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/147": {
+      "objects": [
+        "Map facade | v7 | 추가 건물 | 사범대학 [vw/147] | 8 storeys"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-2.1121 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/163": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 3-2 [vw/163] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.7278 (not resting on ground plane z=0)"
+      ]
+    },
+    "vw/166": {
+      "objects": [
+        "Map roof | v7 | 추가 건물 | 온실 4-3 [vw/166] | barrel canopy"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.6915 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931857": {
+      "objects": [
+        "Map roof | 인문대학 | penthouse 1",
+        "Map roof | 인문대학 | vent_bank 2",
+        "Map roof | 인문대학 | vent_bank 3"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-2.1093 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931920": {
+      "objects": [
+        "Map roof | 제1과학관 | service 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-8.5902 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931913": {
+      "objects": [
+        "Map roof | IT융합산업빌딩 | service 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-10.9236 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931922": {
+      "objects": [
+        "Map roof | 자연과학대학 | penthouse 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-9.3046 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931897": {
+      "objects": [],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-6.9492 (not resting on ground plane z=0)"
+      ]
+    },
+    "1107268251": {
+      "objects": [
+        "Map facade | 간호대학 | 6 storeys"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-12.6571 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931877": {
+      "objects": [
+        "Map roof | 공대 7호관 | vent_bank 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-3.8458 (not resting on ground plane z=0)"
+      ]
+    },
+    "469843173": {
+      "objects": [
+        "Map roof | 교수아파트 | service 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-8.7703 (not resting on ground plane z=0)"
+      ]
+    },
+    "524172305": {
+      "objects": [
+        "Map facade | 농업생명과학관 | 8 storeys"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-15.4874 (not resting on ground plane z=0)"
+      ]
+    },
+    "1026072764": {
+      "objects": [
+        "Map roof | 융합교육정보관 | solar 1",
+        "Map roof | 융합교육정보관 | solar 1 | cells",
+        "Map roof | 융합교육정보관 | solar 2",
+        "Map roof | 융합교육정보관 | solar 2 | cells"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-2.197 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931854": {
+      "objects": [
+        "Map roof | 이름 미등록 건물 | service 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.1085 (not resting on ground plane z=0)"
+      ]
+    },
+    "468931896": {
+      "objects": [
+        "Map roof | 이름 미등록 건물.002 | service 1"
+      ],
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-4.8197 (not resting on ground plane z=0)"
+      ]
+    }
+  },
+  "max_core_bounds_error_m": 0
+}

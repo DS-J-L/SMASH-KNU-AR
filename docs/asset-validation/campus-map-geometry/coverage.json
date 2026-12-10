@@ -1,0 +1,3651 @@
+{
+  "baseline": "knu-campus-v71-123-group2-r1.blend",
+  "campus_map": "https://en.knu.ac.kr/intro/map04.htm",
+  "aerial_source": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "building_count": 123,
+  "current_display_count": 120,
+  "osm_count": 94,
+  "register_height_groups_updated": 16,
+  "ground_facade_groups_updated": 14,
+  "first_pass_buildings_changed": 36,
+  "street_facade_buildings_changed": 87,
+  "total_buildings_changed": 123,
+  "roof_groups_changed": 16,
+  "buildings": [
+    {
+      "id": "468931917",
+      "building": "농대1호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.17,
+      "existing_structure_range_m": [
+        -5.584,
+        18.084
+      ],
+      "documented_height_m": 22.35,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "201 표기가 보이는 날개의 밝은 외장과 회색 가로창을 반영하고 기존 적벽돌 날개는 독립 마감으로 유지했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6726&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201484110&pan=351.9&tilt=7.05&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863331.0&urlY=667655.0",
+          "https://map.kakao.com/?panoid=1201484236&pan=254.0&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863441.0&urlY=667935.0"
+        ],
+        "body_faces": 42,
+        "detail_faces": 1160
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931918",
+      "building": "농대 3호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.95,
+      "existing_structure_range_m": [
+        -6.138,
+        9.054
+      ],
+      "documented_height_m": 22.3,
+      "previous_top_above_grade_m": 14.079,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931919",
+      "building": "농대2호관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.25,
+      "existing_structure_range_m": [
+        -5.674,
+        11.184
+      ],
+      "documented_height_m": 16.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "수목 뒤 연속되는 밝은 창 사이 벽과 기존 사이버투어에서 확인한 갈색 세로대를 구분했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano17107",
+          "https://map.kakao.com/?panoid=1201251106&pan=149.8&tilt=3.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862897.0&urlY=668021.0",
+          "https://map.kakao.com/?panoid=1201483977&pan=50.4&tilt=4.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862877.0&urlY=667788.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 132
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931920",
+      "building": "제1과학관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.01,
+      "existing_structure_range_m": [
+        -8.59,
+        14.333
+      ],
+      "documented_height_m": 20.34,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 제1과학관 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931921",
+      "building": "복현회관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.05,
+      "existing_structure_range_m": [
+        -7.234,
+        8.397
+      ],
+      "documented_height_m": 14.55,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "수목 위로 보이는 밝은 장대석 계열과 기존 정면의 매입 유리 벽을 따랐다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11412",
+          "https://map.kakao.com/?panoid=1201251048&pan=169.3&tilt=5.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862728.0&urlY=667914.0",
+          "https://map.kakao.com/?panoid=1201251017&pan=115.2&tilt=5.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862643.0&urlY=667861.0"
+        ],
+        "body_faces": 37,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931922",
+      "building": "자연과학대학",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.95,
+      "existing_structure_range_m": [
+        -9.305,
+        14.533
+      ],
+      "documented_height_m": 21.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 자연과학대학 | penthouse 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931923",
+      "building": "제2과학관",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.59,
+      "existing_structure_range_m": [
+        -10.163,
+        6.633
+      ],
+      "documented_height_m": 18.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "흰 프레임 사이의 어두운 가로창, 기존 정면의 적갈색 채움판을 분리했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6285&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201483919&pan=235.9&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862757.0&urlY=667606.0",
+          "https://map.kakao.com/?panoid=1201483706&pan=88.5&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862470.0&urlY=667532.0"
+        ],
+        "body_faces": 36,
+        "detail_faces": 1128
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "473684404",
+      "building": "경북대 출판부",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.39,
+      "existing_structure_range_m": [
+        -5.894,
+        8.613
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "출판동 사진의 짙은 갈색 벽돌과 길게 파인 수평 창을 반영했다. 가까운 로드뷰는 수목에 가린다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=17011&pageUnit=60",
+          "https://map.kakao.com/?panoid=1027737474&pan=272.7&tilt=4.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863133.0&urlY=667694.0",
+          "https://map.kakao.com/?panoid=1201483991&pan=117.5&tilt=6.15&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862927.0&urlY=667782.0"
+        ],
+        "body_faces": 28,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "473684409",
+      "building": "어린이집",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.28,
+      "existing_structure_range_m": [
+        -6.076,
+        6.722
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "수목 사이 밝은 바탕과 기존 정면의 적색·연두색 포인트를 살렸다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11412",
+          "https://map.kakao.com/?panoid=1201251084&pan=171.6&tilt=7.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862833.0&urlY=667981.0",
+          "https://map.kakao.com/?panoid=1201251040&pan=97.5&tilt=4.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862707.0&urlY=667901.0"
+        ],
+        "body_faces": 24,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "473687810",
+      "building": "사과센터",
+      "district": "agri-science",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.37,
+      "existing_structure_range_m": [
+        -5.402,
+        7.633
+      ],
+      "documented_height_m": 8.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "penthouse: occupied or unsupported roof"
+      ],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "안뜰의 사과연구센터 화성홀 표지로 본동을 식별했다. 붉은 벽돌, 밝은 창틀과 인방, 어두운 쌍창을 반영했다. 인접한 흰 벽은 농업생명과학대학 1호관 표지가 있는 별개 건물이다. 본동 높이는 3층 대장값을 따르고 가려진 면의 창 간격은 근사했다.",
+        "sources": [
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201484187&pan=302.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863405.0&urlY=667764.0",
+          "https://map.kakao.com/?panoid=1027737491&pan=77.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863166.0&urlY=667816.0",
+          "https://map.kakao.com/?panoid=1027737508&pan=134.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
+          "https://map.kakao.com/?panoid=1201484209&pan=279.5&tilt=2.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863425.0&urlY=667837.0",
+          "https://map.kakao.com/?panoid=1027737495&pan=91.9&tilt=3.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/10",
+      "building": "v7 | 추가 건물 | 암석창고 [vw/10]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.21,
+      "existing_structure_range_m": [
+        -8.264,
+        -2.213
+      ],
+      "documented_height_m": 5.0,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "주차장 양방향에서 짧은 단층동의 밝은 회백색 샌드위치패널, 세로 이음과 길게 묶인 어두운 창을 확인했다. 대장 115.암석창고의 패널 구조와도 일치한다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201483748&pan=27.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862551.0&urlY=667643.0",
+          "https://map.kakao.com/?panoid=1201483788&pan=84.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862515.0&urlY=667713.0",
+          "https://map.kakao.com/?panoid=1201483754&pan=39.3&tilt=2.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862548.0&urlY=667668.0",
+          "https://map.kakao.com/?panoid=1201250993&pan=174.1&tilt=1.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862579.0&urlY=667821.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/111",
+      "building": "v7 | 추가 건물 | 사과포장개발실 [vw/111]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.15,
+      "existing_structure_range_m": [
+        -5.426,
+        -1.15
+      ],
+      "documented_height_m": 7.15,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "height_only",
+      "street_facade_review": {
+        "evidence": "register",
+        "observation": "농대2·3호관 사이 여름·겨울 사진에서 개발실 단독 외벽은 가려진다. 대장 55번의 342.3㎡와 모델 326㎡를 대조해 단층 7.15m를 반영했다. 패널 색과 개구부는 추정으로 남긴다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201251113&pan=118.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862914.0&urlY=668021.0",
+          "https://map.kakao.com/?panoid=1027737498&pan=303.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863177.0&urlY=667864.0",
+          "https://map.kakao.com/?panoid=1027737508&pan=280.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
+          "https://map.kakao.com/?panoid=1201251134&pan=161.1&tilt=2.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862982.0&urlY=668075.0",
+          "https://map.kakao.com/?panoid=1201251106&pan=114.7&tilt=1.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862897.0&urlY=668021.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/113",
+      "building": "v7 | 추가 건물 | 농대사과센터 [vw/113]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.73,
+      "existing_structure_range_m": [
+        -4.897,
+        -0.73
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "안뜰 지상사진에는 본동과 이어진 낮은 붉은 벽돌 면이 보인다. 지도상 남서쪽의 작은 윤곽과 맞닿는 방향에만 벽돌을 적용했다. 별동의 경계와 독립 출입구는 사진에서 분명하지 않다. 63㎡ 별동의 높이와 반대쪽 외장은 기존 근사값이다.",
+        "sources": [
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxfKR6gE&heading=290&pitch=3&fov=83",
+          "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqxaq4vwE&heading=65&pitch=3&fov=83",
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1027737495&pan=108.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0",
+          "https://map.kakao.com/?panoid=1201484081&pan=7.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863233.0&urlY=667678.0",
+          "https://map.kakao.com/?panoid=1201484096&pan=347.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863282.0&urlY=667666.0",
+          "https://map.kakao.com/?panoid=1201484195&pan=281.4&tilt=0.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863412.0&urlY=667788.0",
+          "https://map.kakao.com/?panoid=1027737491&pan=97.0&tilt=1.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863166.0&urlY=667816.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/165",
+      "building": "v7 | 추가 건물 | 동위원소저장고 [vw/165]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -6.19,
+      "existing_structure_range_m": [
+        -7.136,
+        -2.19
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "retain",
+      "street_facade_review": {
+        "evidence": "inferred",
+        "observation": "대학 시설 기록 및 건축물대장의 철근콘크리트 구조와 슬래브를 확인했다. 이 기록은 외장 도료를 특정하지 않아 기존 무광 외벽의 색은 추정으로 남긴다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
+          "https://map.kakao.com/?panoid=1201483945&pan=156.5&tilt=1.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862799.0&urlY=667696.0",
+          "https://map.kakao.com/?panoid=1201483926&pan=92.4&tilt=1.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862763.0&urlY=667630.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/22",
+      "building": "v7 | 추가 건물 | 농산물가공동 [vw/22]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.12,
+      "existing_structure_range_m": [
+        -5.774,
+        -1.123
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "2013년 작업 통로에서 보이는 적갈색 벽과 밝은 수직 구조대, 상부 채광창을 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1027737508&pan=266.0&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863195.0&urlY=667933.0",
+          "https://map.kakao.com/?panoid=1027737495&pan=352.5&tilt=3.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863172.0&urlY=667840.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/33",
+      "building": "v7 | 추가 건물 | 옥수수저장창고 [vw/33]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.01,
+      "existing_structure_range_m": [
+        -5.279,
+        -1.015
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "retain",
+      "street_facade_review": {
+        "evidence": "inferred",
+        "observation": "도로 양방향·교내 통로에서 어린이집 외벽과 조경이 겹친다. 현재 일반지도에서도 작은 창고를 따로 식별할 수 없어 인접 건물의 벽돌과 원색 장식을 적용하지 않았다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201251113&pan=209.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862918.0&urlY=668034.0",
+          "https://map.kakao.com/?panoid=1201251091&pan=156.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862855.0&urlY=667994.0",
+          "https://map.kakao.com/?panoid=1201483970&pan=6.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862854.0&urlY=667778.0",
+          "https://map.kakao.com/?panoid=1201251106&pan=198.4&tilt=2.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862897.0&urlY=668021.0",
+          "https://map.kakao.com/?panoid=1201251070&pan=100.9&tilt=2.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862791.0&urlY=667954.0"
+        ],
+        "body_faces": 10,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/95",
+      "building": "v7 | 추가 건물 | 교양과정동 [vw/95]",
+      "district": "agri-science",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -5.84,
+      "existing_structure_range_m": [
+        -6.666,
+        8.161
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": false,
+      "review_action": "omit_site",
+      "street_facade_review": {
+        "evidence": "site_change",
+        "observation": "같은 부지의 2010·2013년 영상에는 흰색 다층동이 보인다. 2025년 9·10월 서로 다른 세 방향에서 수목·잔디·노출된 흙이 보이고 다층 건물은 사라졌다. 현행 화면에서는 제외하고 지도에 남은 역사 윤곽과 ID를 기록했다. 철거일은 확인되지 않았다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1027737442&pan=50.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863081.0&urlY=667460.0",
+          "https://map.kakao.com/?panoid=19608620&pan=325.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863265.0&urlY=667491.0",
+          "https://map.kakao.com/?panoid=1201445561&pan=242.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863353.0&urlY=667593.0",
+          "https://map.kakao.com/?panoid=1201484067&pan=176.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863185.0&urlY=667690.0",
+          "https://map.kakao.com/?panoid=1201445564&pan=278.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863340.0&urlY=667519.0",
+          "https://map.kakao.com/?panoid=1201445562&pan=256.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863350.0&urlY=667568.0",
+          "https://map.kakao.com/?panoid=1201484074&pan=181.3&tilt=3.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863209.0&urlY=667684.0"
+        ],
+        "site_status": "not_visible_on_site",
+        "body_faces": 0,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "1300033666",
+      "building": "보람관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.8,
+      "existing_structure_range_m": [
+        -6.663,
+        26.695
+      ],
+      "documented_height_m": 30.39,
+      "previous_top_above_grade_m": 31.57,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "service: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm10_1.jpg"
+        ],
+        "observation": "안뜰 면에 붉은 조적과 차분한 회색 패널이 번갈아 보임.",
+        "faces": 45
+      }
+    },
+    {
+      "id": "1470108675",
+      "building": "봉사관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -4.972,
+        13.354
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "붉은 벽돌과 층간 수평선, 현관을 둘러싼 청록 유리를 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482846&pan=120.1&tilt=5.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863300.0&urlY=666782.0",
+          "https://map.kakao.com/?panoid=1201482813&pan=169.6&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863426.0&urlY=666781.0"
+        ],
+        "body_faces": 24,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931880",
+      "building": "진리관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.9,
+      "existing_structure_range_m": [
+        -5.357,
+        12.597
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "기숙사 단부의 주황빛 벽돌과 밝은 줄띠, 계단의 청록색 유리를 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445601&pan=21.0&tilt=5.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863227.0&urlY=666608.0",
+          "https://map.kakao.com/?panoid=1201482819&pan=240.5&tilt=6.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863400.0&urlY=666781.0"
+        ],
+        "body_faces": 30,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931890",
+      "building": "화목관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.5,
+      "existing_structure_range_m": [
+        -4.302,
+        14.0
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "갈색 벽돌의 작은 창 사이로 밝은 가로띠가 이어지는 외벽을 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482772&pan=171.3&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863576.0&urlY=666780.0",
+          "https://map.kakao.com/?panoid=1201482727&pan=242.8&tilt=4.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863752.0&urlY=666778.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "469843173",
+      "building": "교수아파트",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.34,
+      "existing_structure_range_m": [
+        -8.77,
+        20.664
+      ],
+      "documented_height_m": 23.61,
+      "previous_top_above_grade_m": 28.75,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 교수아파트 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021464",
+      "building": "면학관",
+      "district": "dormitories",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.35,
+      "existing_structure_range_m": [
+        -4.077,
+        3.649
+      ],
+      "documented_height_m": 8.43,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "생활관 연혁의 G동과 지도의 면학관을 맞췄다. 주차장 쪽 지상 사진에서 크림색 벽·분홍빛 층간 띠·짙은 분할창이 보인다. 대장 15번의 2층 8.43m를 적용했다. 남쪽 울타리의 원색 칠은 건물에서 제외했다.",
+        "sources": [
+          "https://dorm.knu.ac.kr/about/history.php",
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1027734006&pan=212.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863810.0&urlY=666629.0",
+          "https://map.kakao.com/?panoid=1201482000&pan=294.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863859.0&urlY=666543.0",
+          "https://map.kakao.com/?panoid=1201481950&pan=74.2&tilt=3.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863659.0&urlY=666551.0",
+          "https://map.kakao.com/?panoid=1027733995&pan=242.3&tilt=3.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863859.0&urlY=666629.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/145",
+      "building": "나래관",
+      "district": "dormitories",
+      "footprint_source": "카카오 일반지도 나래관 외곽선, 도식에서 근사",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.72,
+      "existing_structure_range_m": [
+        -7.767,
+        7.278
+      ],
+      "documented_height_m": 31.37,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "replace",
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "옛 성실관 부지의 공사 가림막과 공식 개관 후 전경, 일반지도의 나래관 외곽을 대조했다. 직교하는 두 날개, 적갈색 벽돌·크림색 벽판·유리 계단대, 밝은 저층부를 반영했다. 9층 31.37m는 대장값이고 외벽 띠의 폭은 사진 비례다.",
+        "sources": [
+          "https://dorm.knu.ac.kr/dorm/dorm_12.php",
+          "https://dorm.knu.ac.kr/about/history.php",
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201480913&pan=4.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863126.0&urlY=666346.0",
+          "https://map.kakao.com/?panoid=1201445605&pan=222.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666508.0",
+          "https://map.kakao.com/?panoid=1201480945&pan=70.4&tilt=6.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863024.0&urlY=666410.0",
+          "https://map.kakao.com/?panoid=1201480906&pan=360.0&tilt=5.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863145.0&urlY=666330.0"
+        ],
+        "body_faces": 70,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/162",
+      "building": "v7 | 추가 건물 | 기숙사C동 [vw/162]",
+      "district": "dormitories",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.65,
+      "existing_structure_range_m": [
+        -4.578,
+        10.348
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": false,
+      "review_action": "omit_site",
+      "street_facade_review": {
+        "evidence": "site_change",
+        "observation": "연혁상 협동관(C동)은 2021년 철거되었다. 2010년 벽돌 단부 사진은 옛 건물이다. 2025년 남쪽에서는 녹지 울타리가 보인다. 일반지도에는 이름 없는 윤곽이 남아 현행 건물로 표시할 근거가 부족하다.",
+        "sources": [
+          "https://dorm.knu.ac.kr/about/history.php",
+          "https://dorm.knu.ac.kr/dorm/dorm_10.php",
+          "https://map.kakao.com/?panoid=1201481932&pan=6.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863582.0&urlY=666555.0",
+          "https://map.kakao.com/?panoid=19608643&pan=136.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863484.0&urlY=666714.0",
+          "https://map.kakao.com/?panoid=19608647&pan=76.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863482.0&urlY=666613.0",
+          "https://map.kakao.com/?panoid=1027734019&pan=274.2&tilt=7.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863738.0&urlY=666628.0",
+          "https://map.kakao.com/?panoid=1201481937&pan=358.0&tilt=6.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863608.0&urlY=666554.0"
+        ],
+        "site_status": "demolished",
+        "body_faces": 0,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/73",
+      "building": "v7 | 추가 건물 | 기숙사B동 [vw/73]",
+      "district": "dormitories",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.46,
+      "existing_structure_range_m": [
+        -5.503,
+        9.543
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": false,
+      "review_action": "omit_site",
+      "street_facade_review": {
+        "evidence": "site_change",
+        "observation": "대학 연혁과 신축 기록상 긍지관(B동)은 2021년 철거되었다. 2010년 주차장과 2025년 포장 광장·신축 생활관을 비교했다. 같은 블록의 보람관은 이미 별도 ID로 표시된다.",
+        "sources": [
+          "https://dorm.knu.ac.kr/about/history.php",
+          "https://dorm.knu.ac.kr/dorm/dorm_10.php",
+          "https://map.kakao.com/?panoid=1201445603&pan=53.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666558.0",
+          "https://map.kakao.com/?panoid=1201481902&pan=323.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863457.0&urlY=666557.0",
+          "https://map.kakao.com/?panoid=19608645&pan=246.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863483.0&urlY=666664.0",
+          "https://map.kakao.com/?panoid=1201481897&pan=340.8&tilt=6.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863441.0&urlY=666540.0",
+          "https://map.kakao.com/?panoid=1201445600&pan=89.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863228.0&urlY=666633.0"
+        ],
+        "site_status": "demolished",
+        "body_faces": 0,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "1408182451",
+      "building": "미래창직관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.42,
+      "existing_structure_range_m": [
+        -4.182,
+        23.68
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "새 건물 사진 기록과 접근로의 밝은 외장, 출입부의 따뜻한 금속 계열 표면을 참고했다.",
+        "sources": [
+          "https://cdn.shinailbo.co.kr/news/photo/202404/1864558_1002035_1011.jpg",
+          "https://map.kakao.com/?panoid=1201445751&pan=253.6&tilt=7.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863711.0&urlY=667005.0",
+          "https://map.kakao.com/?panoid=1201445625&pan=352.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863603.0&urlY=666900.0"
+        ],
+        "body_faces": 45,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931867",
+      "building": "공대 12호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.15,
+      "existing_structure_range_m": [
+        -8.957,
+        15.658
+      ],
+      "documented_height_m": 21.9,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "공대12호관 사진에서 적색 채움벽을 끊는 흰 구조 격자와 긴 창을 확인했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=5205&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445666&pan=257.5&tilt=7.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863581.0&urlY=667223.0",
+          "https://map.kakao.com/?panoid=1201445579&pan=89.6&tilt=4.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863263.0&urlY=667154.0"
+        ],
+        "body_faces": 88,
+        "detail_faces": 188
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931869",
+      "building": "공대 2호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.0,
+      "existing_structure_range_m": [
+        -10.182,
+        8.616
+      ],
+      "documented_height_m": 15.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "밝은 줄눈 타일의 수직 벽기둥과 창 아래 붉은 벽돌 및 단부를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=15804&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445582&pan=259.3&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863248.0&urlY=667080.0",
+          "https://map.kakao.com/?panoid=1201445646&pan=177.9&tilt=4.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863090.0&urlY=667182.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931871",
+      "building": "공대 1호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.21,
+      "existing_structure_range_m": [
+        -8.671,
+        11.346
+      ],
+      "documented_height_m": 17.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "밝은 벽면 위에 수평 창 띠가 이어지는 공대1호관 정면을 따랐다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=8331&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445588&pan=267.9&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863231.0&urlY=666931.0",
+          "https://map.kakao.com/?panoid=1201482882&pan=356.5&tilt=3.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863150.0&urlY=666784.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931872",
+      "building": "공대 3호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.31,
+      "existing_structure_range_m": [
+        -5.06,
+        15.406
+      ],
+      "documented_height_m": 19.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "밝은 패널 사이의 가로창과 푸른 현관 유리를 구분했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6532&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445587&pan=90.9&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863233.0&urlY=666956.0",
+          "https://map.kakao.com/?panoid=1201445778&pan=270.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863491.0&urlY=666962.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931877",
+      "building": "공대 7호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.58,
+      "existing_structure_range_m": [
+        -3.846,
+        13.628
+      ],
+      "documented_height_m": 17.3,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 공대 7호관 | vent_bank 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/photoImageView/preview/50400.do"
+        ],
+        "observation": "연한 바탕과 수평 띠, 사진에 보이는 한쪽 끝의 황갈색 입면 대비.",
+        "faces": 10
+      }
+    },
+    {
+      "id": "468931878",
+      "building": "공대 6호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -5.077,
+        18.925
+      ],
+      "documented_height_m": 23.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "밝은 크림색 바탕과 창 사이 벽, 주변 적색 외장과의 차이를 살렸다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=7399&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445592&pan=87.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863231.0&urlY=666832.0",
+          "https://map.kakao.com/?panoid=1201482826&pan=355.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863376.0&urlY=666781.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931879",
+      "building": "공대 9호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.3,
+      "existing_structure_range_m": [
+        -7.88,
+        14.375
+      ],
+      "documented_height_m": 19.76,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "분홍빛 단부와 옅은 타일에 반복되는 네모 창을 분리했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=15806&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201482858&pan=254.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863250.0&urlY=666783.0",
+          "https://map.kakao.com/?panoid=1027733384&pan=355.7&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863113.0&urlY=666685.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931882",
+      "building": "화학관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -5.48,
+      "existing_structure_range_m": [
+        -7.934,
+        11.376
+      ],
+      "documented_height_m": 16.95,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "짙은 갈색 벽돌과 계단부 세로창 사이의 밝은 기둥 띠를 살렸다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445600&pan=264.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863228.0&urlY=666633.0",
+          "https://map.kakao.com/?panoid=1201445604&pan=310.9&tilt=7.15&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863226.0&urlY=666533.0"
+        ],
+        "body_faces": 59,
+        "detail_faces": 594
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931886",
+      "building": "한국기초과학지원연구원",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.97,
+      "existing_structure_range_m": [
+        -11.241,
+        4.032
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "붉은 벽돌 끝면의 개별 창과 낮은 돌출 인방을 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201483183&pan=79.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862695.0&urlY=666684.0",
+          "https://map.kakao.com/?panoid=1201482960&pan=166.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862826.0&urlY=666787.0"
+        ],
+        "body_faces": 40,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931888",
+      "building": "PP구조실습실",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.34,
+      "existing_structure_range_m": [
+        -12.227,
+        5.664
+      ],
+      "documented_height_m": 20.3,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "공대 안쪽 2013·2025년 같은 자리에서 403 표기의 실습동을 확인했다. 흰 가로보와 기둥 사이 적갈색 벽돌, 상층 쌍창 위의 박공형 테두리와 저층 작업동의 밝은 외장, 건축물대장에 기재된 P/P·공대구조실습실의 4층 20.3m를 반영했다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201483290&pan=116.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862836.0&urlY=667016.0",
+          "https://map.kakao.com/?panoid=1201483249&pan=24.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862870.0&urlY=666842.0",
+          "https://map.kakao.com/?panoid=1201482912&pan=332.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
+          "https://map.kakao.com/?panoid=1201483273&pan=85.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862854.0&urlY=666941.0",
+          "https://map.kakao.com/?panoid=1017859934&pan=267.4&tilt=3.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863079.0&urlY=666977.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931889",
+      "building": "연구실 안전관리센터",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.24,
+      "existing_structure_range_m": [
+        -9.018,
+        3.761
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "사이버투어의 안전관리센터 정면 기록을 유지하고 옆면의 황갈색 패널을 이어 붙였다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/indexdata/_4_02_11450/mobile/0.jpg",
+          "https://map.kakao.com/?panoid=1201483243&pan=90.1&tilt=2.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862875.0&urlY=666818.0",
+          "https://map.kakao.com/?panoid=1201482912&pan=297.6&tilt=2.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0"
+        ],
+        "body_faces": 10,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931892",
+      "building": "공대 8호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.65,
+      "existing_structure_range_m": [
+        -3.858,
+        14.407
+      ],
+      "documented_height_m": 18.15,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "service: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "동쪽 붉은 벽돌 덩어리와 다른 면의 밝은 띠, 작은 유리창의 대비를 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482712&pan=177.5&tilt=5.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863800.0&urlY=666778.0",
+          "https://map.kakao.com/?panoid=1201482667&pan=261.5&tilt=7.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863957.0&urlY=666709.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 40
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021470",
+      "building": "공대2A호관",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.69,
+      "existing_structure_range_m": [
+        -13.489,
+        -9.031
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "skylight: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "기존 사이버투어에서 판독한 현관 옅은 석재와 계단 옆면의 줄눈을 반영했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11449",
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11249",
+          "https://map.kakao.com/?panoid=1201483279&pan=25.2&tilt=7.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862850.0&urlY=666965.0",
+          "https://map.kakao.com/?panoid=1201445643&pan=224.5&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863018.0&urlY=667163.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "577759119",
+      "building": "이름 미등록 건물.006",
+      "district": "engineering-chemistry",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.31,
+      "existing_structure_range_m": [
+        -11.738,
+        0.694
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "두 대각선에서 코트 사이 독립동의 황갈색 조적, 짧고 어두운 창, 네 방향으로 낮아지는 갈색 지붕을 확인했다. OSM 화장실 태그와 지도 외곽을 맞췄다. 처마·용마루 높이는 사진 비례다.",
+        "sources": [
+          "https://www.openstreetmap.org/way/577759119",
+          "https://map.kakao.com/?panoid=1201445647&pan=11.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863115.0&urlY=667188.0",
+          "https://map.kakao.com/?panoid=1201445649&pan=335.9&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863163.0&urlY=667201.0",
+          "https://map.kakao.com/?panoid=1201445648&pan=350.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863139.0&urlY=667195.0",
+          "https://map.kakao.com/?panoid=1201445646&pan=29.4&tilt=2.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863090.0&urlY=667182.0",
+          "https://map.kakao.com/?panoid=1201445651&pan=299.9&tilt=2.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863212.0&urlY=667213.0"
+        ],
+        "body_faces": 10,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | court-side hipped roof"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/1",
+      "building": "v7 | 추가 건물 | 환경과학연구소창고 [vw/1]",
+      "district": "engineering-chemistry",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.41,
+      "existing_structure_range_m": [
+        -9.284,
+        -4.414
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "도로와 주차장에서 연구실안전관리센터 옆 낮은 부속 외벽의 적갈색 벽돌과 붉은 상부 띠가 반복된다. 두 동의 접합 경계가 불분명해 이 방향의 재질만 교체했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201483255&pan=95.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862860.0&urlY=666872.0",
+          "https://map.kakao.com/?panoid=1201482912&pan=312.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863026.0&urlY=666784.0",
+          "https://map.kakao.com/?panoid=1201483243&pan=58.2&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862875.0&urlY=666818.0",
+          "https://map.kakao.com/?panoid=1201483267&pan=125.0&tilt=1.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862857.0&urlY=666916.0",
+          "https://map.kakao.com/?panoid=1201483249&pan=80.7&tilt=2.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862870.0&urlY=666842.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/105",
+      "building": "v7 | 추가 건물 | 테니스장대기실 [vw/105]",
+      "district": "engineering-chemistry",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.24,
+      "existing_structure_range_m": [
+        -10.676,
+        -6.239
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "코트 모서리에서 동별 윤곽과 두 방향을 맞췄다. 등록 윤곽 쪽은 황갈색 가로 벽돌과 밝은 테두리의 낮고 긴 창이다. 바로 옆 붉은 지붕은 다른 동이다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445572&pan=51.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863289.0&urlY=667326.0",
+          "https://map.kakao.com/?panoid=1201445569&pan=120.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863302.0&urlY=667400.0",
+          "https://map.kakao.com/?panoid=1201445573&pan=39.4&tilt=1.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863285.0&urlY=667302.0",
+          "https://map.kakao.com/?panoid=1201445567&pan=164.6&tilt=1.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863316.0&urlY=667448.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931873",
+      "building": "IT 3호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.34,
+      "existing_structure_range_m": [
+        -8.706,
+        16.659
+      ],
+      "documented_height_m": 31.46,
+      "previous_top_above_grade_m": 21.559,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931874",
+      "building": "IT 4호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.95,
+      "existing_structure_range_m": [
+        -6.984,
+        13.549
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "베이지 판재 위 녹청색 유리와 기존 짙은 계단실을 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445667&pan=173.4&tilt=4.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863605.0&urlY=667219.0",
+          "https://map.kakao.com/?panoid=1201445758&pan=63.5&tilt=6.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863536.0&urlY=667007.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931876",
+      "building": "IT 2호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.37,
+      "existing_structure_range_m": [
+        -4.215,
+        8.701
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "따뜻한 황토빛 계단실의 줄눈을 추가했다. 기존 입면의 유리와 창띠는 별도 재질이다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482705&pan=357.9&tilt=7.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863826.0&urlY=666777.0",
+          "https://map.kakao.com/?panoid=1201445627&pan=88.5&tilt=4.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863643.0&urlY=666899.0"
+        ],
+        "body_faces": 79,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931893",
+      "building": "이름 미등록 건물.001",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.28,
+      "existing_structure_range_m": [
+        -4.092,
+        8.722
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "생활관 동편 산업동은 주차장과 골목에서 흰색 상단과 붉은 벽면, 밝은 기둥 사이 가로창이 보인다. 길 건너 담장의 노랑·초록색과 구분했다.",
+        "sources": [
+          "https://www.openstreetmap.org/way/468931893",
+          "https://map.kakao.com/?panoid=1201482640&pan=244.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864042.0&urlY=666656.0",
+          "https://map.kakao.com/?panoid=1201482030&pan=326.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863984.0&urlY=666540.0",
+          "https://map.kakao.com/?panoid=1201482653&pan=201.7&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863992.0&urlY=666688.0",
+          "https://map.kakao.com/?panoid=1201482634&pan=258.2&tilt=4.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864063.0&urlY=666642.0",
+          "https://map.kakao.com/?panoid=1201482018&pan=2.8&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863934.0&urlY=666539.0"
+        ],
+        "body_faces": 24,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931894",
+      "building": "수의과대학부속병원",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.72,
+      "existing_structure_range_m": [
+        -4.428,
+        9.283
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "새 동물병원의 밝은 판재와 길게 이어진 청록색 유리를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=7902&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445699&pan=179.1&tilt=6.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864296.0&urlY=666845.0",
+          "https://map.kakao.com/?panoid=1201445711&pan=319.9&tilt=5.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864407.0&urlY=666580.0"
+        ],
+        "body_faces": 49,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931895",
+      "building": "IT 1호관",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.15,
+      "existing_structure_range_m": [
+        -4.919,
+        27.35
+      ],
+      "documented_height_m": 36.05,
+      "previous_top_above_grade_m": 33.5,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=24&photoInfoNo=15791",
+          "https://gemgems.tistory.com/283"
+        ],
+        "observation": "회백색 세라믹 패널에 얕은 줄눈, 외벽의 긴 수평 창과 가는 수직 분할.",
+        "faces": 5288
+      }
+    },
+    {
+      "id": "468931896",
+      "building": "이름 미등록 건물.002",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.14,
+      "existing_structure_range_m": [
+        -4.82,
+        7.857
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 이름 미등록 건물.002 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931897",
+      "building": "IT융복합관 (IT5호관)",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.55,
+      "existing_structure_range_m": [
+        -6.949,
+        8.45
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": "IT5 upper courtyard",
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://gemgems.tistory.com/283",
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11456",
+          "https://www.newsis.com/view/NISX20180828_0000402657?pc_view=1"
+        ],
+        "observation": "출입부의 밝은 웜그레이 패널과 줄눈, 기존 사이버투어 관찰의 황갈색 패널·차콜 루버를 구분.",
+        "faces": 319
+      }
+    },
+    {
+      "id": "524021463",
+      "building": "창업보육센터",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -4.036,
+        10.965
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "회색 패널의 이음과 불규칙한 짙은 창을 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482646&pan=178.4&tilt=4.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864021.0&urlY=666669.0",
+          "https://map.kakao.com/?panoid=1201482024&pan=61.5&tilt=6.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863959.0&urlY=666540.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021465",
+      "building": "수의과대학",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -3.784,
+        8.956
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "출입 계단 양쪽의 붉은 벽돌과 어두운 개구부를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6667&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445723&pan=89.7&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864082.0&urlY=666723.0",
+          "https://map.kakao.com/?panoid=1201445731&pan=172.5&tilt=3.55&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864136.0&urlY=666856.0"
+        ],
+        "body_faces": 24,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021469",
+      "building": "반도체융합연구동",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.13,
+      "existing_structure_range_m": [
+        -4.817,
+        7.872
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "흰 측벽과 전면의 청색 유리, 그 아래 금속 외장을 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445688&pan=267.2&tilt=6.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864073.0&urlY=667008.0",
+          "https://map.kakao.com/?panoid=1201445683&pan=175.9&tilt=6.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863972.0&urlY=667079.0"
+        ],
+        "body_faces": 10,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "584385630",
+      "building": "이름 미등록 건물.007",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.1,
+      "existing_structure_range_m": [
+        -0.163,
+        11.904
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "정문 안내시설·화장실의 연속된 단층 매스와 돌 기단, 녹색 유리 띠를 근사했다. 바깥의 둥근 금속 덮개와 적색 원형 테두리는 두 동이 공유한다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482478&pan=11.8&tilt=1.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864504.0&urlY=666281.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | main gate | curved metal casing",
+          "Street facade | main gate | circular red surround"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "584386432",
+      "building": "이름 미등록 건물.008",
+      "district": "it-veterinary",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.09,
+      "existing_structure_range_m": [
+        -0.143,
+        11.915
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "정문 안내시설·화장실의 연속된 단층 매스와 돌 기단, 녹색 유리 띠를 근사했다. 바깥의 둥근 금속 덮개와 적색 원형 테두리는 두 동이 공유한다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201482478&pan=11.8&tilt=1.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864504.0&urlY=666281.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "1026072764",
+      "building": "융합교육정보관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.54,
+      "existing_structure_range_m": [
+        -2.197,
+        26.458
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 융합교육정보관 | solar 1",
+        "Map roof | 융합교육정보관 | solar 1 | cells",
+        "Map roof | 융합교육정보관 | solar 2",
+        "Map roof | 융합교육정보관 | solar 2 | cells"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "1107268251",
+      "building": "간호대학",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.61,
+      "existing_structure_range_m": [
+        -12.657,
+        1.386
+      ],
+      "documented_height_m": 28.0,
+      "previous_top_above_grade_m": 11.996,
+      "registered_storey_facade": "Map facade | 간호대학 | 6 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "service: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://www.imaeil.com/page/view/2025090110541051698"
+        ],
+        "observation": "산격캠퍼스 신축동의 베이지 패널과 반사 유리. 지상 사진의 전면 색을 기준으로 함.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "468931850",
+      "building": "글로벌플라자",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.61,
+      "existing_structure_range_m": [
+        -4.086,
+        77.989
+      ],
+      "documented_height_m": 78.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=1&key=162&pageUnit=24&photoInfoNo=14199&photoNo=54437"
+        ],
+        "observation": "청색 계열의 반사 유리, 촘촘한 창틀과 짙은 층간 스팬드럴.",
+        "faces": 64
+      }
+    },
+    {
+      "id": "468931852",
+      "building": "중앙도서관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.38,
+      "existing_structure_range_m": [
+        -2.618,
+        24.222
+      ],
+      "documented_height_m": 24.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=60&photoInfoNo=15157"
+        ],
+        "observation": "밝은 세로 구조와 층간 슬래브가 어두운 창 띠를 나눔.",
+        "faces": 32
+      }
+    },
+    {
+      "id": "468931854",
+      "building": "이름 미등록 건물",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.5,
+      "existing_structure_range_m": [
+        -1.109,
+        11.5
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 이름 미등록 건물 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931857",
+      "building": "인문대학",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.22,
+      "existing_structure_range_m": [
+        -2.109,
+        19.516
+      ],
+      "documented_height_m": 19.3,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | 인문대학 | penthouse 1",
+        "Map roof | 인문대학 | vent_bank 2",
+        "Map roof | 인문대학 | vent_bank 3"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9208"
+        ],
+        "observation": "백색 계열 기둥과 수평 띠에 밝은 무광 석재 질감.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "468931858",
+      "building": "본관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.27,
+      "existing_structure_range_m": [
+        -4.379,
+        18.475
+      ],
+      "documented_height_m": 24.1,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=14206"
+        ],
+        "observation": "원색이 거의 없는 밝은 석재와 큰 줄눈, 포치의 열주와 어두운 유리의 대비.",
+        "faces": 523
+      }
+    },
+    {
+      "id": "468931865",
+      "building": "대학원동",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.24,
+      "existing_structure_range_m": [
+        -7.059,
+        22.1
+      ],
+      "documented_height_m": 23.6,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "대학원동의 어두운 벽돌 박공면을 기존 기록과 대조했다. 수목 사이의 개별 창을 이어 갔다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6615&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445564&pan=91.3&tilt=5.55&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863340.0&urlY=667519.0",
+          "https://map.kakao.com/?panoid=1201445534&pan=259.7&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863626.0&urlY=667549.0"
+        ],
+        "body_faces": 10,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931909",
+      "building": "정보화본부",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.67,
+      "existing_structure_range_m": [
+        -4.388,
+        10.327
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "기존 지상 관찰의 적벽돌 윗면과 현관 아래 밝은 띠를 따로 마감했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11383",
+          "https://map.kakao.com/?panoid=1201445379&pan=358.6&tilt=6.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864317.0&urlY=667853.0",
+          "https://map.kakao.com/?panoid=1201445361&pan=99.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864140.0&urlY=668034.0"
+        ],
+        "body_faces": 16,
+        "detail_faces": 736
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931910",
+      "building": "어학교육원",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.34,
+      "existing_structure_range_m": [
+        -3.959,
+        16.165
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "담황색 석판과 세로로 열린 청록색 창 사이의 이음을 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445388&pan=325.0&tilt=7.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864525.0&urlY=667768.0",
+          "https://map.kakao.com/?panoid=1201445378&pan=78.0&tilt=5.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864293.0&urlY=667862.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 2128
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931911",
+      "building": "첨성관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.45,
+      "existing_structure_range_m": [
+        -9.172,
+        7.554
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "생활관 사진 기록의 밝은 패널과 반복 생활실 창, 기존 끝면 무늬를 구분했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/indexdata/_1_10_11384/mobile/1.jpg",
+          "https://map.kakao.com/?panoid=1201405683&pan=188.4&tilt=6.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864561.0&urlY=668207.0",
+          "https://map.kakao.com/?panoid=1201405709&pan=296.3&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864702.0&urlY=667914.0"
+        ],
+        "body_faces": 50,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931912",
+      "building": "테크노빌딩",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.99,
+      "existing_structure_range_m": [
+        -9.473,
+        7.011
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "단지 안쪽의 흰 벽과 작은 독립창을 확인했다. 115번 IT융합산업빌딩의 높은 유리면은 현재 지도에서 테크노빌딩(117)과 다른 윤곽이다. 수목에 가린 장변은 기존 근사를 유지한다.",
+        "sources": [
+          "https://ipsi1.knu.ac.kr/upload_data/mojib/20260904091056_32.pdf#page=106",
+          "https://map.kakao.com/?panoid=1201445350&pan=75.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864092.0&urlY=668301.0",
+          "https://map.kakao.com/?panoid=1201445349&pan=84.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864087.0&urlY=668319.0",
+          "https://map.kakao.com/?panoid=1201445351&pan=62.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864084.0&urlY=668269.0",
+          "https://map.kakao.com/?panoid=1201445348&pan=93.7&tilt=6.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864088.0&urlY=668343.0",
+          "https://map.kakao.com/?panoid=1201446087&pan=176.5&tilt=6.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864254.0&urlY=668450.0"
+        ],
+        "body_faces": 31,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931913",
+      "building": "IT융합산업빌딩",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -7.24,
+      "existing_structure_range_m": [
+        -10.924,
+        34.759
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | IT융합산업빌딩 | service 1"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931914",
+      "building": "정보센터",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.49,
+      "existing_structure_range_m": [
+        -4.975,
+        13.1
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "밝은 외벽과 입면 중앙 파란 유리 띠, 기존 콘크리트 격자의 재질 대비를 살렸다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445357&pan=5.8&tilt=4.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864137.0&urlY=668134.0",
+          "https://map.kakao.com/?panoid=1201445349&pan=135.7&tilt=4.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864087.0&urlY=668319.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 164
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931915",
+      "building": "이름 미등록 건물.003",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.18,
+      "existing_structure_range_m": [
+        -4.464,
+        9.823
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "폭 넓은 밝은 차양 뒤 낮은 벽돌색 벽체와 수평 창을 적용했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445361&pan=41.0&tilt=5.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864140.0&urlY=668034.0",
+          "https://map.kakao.com/?panoid=1201445356&pan=103.8&tilt=5.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864125.0&urlY=668156.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | 468931915 | projecting fascia"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524025612",
+      "building": "영선관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.35,
+      "existing_structure_range_m": [
+        0.052,
+        12.347
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "단층 적벽돌, 높게 난 좁은 창과 지붕 아래 길게 뻗은 밝은 처마띠를 반영했다. 등록된 표시용 기본 높이 12m를 지상 사진의 단층 비례에 맞춰 3.85m로 추정했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445558&pan=336.9&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863679.0&urlY=667761.0",
+          "https://map.kakao.com/?panoid=1201445554&pan=37.6&tilt=5.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863598.0&urlY=667721.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | 524025612 | projecting fascia"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161871",
+      "building": "금란정",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.46,
+      "existing_structure_range_m": [
+        -0.81,
+        3.98
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "공원의 열린 정자를 구성하는 목재 기둥·난간의 세로결을 살리고 석재 받침을 분리했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445373&pan=264.1&tilt=0.65&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864167.0&urlY=667899.0",
+          "https://map.kakao.com/?panoid=1201445911&pan=354.2&tilt=0.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864050.0&urlY=667776.0"
+        ],
+        "body_faces": 1262,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "846905616",
+      "building": "인문한국진흥관",
+      "district": "main-library",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.24,
+      "existing_structure_range_m": [
+        -3.024,
+        12.244
+      ],
+      "documented_height_m": 24.85,
+      "previous_top_above_grade_m": 21.141,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/127",
+      "building": "v7 | 추가 건물 | 취업정보센터 [vw/127]",
+      "district": "main-library",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.61,
+      "existing_structure_range_m": [
+        -0.98,
+        3.386
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "취업정보센터의 옅은 분홍 벽, 상단의 색면과 직사각 창을 참고했다. 촬영 뒤 변경 여부는 미확인이다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=5109&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445912&pan=306.7&tilt=1.55&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864026.0&urlY=667770.0"
+        ],
+        "body_faces": 20,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/147",
+      "building": "v7 | 추가 건물 | 사범대학 [vw/147]",
+      "district": "main-library",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.45,
+      "existing_structure_range_m": [
+        -2.112,
+        16.049
+      ],
+      "documented_height_m": 29.9,
+      "previous_top_above_grade_m": 17.499,
+      "registered_storey_facade": "Map facade | v7 | 추가 건물 | 사범대학 [vw/147] | 8 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/photoImageView/preview/35108.do"
+        ],
+        "observation": "사진의 밝은 크림색 벽과 규칙적인 창. 사진 시기의 차이가 있는 지붕 구성은 기존 모델을 따름.",
+        "faces": 36
+      }
+    },
+    {
+      "id": "468931898",
+      "building": "박물관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.76,
+      "existing_structure_range_m": [
+        -6.78,
+        15.043
+      ],
+      "documented_height_m": 17.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "넓은 적갈색 벽돌 면과 들어간 창 주변의 밝은 석재를 분리했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445883&pan=87.0&tilt=5.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864079.0&urlY=667269.0",
+          "https://map.kakao.com/?panoid=1201445938&pan=288.3&tilt=6.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864470.0&urlY=667173.0"
+        ],
+        "body_faces": 1312,
+        "detail_faces": 40
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931899",
+      "building": "법과대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.51,
+      "existing_structure_range_m": [
+        -1.463,
+        19.511
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "연한 베이지 벽 사이로 넓은 창 띠가 이어지는 날개를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9382&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445940&pan=168.4&tilt=6.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864494.0&urlY=667217.0",
+          "https://map.kakao.com/?panoid=1201445843&pan=246.9&tilt=4.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864718.0&urlY=667106.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931900",
+      "building": "법학전문대학원",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.94,
+      "existing_structure_range_m": [
+        0.404,
+        18.25
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "적갈색 소성 벽돌과 세로로 이어지는 밝은 유리 입구를 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445845&pan=173.1&tilt=5.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864673.0&urlY=667127.0",
+          "https://map.kakao.com/?panoid=1201445481&pan=350.7&tilt=7.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864728.0&urlY=666913.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931902",
+      "building": "복지관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.11,
+      "existing_structure_range_m": [
+        -3.398,
+        16.501
+      ],
+      "documented_height_m": 17.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "층별 붉은 벽돌 채움과 밝은 단부 띠, 기존 현관 유리·프레임의 대비를 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445812&pan=126.2&tilt=5.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864260.0&urlY=667484.0",
+          "https://map.kakao.com/?panoid=1201445852&pan=339.6&tilt=7.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864516.0&urlY=667205.0"
+        ],
+        "body_faces": 36,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931903",
+      "building": "제4합동강의동",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.01,
+      "existing_structure_range_m": [
+        -1.552,
+        19.555
+      ],
+      "documented_height_m": 20.65,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "끝벽까지 이어지는 적갈 벽돌과 밝은 색 정방형 창틀을 구분했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445826&pan=352.8&tilt=7.85&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864597.0&urlY=667380.0",
+          "https://map.kakao.com/?panoid=1201445980&pan=81.7&tilt=7.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864400.0&urlY=667486.0"
+        ],
+        "body_faces": 24,
+        "detail_faces": 48
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931904",
+      "building": "경상대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 1.89,
+      "existing_structure_range_m": [
+        -1.103,
+        19.392
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "붉은 기가 도는 살구색 채움벽과 흰 기둥, 층별 긴 창을 사진과 대조했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=7523&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201405760&pan=279.3&tilt=6.4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864941.0&urlY=667353.0",
+          "https://map.kakao.com/?panoid=1201445957&pan=156.9&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864670.0&urlY=667564.0"
+        ],
+        "body_faces": 33,
+        "detail_faces": 443
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931905",
+      "building": "생활과학대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -0.66,
+      "existing_structure_range_m": [
+        -2.296,
+        17.741
+      ],
+      "documented_height_m": 18.5,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "적갈색 무창 끝벽과 층간 띠를 구분하고 기존 정면의 유리창 구획을 보존했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16126&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445394&pan=139.3&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864662.0&urlY=667704.0",
+          "https://map.kakao.com/?panoid=1201445455&pan=313.0&tilt=6.15&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864815.0&urlY=667492.0"
+        ],
+        "body_faces": 85,
+        "detail_faces": 4
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931907",
+      "building": "우당교육관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.55,
+      "existing_structure_range_m": [
+        -3.082,
+        15.141
+      ],
+      "documented_height_m": 16.69,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=6537&photoNo=30532"
+        ],
+        "observation": "적갈색 조적과 얇은 밝은 수평 줄, 푸른 회색 창.",
+        "faces": 18
+      }
+    },
+    {
+      "id": "468931908",
+      "building": "향토관",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -3.04,
+      "existing_structure_range_m": [
+        -4.649,
+        29.963
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "주황빛 생활실 벽돌과 중앙의 높은 녹청색 유리 면, 흰 층간 띠를 반영했다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201405724&pan=284.1&tilt=7.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864781.0&urlY=667759.0",
+          "https://map.kakao.com/?panoid=1201445394&pan=351.8&tilt=7.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864662.0&urlY=667704.0"
+        ],
+        "body_faces": 50,
+        "detail_faces": 60
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "469617252",
+      "building": "교육대학원",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -1.58,
+      "existing_structure_range_m": [
+        -3.03,
+        10.38
+      ],
+      "documented_height_m": 9.7,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "낮은 동의 박공 끝면에 나타나는 벽돌과 개별 창을 기준으로 재질을 나눴다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6314&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445977&pan=325.7&tilt=7.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864385.0&urlY=667491.0",
+          "https://map.kakao.com/?panoid=1201445973&pan=275.4&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864418.0&urlY=667585.0"
+        ],
+        "body_faces": 49,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524021468",
+      "building": "사회과학대학",
+      "district": "museum-social",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 1.93,
+      "existing_structure_range_m": [
+        -0.543,
+        19.426
+      ],
+      "documented_height_m": 19.65,
+      "previous_top_above_grade_m": 17.571,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/16",
+      "building": "v7 | 추가 건물 | 법과대학 [vw/16]",
+      "district": "museum-social",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": 0.56,
+      "existing_structure_range_m": [
+        -1.807,
+        19.561
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "일반지도에 구관·법학전문대학원이 연결동으로 표기된다. 주차장에서 본 누르스름한 벽과 층별 푸른 창을 반영하고, 측면 사진에서 확인한 적갈색 판면·밝은 단부를 분리했다. 날개 사이 정확한 경계는 근사다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445932&pan=71.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864392.0&urlY=667045.0",
+          "https://map.kakao.com/?panoid=1201445855&pan=311.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=666936.0",
+          "https://map.kakao.com/?panoid=1201445844&pan=233.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864695.0&urlY=667116.0",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9382&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445869&pan=101.0&tilt=7.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864385.0&urlY=667099.0",
+          "https://map.kakao.com/?panoid=1201445939&pan=172.9&tilt=7.05&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864482.0&urlY=667195.0"
+        ],
+        "body_faces": 38,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "440331569",
+      "building": "약학대학",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -2.34,
+      "existing_structure_range_m": [
+        -5.947,
+        15.162
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "사이버투어에서 확인한 갈색 조적 구간과 밝은 수직 구조대를 분리했다. 해당 도로뷰는 수목에 가린다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11388",
+          "https://map.kakao.com/?panoid=1201446047&pan=357.0&tilt=7.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863974.0&urlY=668248.0",
+          "https://map.kakao.com/?panoid=1201446109&pan=83.0&tilt=7.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863814.0&urlY=668323.0"
+        ],
+        "body_faces": 27,
+        "detail_faces": 144
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931841",
+      "building": "대강당",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -4.94,
+      "existing_structure_range_m": [
+        -8.9,
+        7.656
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "큰 공연장 적벽돌 볼륨과 밝은 슬래브, 기존 녹색 전면 유리를 유지하며 외벽 줄눈을 조정했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=14864",
+          "https://map.kakao.com/?panoid=1201446059&pan=319.5&tilt=5.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863674.0&urlY=668254.0",
+          "https://map.kakao.com/?panoid=1201446065&pan=255.8&tilt=7.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863719.0&urlY=668380.0"
+        ],
+        "body_faces": 282,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931844",
+      "building": "예술대학",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.57,
+      "existing_structure_range_m": [
+        -10.384,
+        7.194
+      ],
+      "documented_height_m": 15.85,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "기존 지상 사진에서 판독한 두 면의 벽돌 윗부분과 작은 창, 밝은 프레임을 구분했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/index.html?s=pano11391",
+          "https://map.kakao.com/?panoid=1201446153&pan=178.3&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863691.0&urlY=668685.0",
+          "https://map.kakao.com/?panoid=1201446115&pan=334.6&tilt=4.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863809.0&urlY=668467.0"
+        ],
+        "body_faces": 26,
+        "detail_faces": 44
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931846",
+      "building": "조소동",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.17,
+      "existing_structure_range_m": [
+        -12.045,
+        8.988
+      ],
+      "documented_height_m": 18.25,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "사진의 조소동은 벽돌 양끝과 가운데 휘어진 유리창 면으로 구성된다. 기존 유리 정면과 옆면을 구분했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=9207&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445338&pan=279.1&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864068.0&urlY=668592.0",
+          "https://map.kakao.com/?panoid=1201446115&pan=24.1&tilt=4.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863809.0&urlY=668467.0"
+        ],
+        "body_faces": 23,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931848",
+      "building": "제3합동강의동",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -6.36,
+      "existing_structure_range_m": [
+        -8.864,
+        12.44
+      ],
+      "documented_height_m": 18.8,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "대학 사진 DB의 조형관(구 제3합동강의동) 두 시점과 2025년 길가 사진에서 밝은 격자 기둥, 붉은 벽돌 채움과 넓은 분할창을 대조했다. 대장 31번의 4층과 18.8m에 맞췄다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6665&pageUnit=60",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16117&pageUnit=60",
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1201446079&pan=316.5&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864056.0&urlY=668417.0",
+          "https://map.kakao.com/?panoid=1201446074&pan=7.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863931.0&urlY=668418.0",
+          "https://map.kakao.com/?panoid=1201446115&pan=76.3&tilt=6.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863809.0&urlY=668467.0",
+          "https://map.kakao.com/?panoid=1201446075&pan=357.7&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863956.0&urlY=668418.0"
+        ],
+        "body_faces": 36,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931916",
+      "building": "평생교육원",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.6,
+      "existing_structure_range_m": [
+        -8.872,
+        4.95
+      ],
+      "documented_height_m": 16.6,
+      "previous_top_above_grade_m": 13.55,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof",
+        "solar: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161867",
+      "building": "문예관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -14.29,
+      "existing_structure_range_m": [
+        -14.782,
+        -10.79
+      ],
+      "documented_height_m": 6.51,
+      "previous_top_above_grade_m": 3.5,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "524161868",
+      "building": "이름 미등록 건물.004",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.71,
+      "existing_structure_range_m": [
+        -15.216,
+        -0.715
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vault: insufficient roof support"
+      ],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "roadview",
+        "observation": "일반지도의 차고와 OSM 차고 윤곽을 대조했다. 앞마당에서는 밝은 처마 밑의 넓고 어두운 차량 칸, 도로에서는 옅은 벽에 작은 개별 창이 보인다. 칸의 폭은 사진 비례다.",
+        "sources": [
+          "https://www.openstreetmap.org/way/524161868",
+          "https://map.kakao.com/?panoid=1201251438&pan=63.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863709.0&urlY=668786.0",
+          "https://map.kakao.com/?panoid=1201446164&pan=303.4&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863907.0&urlY=668855.0",
+          "https://map.kakao.com/?panoid=1201251524&pan=190.6&tilt=7.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863908.0&urlY=669011.0",
+          "https://map.kakao.com/?panoid=1201251445&pan=72.5&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863726.0&urlY=668805.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "524172305",
+      "building": "농업생명과학관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.1,
+      "existing_structure_range_m": [
+        -15.487,
+        2.902
+      ],
+      "documented_height_m": 35.2,
+      "previous_top_above_grade_m": 12.002,
+      "registered_storey_facade": "Map facade | 농업생명과학관 | 8 storeys",
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://m.dhnews.co.kr/news/view/179523208084127",
+          "https://ak-d.tripcdn.com/images/1n909224x8u60uzspB9AB_R5.png_.webp"
+        ],
+        "observation": "4호관의 회색 금속 패널과 어두운 출입부, 유리창 대비.",
+        "faces": 24
+      }
+    },
+    {
+      "id": "854306251",
+      "building": "누리관",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -8.3,
+      "existing_structure_range_m": [
+        -14.607,
+        40.701
+      ],
+      "documented_height_m": 45.9,
+      "previous_top_above_grade_m": 49.001,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"
+        ],
+        "observation": "크림색과 갈색 외장 패널의 교차 배열, 일부 코너의 청록색 외장.",
+        "faces": 14
+      }
+    },
+    {
+      "id": "854306497",
+      "building": "누리관.001",
+      "district": "north-gate-arts",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.74,
+      "existing_structure_range_m": [
+        -14.866,
+        37.263
+      ],
+      "documented_height_m": 45.9,
+      "previous_top_above_grade_m": 49.003,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": {
+        "sources": [
+          "https://dorm.knu.ac.kr/img/sub/dorm/dorm9_1.jpg"
+        ],
+        "observation": "크림·갈색 패널 배열을 누리관 두 동에 대응.",
+        "faces": 12
+      }
+    },
+    {
+      "id": "vw/110",
+      "building": "v7 | 추가 건물 | 온실 5-3 [vw/110]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.53,
+      "existing_structure_range_m": [
+        -15.609,
+        -11.532
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "남쪽 도로와 동쪽 담 너머에서 연속 아치의 흐린 유백색 피복과 가는 밝은 골조를 대조했다. 인접한 5-4동과 끝면이 겹쳐 개별 피복의 색차는 근사다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201445329&pan=71.8&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864013.0&urlY=668810.0",
+          "https://map.kakao.com/?panoid=1172523698&pan=246.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864250.0&urlY=668916.0",
+          "https://map.kakao.com/?panoid=1201445326&pan=99.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
+          "https://map.kakao.com/?panoid=1172523701&pan=235.8&tilt=0.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864246.0&urlY=668940.0",
+          "https://map.kakao.com/?panoid=1201445328&pan=79.2&tilt=0.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864006.0&urlY=668838.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | vw/110 | greenhouse roof"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/130",
+      "building": "v7 | 추가 건물 | 온실 3-1 [vw/130]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.68,
+      "existing_structure_range_m": [
+        -15.734,
+        -11.374
+      ],
+      "documented_height_m": 4.31,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 3-1 [vw/130] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/143",
+      "building": "v7 | 추가 건물 | 온실1 [vw/143]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.6,
+      "existing_structure_range_m": [
+        -15.785,
+        -11.601
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "농장 북쪽과 남쪽의 지상 시점, 대학 온실 사진의 여러 박공과 흰 세로 골조를 비교했다. 박공 유리동에 밝은 반사와 가는 은회색 창대를 적용했다. 사진만으로 1호의 정확한 연동 수는 구분되지 않는다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16153&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201251539&pan=103.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863924.0&urlY=669054.0",
+          "https://map.kakao.com/?panoid=1172523707&pan=289.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864259.0&urlY=668983.0",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201251531&pan=87.7&tilt=3.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863924.0&urlY=669030.0",
+          "https://map.kakao.com/?panoid=1201445324&pan=24.1&tilt=2.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863966.0&urlY=668929.0"
+        ],
+        "body_faces": 16,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | vw/143 | greenhouse roof"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/163",
+      "building": "v7 | 추가 건물 | 온실 3-2 [vw/163]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.55,
+      "existing_structure_range_m": [
+        -15.728,
+        -11.237
+      ],
+      "documented_height_m": 4.31,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 3-2 [vw/163] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/166",
+      "building": "v7 | 추가 건물 | 온실 4-3 [vw/166]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.64,
+      "existing_structure_range_m": [
+        -15.691,
+        -11.727
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-3 [vw/166] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/18",
+      "building": "v7 | 추가 건물 | 온실 4-1 [vw/18]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.61,
+      "existing_structure_range_m": [
+        -15.674,
+        -11.702
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-1 [vw/18] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/20",
+      "building": "v7 | 추가 건물 | 온실 5-4 [vw/20]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.55,
+      "existing_structure_range_m": [
+        -15.614,
+        -11.392
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "동쪽 담의 2023년 시점과 남쪽 2025년 시점에 유백색 연속 아치가 보인다. 108번 온실5-4와 지도 면적이 근접해 전체 용마루 높이를 대장 4.16m에 맞췄다. 인접 5-3동과의 피복 경계는 추정이다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://map.kakao.com/?panoid=1172523698&pan=245.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864257.0&urlY=668917.0",
+          "https://map.kakao.com/?panoid=1201405629&pan=289.7&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864288.0&urlY=668822.0",
+          "https://map.kakao.com/?panoid=1201445327&pan=87.6&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=668862.0",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
+          "https://map.kakao.com/?panoid=1172523701&pan=231.8&tilt=0.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864246.0&urlY=668940.0",
+          "https://map.kakao.com/?panoid=1201405629&pan=289.2&tilt=0.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864290.0&urlY=668822.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | vw/20 | greenhouse roof"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/21",
+      "building": "v7 | 추가 건물 | 온실 5-1 [vw/21]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.59,
+      "existing_structure_range_m": [
+        -15.654,
+        -11.426
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 5-1 [vw/21] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/50",
+      "building": "v7 | 추가 건물 | 온실2 [vw/50]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.48,
+      "existing_structure_range_m": [
+        -15.639,
+        -11.483
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "facade",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "농장 출입로 쪽 유리 박공 가장자리와 분할창을 두 방향·대학 기록사진에서 대조했다. 도로 쪽 반사를 밝게 맞췄으며 온실2 윤곽 일부와 전체 동의 규모 차이가 있어 대장 높이를 전용하지 않았다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=16153&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201445328&pan=14.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864006.0&urlY=668846.0",
+          "https://map.kakao.com/?panoid=1201446166&pan=73.5&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863942.0&urlY=668891.0",
+          "https://map.kakao.com/?panoid=1201445326&pan=50.8&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863990.0&urlY=668886.0",
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6290&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201446167&pan=82.7&tilt=1.95&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863957.0&urlY=668910.0",
+          "https://map.kakao.com/?panoid=1201445327&pan=24.2&tilt=2.15&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=668862.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0,
+        "new_meshes": [
+          "Street facade | vw/50 | greenhouse roof"
+        ]
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/52",
+      "building": "v7 | 추가 건물 | 온실 5-2 [vw/52]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.6,
+      "existing_structure_range_m": [
+        -15.662,
+        -11.439
+      ],
+      "documented_height_m": 4.16,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 5-2 [vw/52] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/62",
+      "building": "v7 | 추가 건물 | 온실관리사 [vw/62]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -15.73,
+      "existing_structure_range_m": [
+        -15.807,
+        -11.729
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "retain",
+      "street_facade_review": {
+        "evidence": "inferred",
+        "observation": "남·북쪽 보도, 버스정류장 건너편과 2016년 겨울 영상에서 농장 끝의 낮은 부속동 윤곽은 보이나 관리사의 외장·창을 분리하기 어렵다. 버스정류장 시설과 흰 온실 피복은 관리사 외벽에 적용하지 않았다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201249656&pan=141.0&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864015.0&urlY=669176.0",
+          "https://map.kakao.com/?panoid=1201251605&pan=200.9&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864090.0&urlY=669218.0",
+          "https://map.kakao.com/?panoid=1201249663&pan=129.6&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863999.0&urlY=669153.0",
+          "https://map.kakao.com/?panoid=1201251589&pan=180.3&tilt=3.2&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=864057.0&urlY=669180.0",
+          "https://map.kakao.com/?panoid=1201251562&pan=86.6&tilt=3.45&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863991.0&urlY=669105.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/79",
+      "building": "v7 | 추가 건물 | 온실 4-2 [vw/79]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -15.63,
+      "existing_structure_range_m": [
+        -15.683,
+        -11.717
+      ],
+      "documented_height_m": 3.91,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [
+        "Map roof | v7 | 추가 건물 | 온실 4-2 [vw/79] | barrel canopy"
+      ],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/8",
+      "building": "v7 | 추가 건물 | 북문수위실 [vw/8]",
+      "district": "north-gate-arts",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "obscured/unconfirmed",
+      "existing_ground_estimate_m": -8.31,
+      "existing_structure_range_m": [
+        -8.537,
+        -4.456
+      ],
+      "documented_height_m": 3.85,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "북문 과거 사진의 넓은 은색 띠와 얕은 가로 이음을 따르고 기존 정면 유리는 그대로 남겼다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=14218&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201251244&pan=185.4&tilt=1.35&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863285.0&urlY=668295.0",
+          "https://map.kakao.com/?panoid=1201251214&pan=96.6&tilt=1.5&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=863213.0&urlY=668226.0"
+        ],
+        "body_faces": 28,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931887",
+      "building": "생물학관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.44,
+      "existing_structure_range_m": [
+        -12.385,
+        3.561
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "붉은 벽돌 장벽 위 밝은 테두리의 창이 수평으로 이어지는 생물학관 사진을 참고했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6287&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201483096&pan=85.5&tilt=5.6&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862393.0&urlY=666697.0",
+          "https://map.kakao.com/?panoid=1201483026&pan=176.6&tilt=7.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862556.0&urlY=666802.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931924",
+      "building": "국민체육센터",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.18,
+      "existing_structure_range_m": [
+        -10.868,
+        2.817
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "흰 금속 패널과 짙은 녹색 유리 가로띠, 필로티 기둥을 체육진흥센터 사진과 대조했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=7520&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201250963&pan=179.7&tilt=6.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862495.0&urlY=667767.0",
+          "https://map.kakao.com/?panoid=1201250919&pan=96.4&tilt=5.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862368.0&urlY=667687.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 324
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931925",
+      "building": "제2체육관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.31,
+      "existing_structure_range_m": [
+        -11.714,
+        -3.308
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "prior_ground_observation",
+        "observation": "제2체육관 지상 관찰의 넓은 밝은 벽체와 기존 정면 유리 패턴을 구분했다.",
+        "sources": [
+          "https://home.knu.ac.kr/HOME/knuprmap2/indexdata/_2_09_11417/mobile/0.jpg",
+          "https://map.kakao.com/?panoid=1201250824&pan=88.6&tilt=6.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862099.0&urlY=667505.0",
+          "https://map.kakao.com/?panoid=1201250912&pan=185.7&tilt=7.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862347.0&urlY=667674.0"
+        ],
+        "body_faces": 89,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931926",
+      "building": "제1체육관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.31,
+      "existing_structure_range_m": [
+        -12.558,
+        -4.311
+      ],
+      "documented_height_m": 13.68,
+      "previous_top_above_grade_m": 10.724,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931928",
+      "building": "백호관",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.95,
+      "existing_structure_range_m": [
+        -14.921,
+        8.049
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "백호관 준공 사진의 짙은 붉은 벽돌과 녹색 유리·은색 출입부 띠를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6112",
+          "https://map.kakao.com/?panoid=1201479969&pan=11.9&tilt=6.0&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862134.0&urlY=666931.0",
+          "https://map.kakao.com/?panoid=1201483524&pan=224.0&tilt=6.9&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862290.0&urlY=667231.0"
+        ],
+        "body_faces": 52,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "468931930",
+      "building": "학군단",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.5,
+      "existing_structure_range_m": [
+        -14.253,
+        0.307
+      ],
+      "documented_height_m": 12.9,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "penthouse: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "학군단의 적갈색 끝벽과 격자창, 층간의 얇은 밝은 띠를 반영했다.",
+        "sources": [
+          "https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?key=839&ctgryNo=3&photoInfoNo=6291&pageUnit=60",
+          "https://map.kakao.com/?panoid=1201479912&pan=10.6&tilt=5.1&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862253.0&urlY=666681.0",
+          "https://map.kakao.com/?panoid=1201479944&pan=108.6&tilt=7.7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862182.0&urlY=666817.0"
+        ],
+        "body_faces": 21,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "522514118",
+      "building": "청룡관 (Cheonglyong-Gwan)",
+      "district": "sports",
+      "footprint_source": "OSM 522514118 대운동장 서쪽 관람석 윤곽",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -13.34,
+      "existing_structure_range_m": [
+        -14.877,
+        -1.341
+      ],
+      "documented_height_m": 7.2,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "replace",
+      "street_facade_review": {
+        "evidence": "ground_and_register",
+        "observation": "대운동장 쪽에서 내려가는 관람석과 대학의 대운동장 스탠드 전면 도색 기록, 대장 110번 운동장스탠드(청룡관)를 대조했다. 꺾이는 운동장 윤곽에 경기장을 향한 단차를 만들고 7.2m 높이를 반영했다. 단 수와 폭·도료 색은 근사다.",
+        "sources": [
+          "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+          "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
+          "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=1&btin.appl_no=000000&btin.bbs_cde=1&btin.doc_no=1317811&menu_idx=67",
+          "https://map.kakao.com/?panoid=1201483020&pan=334.1&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862579.0&urlY=666795.0",
+          "https://map.kakao.com/?panoid=1201483473&pan=175.0&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862484.0&urlY=667276.0",
+          "https://map.kakao.com/?panoid=1201483040&pan=2.3&tilt=7&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862507.0&urlY=666810.0",
+          "https://map.kakao.com/?panoid=1201483020&pan=330.7&tilt=7.25&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862581.0&urlY=666797.0",
+          "https://map.kakao.com/?panoid=1201483465&pan=178.0&tilt=4.05&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862509.0&urlY=667278.0"
+        ],
+        "body_faces": 41,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "576254849",
+      "building": "동물사육장",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -10.87,
+      "existing_structure_range_m": [
+        -11.162,
+        1.125
+      ],
+      "documented_height_m": 4.22,
+      "previous_top_above_grade_m": 11.995,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "street_facade_review": null,
+      "ground_facade_review": null
+    },
+    {
+      "id": "576358734",
+      "building": "이름 미등록 건물.005",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -12.08,
+      "existing_structure_range_m": [
+        -12.66,
+        -0.078
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "vent_bank: occupied or unsupported roof"
+      ],
+      "current_display": true,
+      "review_action": "retain",
+      "street_facade_review": {
+        "evidence": "inferred",
+        "observation": "제1체육관 서쪽 작은 윤곽을 교내 길과 대학로에서 비교했다. 가로수·높은 담과 상가가 겹쳐 별동 자체의 외벽을 식별할 수 없다. 길가 상점의 간판·색은 옮기지 않았다.",
+        "sources": [
+          "https://map.kakao.com/?panoid=1201483612&pan=2.3&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862111.0&urlY=667243.0",
+          "https://map.kakao.com/?panoid=1201483604&pan=4.4&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862101.0&urlY=667235.0",
+          "https://map.kakao.com/?panoid=1201250809&pan=159.1&tilt=4&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862061.0&urlY=667472.0",
+          "https://map.kakao.com/?panoid=1201250780&pan=109.1&tilt=1.75&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=861988.0&urlY=667404.0",
+          "https://map.kakao.com/?panoid=1017860571&pan=347.1&tilt=2.8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862157.0&urlY=667278.0"
+        ],
+        "body_faces": 12,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "972016220",
+      "building": "이름 미등록 건물.009",
+      "district": "sports",
+      "footprint_source": "OSM snapshot",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -9.71,
+      "existing_structure_range_m": [
+        -12.039,
+        2.287
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [
+        "solar: occupied or unsupported roof"
+      ],
+      "street_facade_review": {
+        "evidence": "ground_photo",
+        "observation": "개관 사진에서 보이는 중성 금속 패널과 청회색 유리의 층간 프레임을 반영했다.",
+        "sources": [
+          "https://www.newsis.com/view/NISX20230126_0002170774",
+          "https://map.kakao.com/?panoid=1201483659&pan=90.1&tilt=7.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862413.0&urlY=667364.0",
+          "https://map.kakao.com/?panoid=1201483866&pan=263.6&tilt=8&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862758.0&urlY=667382.0"
+        ],
+        "body_faces": 18,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    },
+    {
+      "id": "vw/114",
+      "building": "v7 | 추가 건물 | 학군단창고 [vw/114]",
+      "district": "sports",
+      "footprint_source": "Existing VWorld-derived outline",
+      "aerial": "visually reviewed",
+      "existing_ground_estimate_m": -11.49,
+      "existing_structure_range_m": [
+        -11.586,
+        -7.491
+      ],
+      "documented_height_m": null,
+      "previous_top_above_grade_m": null,
+      "registered_storey_facade": null,
+      "part_names": [],
+      "new_volume": null,
+      "unplaced_features": [],
+      "current_display": true,
+      "review_action": "retain",
+      "street_facade_review": {
+        "evidence": "partial_view",
+        "observation": "기존 지상 기록에 보이는 낮은 무채색 부분 이외에 별동 외장을 구별할 새 사진 근거를 확인하지 못했다. 주변 본관 자료로 별동의 외장을 변경하지 않았다.",
+        "sources": [
+          "https://ir.knu.ac.kr/theme/knuir/state/data/report2020.pdf#page=116",
+          "https://map.kakao.com/?panoid=1201483077&pan=156.0&tilt=1.3&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862384.0&urlY=666772.0",
+          "https://map.kakao.com/?panoid=1201483121&pan=314.5&tilt=1.55&zoom=0&map_type=TYPE_MAP&map_attribute=ROADVIEW&urlX=862466.0&urlY=666663.0"
+        ],
+        "body_faces": 8,
+        "detail_faces": 0
+      },
+      "ground_facade_review": null
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "default": "knu-it1-v3",
-  "campus": "/public/assets/campus/knu-campus-v71-123-group2-r1.glb",
-  "campus_label": "캠퍼스 v71 합본",
-  "campus_detail": "모델 ID 123개 · 묶음 1~10·dot 인계·후속 보완",
+  "campus": "/public/assets/campus/knu-campus-map-geometry.glb",
+  "campus_label": "대구캠퍼스 지도 대조판",
+  "campus_detail": "등록 123곳 · 현행 외관 120곳 · 로드뷰·지상 사진 대조",
   "buildings": [
     {
       "id": "knu-it1-v3",
@@ -602,7 +602,9 @@
         "vw/113",
         "vw/165",
         "vw/22",
-        "vw/33",
+        "vw/33"
+      ],
+      "former_building_ids": [
         "vw/95"
       ]
     },
@@ -727,7 +729,9 @@
         "468931890",
         "469843173",
         "524021464",
-        "vw/145",
+        "vw/145"
+      ],
+      "former_building_ids": [
         "vw/162",
         "vw/73"
       ]

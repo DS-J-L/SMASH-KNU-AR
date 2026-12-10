@@ -1,5 +1,7 @@
 # 캠퍼스 v71 누적 모델 123개
 
+현재 게임 지도와 지상 사진 기반 재질은 [대구캠퍼스 지도 대조판](CAMPUS_MAP_GEOMETRY.md)을 사용한다. 아래는 그 기준본인 v71 누적 모델의 작업 이력이다.
+
 캠퍼스 v71 기준본의 123개 모델 ID를 유지하고 묶음 1~10의 70개 작업 기록, dot 인계에서 확인한 8개 변경, 1·2그룹 후속 보완을 한 사본에 반영했다. 원본 v71과 편집 이력은 별도로 보존했다. 이 버전의 정적 합본은 객체 1,784개와 삼각형 893,532개를 포함한다. [원본 체크포인트와 이용 조건](CAMPUS_V71_CHECKPOINT.md) · [모델·파일 목록과 SHA-256](asset-validation/campus-v71-123/inventory.json)
 
 | 산출물 | 파일 |
@@ -9,7 +11,7 @@
 | 파편 게임 패키지 | [카탈로그](../web/public/assets/buildings/catalog.json) · [정상 GLB·파편 GLB·충돌체·매니페스트](../web/public/assets/buildings/) |
 | 게임 편집 원본 | [패키지별 Blender](../assets/source/campus-v71-123/) · [기존 버전 원본](../assets/source/README.md) |
 
-게임의 기본 캠퍼스 지도는 이 합본을 사용한다. 최초 합본의 게임 항목 96개에 단독 연습용 3개를 더해 현재 선택 목록은 99개이며, 파편은 패키지 전체를 합해 6,354개다. 매니페스트에는 원본 모델 ID, 출처, 캠퍼스 위치·배율, 게임용 피벗과 충돌체의 기준을 기록했다. 출처를 특정할 수 없었던 모델은 기존 ID로 관리한다.
+최초 합본의 게임 항목 96개에 단독 연습용 3개를 더해 선택 목록은 99개이며, 파편은 패키지 전체를 합해 6,354개다. 매니페스트에는 원본 모델 ID, 출처, 캠퍼스 위치·배율, 게임용 피벗과 충돌체의 기준을 기록했다. 출처를 특정할 수 없었던 모델은 기존 ID로 관리한다.
 
 저장소 루트에서 `python -m http.server 8890 --bind 127.0.0.1 --directory web`을 실행하고 [모델 데모](http://127.0.0.1:8890/monitor/fracture/)를 연다. 건물을 선택한 뒤 Space로 파괴하고 R로 복원한다. 캠퍼스 지형 탭에서 전체 지도를 볼 수 있다.
 
@@ -31,7 +33,7 @@
 | --- | ---: | --- |
 | 글로벌플라자 | 64 | v71 건물 본체에서 분할, [외형](asset-validation/practice-packages/global/intact.png) · [파편](asset-validation/practice-packages/global/fragments.png) |
 | 경북대학교 본관 | 85 | 기존 `knu-main-v2` 재사용 |
-| IT5호관(IT융복합관) | 64 | v71 건물 본체에서 분할, [외형](asset-validation/practice-packages/it5/intact.png) · [파편](asset-validation/practice-packages/it5/fragments.png) |
+| IT5호관(IT융복합관) | 64 | [지도 대조판](CAMPUS_MAP_GEOMETRY.md)의 중정과 두 동을 합쳐 분할, [형상](asset-validation/practice-packages/it5/intact.png) · [파편](asset-validation/practice-packages/it5/fragments.png) |
 | IT1호관 | 96 | 기존 기본값 `knu-it1-v3` 재사용 |
 | 중앙도서관 | 64 | v71 건물 본체에서 분할, [외형](asset-validation/practice-packages/library/intact.png) · [파편](asset-validation/practice-packages/library/fragments.png) |
 

@@ -72,3 +72,32 @@ python tools/check_scaffold.py
 캠퍼스 원본의 QA 대상 메시 2,123개·155,677삼각형, 건물 123개·수목 170개 접지 오류 0건이다. GLB 재가져오기 123개 코어와 변경 6개 경계 오차 0m(내부 수치)이며, 최종 GLB는 24,049,444 bytes·396,917삼각형이고 형식 오류·경고 0건이다. 미변경 게임 패키지 파일은 이전 SHA-256과 일치한다.
 
 브라우저 전체 22개, 최종 모델 재확인 2개, 서버 4개 시험을 통과했다. 6개 좌표 이동·모바일 메뉴·실패 재시도와 기존 파괴/복원 회귀를 포함한다. 지도 일치는 v12 최소 IoU 0.99819, v13 마감 포함 최소 IoU 0.99208이다. 마감 돌출을 포함한 외곽 최대 차이는 약 0.109m이며, 신규 현장 정확도 수치가 아니다. 도서관 패널의 지붕 밖 돌출과 낮은 날개 위 공중 연결은 최종 렌더에서 확인·수정했다.
+
+## 2026-12-10 단독 연습 건물 외관 개선
+
+IT5호관의 이후 형상과 재질 재생성은 [대구캠퍼스 지도 대조판](CAMPUS_MAP_GEOMETRY.md)을 따른다. 이 절의 명령은 최초 재질 작업의 기준을 기록한다.
+
+[경북대 공식 대구캠퍼스 지도](https://en.knu.ac.kr/intro/map04.htm)의 본관(100), 글로벌플라자(103), 중앙도서관(111), IT5호관(415), IT1호관(418)을 기존 에셋과 대조했다. 지도는 건물 식별과 외형의 참고에 사용했다. 사진으로 확인한 외관을 바탕으로 게임용 텍스처를 새로 제작했다.
+
+| 건물 | 적용한 표현 | 참고 자료 |
+| --- | --- | --- |
+| IT5호관 | 기존 민무늬 입면에 5개 층의 창 띠, 하부 유리 구역, 연한 외벽 패널과 옥상 이음매를 표시 | [대학 개관 자료](https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=28&btin.appl_no=000000&btin.bbs_cde=28&btin.doc_no=1317256&btin.note_div=row&btin.page=15&btin.search_text=&btin.search_type=&menu_idx=202&popupDeco=false), [415호관 출입부 사진](https://gemgems.tistory.com/283) |
+| IT1호관 | 가로로 긴 창과 유리 분할, 회백색 외벽 이음매, 옥상 마감을 보강 | [공대 10호관 시기 경북대 사진](https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=24&photoInfoNo=15791), [418호관 전경 사진](https://gemgems.tistory.com/283) |
+| 글로벌플라자 | 푸른 커튼월의 유리·층간 패널·창틀과 중앙 후퇴부의 톤 차이 | [경북대 글로벌플라자 사진](https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=1&key=162&pageUnit=24&photoInfoNo=14199&photoNo=54437) |
+| 본관 | 기둥과 입면의 석재 줄눈, 짙은 창, 기존 녹색 지붕의 이음매 | [경북대 본관 사진](https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=12&photoInfoNo=14206) |
+| 중앙도서관 | 밝은 층 경계와 세로 구조, 짙은 창과 태양광 셀 구획 | [경북대 도서관 전경](https://photo.knu.ac.kr/www/selectPhotoInfoWebView.do?ctgryNo=3&key=839&pageUnit=60&photoInfoNo=15157) |
+
+창 개수와 패널 치수, 사진에서 가려진 면은 게임용 근사다. IT5호관의 중정과 4층 옥외공간은 실측 자료와 현재 게임 형상을 별도로 대조할 항목이다. 이 변경은 게임이 읽는 다섯 개의 정상·파편 패키지에 적용된다. 캠퍼스 전체 지도는 별도 GLB를 사용한다.
+
+**건물 파괴 실험실 → 연습할 건물**에서 확인할 수 있다. [실제 게임 화면](asset-validation/practice-building-detail/preview.jpg)
+
+정점·인덱스·법선·노드와 파편 피벗을 기준 버전과 비교했으며, 매니페스트와 충돌체도 일치했다. 10개 파일의 합계는 7.05MB에서 4.15MB로 줄었다. Blender 5.2.3에서 재가져오기와 네 방향 형상·와이어를 검토했다. UV 재투영 중 생긴 지붕 측면 UV의 면적 0 문제를 해결했다. IT1 정상 모델의 공면 삼각형 경고(23쌍), UV 경계 정점 분리와 타일링 중첩은 기존 형상·UV 사용에 따른 검출이다. 갱신한 10개 GLB는 glTF Validator 오류와 경고가 모두 0건이었다. [전체 검증 보고서](asset-validation/campus-v71-123/gltf-validation.json)
+
+[재질 생성 스크립트](../tools/detail_practice_materials.py)는 기준 GLB의 외부 마감에 새 색상, 거칠기 및 차폐 맵을 넣는다. IT1·본관은 기존 노멀 맵 슬롯에도 새 이미지를 넣는다. Python의 NumPy와 Pillow가 필요하다.
+
+```powershell
+python tools/detail_practice_materials.py --source-rev c4e8d45faaf2c6ba524917574c57995ce70c6989
+python tools/detail_practice_materials.py --source-rev c4e8d45faaf2c6ba524917574c57995ce70c6989 --check
+npm run validate:enhancements
+npx playwright test building-practice.spec.js fracture.spec.js
+```

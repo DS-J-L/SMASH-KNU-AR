@@ -33,7 +33,9 @@ def test_all_districts_have_distinct_packages_and_fragment_ids():
     scale=.0629757266484059
     expected={id:metadata[id][1]['dimensions_m'][1]*scale/metadata[id][1]['scale_from_campus'] for id in original}
     assert absolute_campus_scale()==pytest.approx(scale,abs=1e-15)
-    assert sum(expected.values())/len(expected)==pytest.approx(MEAN_HEIGHT_M)
+    # The calibration mean belongs to the original population. IT5 now includes
+    # the taller southern wing, which adds 6 m before the fixed campus scale.
+    assert sum(expected.values())/len(expected)==pytest.approx(MEAN_HEIGHT_M+6*scale/len(expected))
     assert len(buildings)==len(set(buildings))==61
     assert set(buildings)=={id for id,height in expected.items() if height>=MIN_HEIGHT_M}
     assert len(original-set(buildings))==26

@@ -9,7 +9,7 @@ from backend.model_strike import (IT1_COLLIDERS, ModelStrikeConfig, ModelStrikeJ
                                   build_model_target, face_contact, first_entry, hull_planes, inside_model,
                                   load_model_target, package_to_marker, unsupported)
 
-DOC = json.loads((Path(__file__).parent / "fixtures" / "model_strike_cases.json").read_text())
+DOC = json.loads((Path(__file__).parent / "fixtures" / "model_strike_cases.json").read_text(encoding="utf-8"))
 BUILDINGS = IT1_COLLIDERS.parent.parent
 # IT1, the main building and the three 64-block practice buildings (PR #16).
 REAL = ("knu-it1-v3", "knu-main-v2", "knu-it5-practice-v1", "knu-library-practice-v1", "knu-global-practice-v1")
@@ -129,7 +129,7 @@ def real():
 @pytest.mark.parametrize("name", REAL)
 def test_real_buildings_stand_until_their_base_goes(real, name):
     t = real[name]
-    manifest = json.loads((BUILDINGS / name / "manifest.json").read_text())
+    manifest = json.loads((BUILDINGS / name / "manifest.json").read_text(encoding="utf-8"))
     assert len(t.fragments) == manifest["fragment_count"]
     assert unsupported(t, set()) == []                                      # intact: everything stands
     base = set(t.grounded)
@@ -145,7 +145,7 @@ def it1():
 
 
 def test_it1_package_matches_its_manifest(it1):
-    manifest = json.loads((IT1_COLLIDERS.parent / "manifest.json").read_text())
+    manifest = json.loads((IT1_COLLIDERS.parent / "manifest.json").read_text(encoding="utf-8"))
     length, height, depth = manifest["dimensions_m"]
     assert len(it1.fragments) == manifest["fragment_count"] == 96
     assert it1.lo == pytest.approx([-length / 2, -depth / 2, 0], abs=1e-3)

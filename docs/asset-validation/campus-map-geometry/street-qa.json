@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "new_meshes": {
+    "Street facade | main gate | curved metal casing": {
+      "triangles": 172,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-0.155 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "이름 미등록 건물.007": 10,
+        "이름 미등록 건물.008": 9
+      }
+    },
+    "Street facade | main gate | circular red surround": {
+      "triangles": 384,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=1.26 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "Street facade | main gate | curved metal casing": 96
+      }
+    },
+    "Street facade | 468931915 | projecting fascia": {
+      "triangles": 12,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.92 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "이름 미등록 건물.003": 6
+      }
+    },
+    "Street facade | 524025612 | projecting fascia": {
+      "triangles": 12,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=3.25 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "영선관": 6
+      }
+    },
+    "Street facade | vw/110 | greenhouse roof": {
+      "triangles": 216,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-11.554 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "v7 | 추가 건물 | 온실 5-3 [vw/110]": 20
+      }
+    },
+    "Street facade | vw/143 | greenhouse roof": {
+      "triangles": 752,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-11.624 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "v7 | 추가 건물 | 온실1 [vw/143]": 99
+      }
+    },
+    "Street facade | vw/20 | greenhouse roof": {
+      "triangles": 172,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-11.414 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "v7 | 추가 건물 | 온실 5-4 [vw/20]": 16
+      }
+    },
+    "Street facade | vw/50 | greenhouse roof": {
+      "triangles": 248,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-11.504 (not resting on ground plane z=0)"
+      ],
+      "intersecting_support_faces": {
+        "v7 | 추가 건물 | 온실2 [vw/50]": 38
+      }
+    }
+  },
+  "packed_finish_images": 116,
+  "roundtrip_core_count": 123,
+  "max_bounds_delta_m": 0.0
+}

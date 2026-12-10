@@ -62,9 +62,34 @@ for(const entry of catalog.buildings){
   }
 }
 // The pinned v71 campus inherits three tangent warnings from its source GLB.
-const campusWarnings=catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb'
+const mapGeometry=catalog.campus==='/public/assets/campus/knu-campus-map-geometry.glb';
+const campusWarnings=mapGeometry ? ['정보화본부'] : catalog.campus==='/public/assets/campus/knu-campus-v71-123-group2-r1.glb'
   ? ['공대 12호관','약학대학','정보화본부'] : [];
-await glb('web'+catalog.campus,campusWarnings);
+const campusModel=await glb('web'+catalog.campus,campusWarnings);
+if(mapGeometry){
+  const {buildings}=await read('assets/reference/campus-street-facades.json');
+  const cores=new Map(campusModel.nodes.filter(node=>node.extras?.osm_way || String(node.extras?.source_id).startsWith('vw/'))
+    .map(node=>[String(node.extras.osm_way ?? node.extras.source_id),node]));
+  const shown = catalog.campus_focus.flatMap(zone => zone.building_ids);
+  const former = new Set(catalog.campus_focus.flatMap(zone => zone.former_building_ids ?? []));
+  assert.deepEqual(new Set(cores.keys()), new Set(shown));
+  assert.equal(new Set([...shown, ...former]).size, 123);
+  assert.deepEqual(former, new Set(Object.keys(buildings).filter(key =>
+    ['demolished','not_visible_on_site'].includes(buildings[key].site_status))));
+  for (const key of former) assert(!cores.has(key), key);
+  assert.equal(Object.keys(buildings).length,87);
+  for(const [key,row] of Object.entries(buildings)){
+    if (former.has(key)) continue;
+    const node=cores.get(key);
+    assert.equal(node?.extras.street_facade_evidence,row.evidence,key);
+    const walls=campusModel.meshes[node.mesh].primitives.filter(primitive=>campusModel.materials[primitive.material].name.startsWith('Street_'));
+    assert(walls.length>0,key);
+    for(const primitive of walls){
+      const pbr=campusModel.materials[primitive.material].pbrMetallicRoughness;
+      assert(pbr.baseColorTexture && pbr.metallicRoughnessTexture && Number.isInteger(primitive.attributes.TEXCOORD_0),key);
+    }
+  }
+}
 const campus=await read('docs/asset-validation/enhancement/campus-v12-qa.json');assert.equal(campus.buildings,123);assert.equal(campus.errors.length,0);
 const current=catalog.campus.includes('v13');
 if(current){
@@ -73,6 +98,6 @@ if(current){
   const audit=await read('docs/asset-validation/map-review/v13-campus-audit.json');assert.equal(audit.building_count,123);assert.equal(audit.errors.length,0);
   const roundtrip=await read('docs/asset-validation/map-review/v13-roundtrip.json');assert.equal(roundtrip.cores,123);assert.equal(roundtrip.errors,0);
 }
-const reportDir=campusWarnings.length?'campus-v71-123':
+const reportDir=mapGeometry?'campus-map-geometry':campusWarnings.length?'campus-v71-123':
   catalog.default==='knu-it1-v3'?'fracture-refinement':current?'map-review':'enhancement';
 await fs.writeFile(`docs/asset-validation/${reportDir}/gltf-validation.json`,JSON.stringify(reports,null,2));console.log(JSON.stringify(reports,null,2));

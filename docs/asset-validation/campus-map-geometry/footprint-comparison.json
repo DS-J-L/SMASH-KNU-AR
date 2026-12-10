@@ -1,0 +1,483 @@
+{
+  "osm_snapshot_matches": 94,
+  "buildings_in_campus_model": 123,
+  "vw_outline_count": 29,
+  "minimum_iou": 0.9536,
+  "mean_iou": 0.999,
+  "less_than_90_percent": [],
+  "from_date": "2026-12-10 Asia/Seoul",
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=128.6034,35.8845,128.6173,35.8963",
+  "comparison": "Union of projected core triangles vs OSM rings; excludes attached facade and rooftop trim.",
+  "buildings": [
+    {
+      "osm_id": "440331569",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931841",
+      "outline_iou": 0.9992,
+      "hausdorff_m": 0.077
+    },
+    {
+      "osm_id": "468931844",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.059
+    },
+    {
+      "osm_id": "468931846",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931848",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931850",
+      "outline_iou": 0.9999,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931852",
+      "outline_iou": 0.9999,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931854",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931857",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931858",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931865",
+      "outline_iou": 0.9999,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931867",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.007
+    },
+    {
+      "osm_id": "468931869",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931871",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931872",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931873",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931874",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931876",
+      "outline_iou": 0.9982,
+      "hausdorff_m": 1.78
+    },
+    {
+      "osm_id": "468931877",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931878",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931879",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931880",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.04
+    },
+    {
+      "osm_id": "468931882",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931886",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931887",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931888",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931889",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931890",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931892",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931893",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931894",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931895",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931896",
+      "outline_iou": 0.9994,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931897",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.614
+    },
+    {
+      "osm_id": "468931898",
+      "outline_iou": 0.9921,
+      "hausdorff_m": 0.109
+    },
+    {
+      "osm_id": "468931899",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931900",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.068
+    },
+    {
+      "osm_id": "468931902",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931903",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931904",
+      "outline_iou": 0.9999,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931905",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931907",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.064
+    },
+    {
+      "osm_id": "468931908",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931909",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931910",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931911",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.083
+    },
+    {
+      "osm_id": "468931912",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931913",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931914",
+      "outline_iou": 0.9995,
+      "hausdorff_m": 0.186
+    },
+    {
+      "osm_id": "468931915",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931916",
+      "outline_iou": 0.9948,
+      "hausdorff_m": 0.548
+    },
+    {
+      "osm_id": "468931917",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931918",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931919",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931920",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931921",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931922",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "468931923",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931924",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "468931925",
+      "outline_iou": 0.9962,
+      "hausdorff_m": 8.859
+    },
+    {
+      "osm_id": "468931926",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "468931928",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.015
+    },
+    {
+      "osm_id": "468931930",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "469617252",
+      "outline_iou": 0.9995,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "469843173",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "473684404",
+      "outline_iou": 0.9995,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "473684409",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "473687810",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "522514118",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.061
+    },
+    {
+      "osm_id": "524021463",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "524021464",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "524021465",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.026
+    },
+    {
+      "osm_id": "524021468",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.007
+    },
+    {
+      "osm_id": "524021469",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.048
+    },
+    {
+      "osm_id": "524021470",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.04
+    },
+    {
+      "osm_id": "524025612",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "524161867",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "524161868",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.004
+    },
+    {
+      "osm_id": "524161871",
+      "outline_iou": 0.9536,
+      "hausdorff_m": 1.866
+    },
+    {
+      "osm_id": "524172305",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.059
+    },
+    {
+      "osm_id": "576254849",
+      "outline_iou": 0.9993,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "576358734",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "577759119",
+      "outline_iou": 0.9991,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "584385630",
+      "outline_iou": 0.9988,
+      "hausdorff_m": 0.024
+    },
+    {
+      "osm_id": "584386432",
+      "outline_iou": 0.9982,
+      "hausdorff_m": 2.038
+    },
+    {
+      "osm_id": "846905616",
+      "outline_iou": 0.9999,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "854306251",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "854306497",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "972016220",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "1026072764",
+      "outline_iou": 0.9998,
+      "hausdorff_m": 0.063
+    },
+    {
+      "osm_id": "1107268251",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "1300033666",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.006
+    },
+    {
+      "osm_id": "1408182451",
+      "outline_iou": 0.9997,
+      "hausdorff_m": 0.005
+    },
+    {
+      "osm_id": "1470108675",
+      "outline_iou": 0.9996,
+      "hausdorff_m": 0.006
+    }
+  ]
+}
